@@ -1,0 +1,80 @@
+"""NSE BRSR filing listing + download.
+
+NOTE: www.nseindia.com sits behind Akamai and rejects most cloud/datacenter IPs.
+Run this from a normal machine (home/office network). File downloads from
+nsearchives.nseindia.com are generally not restricted.
+"""
+from __future__ import annotations
+
+import os
+import re
+
+import requests
+
+BASE = "https://www.nseindia.com"
+LIST_API = BASE + "/api/corporate-bussiness-sustainabilitiy"  # (sic) NSE's spelling
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": BASE + "/companies-listing/corporate-filings-bussiness-sustainabilitiy-reports",
+}
+
+
+def session() -> requests.Session:
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    s.get(HEADERS["Referer"], timeout=30)  # obtain cookies
+    return s
+
+
+def list_filings(symbol: str, s: requests.Session | None = None) -> list[dict]:
+    s = s or session()
+    r = s.get(LIST_API, params={"index": "equities", "symbol": symbol.upper()}, timeout=30)
+    r.raise_for_status()
+    data = r.json()
+    return data.get("data", data) if isinstance(data, dict) else data
+
+
+def _urls(rec: dict) -> tuple[str | None, str | None]:
+    """Find the PDF and XBRL links in a filing record without relying on field names."""
+    pdf = xml = None
+    for v in rec.values():
+        if not isinstance(v, str) or not v.startswith("http"):
+            continue
+        low = v.lower()
+        if low.endswith(".xml") and not xml:
+            xml = v
+        elif low.endswith((".pdf", ".zip")) and not pdf:
+            pdf = v
+    return pdf, xml
+
+
+def pick(filings: list[dict], fy: str | None) -> dict:
+    """Latest filing, or the one whose fields mention the FY (e.g. '2024-2025' or '2024-25')."""
+    if fy:
+        y1, y2 = fy.split("-")
+        pat = re.compile(rf"{y1}\s*-\s*(?:20)?{y2[-2:]}")
+        filings = [f for f in filings if any(pat.search(str(v)) for v in f.values())]
+    if not filings:
+        raise SystemExit(f"No BRSR filing found for FY {fy}")
+    return filings[0]
+
+
+def download(symbol: str, fy: str | None, outdir: str) -> tuple[str, str, dict]:
+    s = session()
+    rec = pick(list_filings(symbol, s), fy)
+    pdf_url, xml_url = _urls(rec)
+    if not (pdf_url and xml_url):
+        raise SystemExit(f"Could not find both PDF and XBRL links in record: {rec}")
+    os.makedirs(outdir, exist_ok=True)
+    paths = []
+    for url in (pdf_url, xml_url):
+        p = os.path.join(outdir, os.path.basename(url))
+        if not os.path.exists(p):
+            r = s.get(url, timeout=120)
+            r.raise_for_status()
+            open(p, "wb").write(r.content)
+        paths.append(p)
+    return paths[0], paths[1], rec

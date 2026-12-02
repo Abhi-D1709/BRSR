@@ -1,0 +1,5 @@
+lxml
+pdfplumber
+requests
+reportlab   # tests only
+pytest      # tests only
