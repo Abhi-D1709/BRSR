@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 SCALES = {
-    "crore": 1e7, "crores": 1e7, "cr": 1e7,
+    "crore": 1e7, "crores": 1e7, "cr": 1e7, "cr.": 1e7,
     "lakh": 1e5, "lakhs": 1e5, "lac": 1e5, "lacs": 1e5, "lakh(s)": 1e5,
     "million": 1e6, "mn": 1e6, "mio": 1e6,
     "billion": 1e9, "bn": 1e9,
@@ -54,3 +54,57 @@ def detect_header_scale(text: str) -> float:
     """Find 'in lakhs' / '₹ in crore' style declarations in nearby text."""
     m = HEADER_UNIT_RE.search(text or "")
     return scale_of(m.group(1)) if m else 1.0
+
+
+# Physical-quantity units -> factor to the XBRL base unit (GJ, kl, tCO2e)
+QUANTITY_UNITS = {
+    "energy": [  # base GJ
+        (r"\bPJ\b|peta\s*joules?", 1e6), (r"\bTJ\b|tera\s*joules?", 1e3), (r"\bGJ\b|giga\s*joules?", 1.0),
+        (r"\bMJ\b|mega\s*joules?", 1e-3), (r"\bGWh\b", 3600.0), (r"\bMWh\b", 3.6), (r"\bkWh\b", 0.0036),
+    ],
+    "water": [  # base kilolitres
+        (r"million\s+kilo\s*-?\s*lit\w*|million\s+kl\b|\bmn\s*kl\b", 1e6),
+        (r"kilo\s*-?\s*lit(?:re|er)s?|\bkl\b|\bm3\b|m³|cubic\s+met", 1.0),
+        (r"million\s+lit(?:re|er)s?|mega\s*lit(?:re|er)s?|\bML\b", 1e3),
+        (r"\blit(?:re|er)s\b", 1e-3),
+    ],
+    "ghg": [  # base tonnes CO2e
+        (r"\bkt\s*co|kilo\s*-?\s*tonnes?|thousand\s+(?:metric\s+)?tonnes|'000\s*t", 1e3),
+        (r"million\s+(?:metric\s+)?tonnes", 1e6),
+        (r"tco|tonnes?|\bmt\b", 1.0),
+    ],
+}
+
+
+def quantity_factor(kind: str, text: str) -> float | None:
+    """First unit of `kind` mentioned in text -> factor to base unit, or None."""
+    best = None
+    for rx, f in QUANTITY_UNITS.get(kind, []):
+        m = re.search(rx, text or "", re.I)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), f)
+    return best[1] if best else None
+
+
+def per_denominator(text: str) -> float:
+    """'per ₹ crore' / '/crore' style denominators in intensity labels -> divisor to per-rupee."""
+    m = re.search(r"(?:per|/)\s*(?:₹|`|rs\.?|inr|[IJ](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
+    return scale_of(m.group(1)) if m else 1.0
+
+
+# XBRL unit measure (numerator) -> factor to base unit. Denominators (/INR) are per rupee already.
+# NOTE: "MtCO2e" is used by most NSE filers for *metric* tonnes (e.g. Infosys 11,483), so factor 1.
+XBRL_UNITS = {
+    "gj": 1.0, "mj": 1e-3, "tj": 1e3, "pj": 1e6, "kwh": 0.0036, "mwh": 3.6, "gwh": 3600.0,
+    "kl": 1.0, "kilolitre": 1.0, "kiloliter": 1.0, "m3": 1.0, "ml": 1e3, "megalitre": 1e3, "litre": 1e-3,
+    "tco2e": 1.0, "mtco2e": 1.0, "ktco2e": 1e3,
+    "inr": 1.0, "pure": 1.0, "kg": 1e-3, "mt": 1.0, "tonne": 1.0,
+}
+
+
+def xbrl_unit_factor(unit: str | None) -> float | None:
+    """Factor for the numerator of an XBRL unit like 'TJ', 'TJ/INR', 'ktCO2e/INR'. None if unknown."""
+    if not unit:
+        return 1.0
+    num = unit.split("/")[0].strip().lower()
+    return XBRL_UNITS.get(num)

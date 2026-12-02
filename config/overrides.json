@@ -1,0 +1,19 @@
+{
+  "_doc": "Per-company layout rules. symbol -> section -> rows -> row_key -> {label (regex), occurrence (1-based), note, total_line}. A 'note' is always copied to review.csv.",
+  "TATASTEEL": {
+    "remuneration": {
+      "rows": {
+        "Employees": {
+          "label": "employees\\s*&\\s*permanent",
+          "occurrence": 1,
+          "note": "PDF merges employees & permanent workers; 1st row = Tata Steel India incl. Indian subsidiaries. XBRL files it under Employees."
+        },
+        "Workers": {
+          "label": "employees\\s*&\\s*permanent",
+          "occurrence": 2,
+          "note": "PDF 2nd row = Overseas entities (employees & workers). XBRL files it under Workers - semantic mismatch, not a true workers figure."
+        }
+      }
+    }
+  }
+}
