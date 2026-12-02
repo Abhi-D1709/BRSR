@@ -60,7 +60,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    bad = [r for r in rows if r["status"] != "MATCH"]
+    bad = [r for r in rows if r["status"] not in ("MATCH", "NOT_REPORTED")]
     print(f"{sec.TITLE}: {len(rows) - len(bad)}/{len(rows)} match -> {path}")
     for r in bad:
         print(f"  {r['status']:<14} {r['row']}/{r['gender']}/{r['measure']}: "

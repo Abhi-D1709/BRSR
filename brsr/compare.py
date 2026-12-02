@@ -21,7 +21,7 @@ def _scale_error(xv: float, pv: float) -> str | None:
 def tolerance(p: dict) -> float:
     # half of the last printed digit in the PDF, in base units, or 0.5% whichever larger
     rounding = 0.5 * (10 ** -p.get("decimals", 0)) * p.get("scale", 1.0)
-    return max(rounding, abs(p["value"]) * 0.005)
+    return max(rounding, abs(p["value"]) * 0.005) * (1 + 1e-9) + 1e-9
 
 
 def reconcile(xbrl: dict, pdf: dict, keys) -> list[dict]:
@@ -38,13 +38,15 @@ def reconcile(xbrl: dict, pdf: dict, keys) -> list[dict]:
         }
         if xv is None and pv is None:
             status, note, final = "MISSING_BOTH", "", None
+        elif pv is None and xv == 0:
+            status, note, final = "NOT_REPORTED", "row absent in PDF; XBRL is 0", 0.0
         elif pv is None:
             status, note, final = "PDF_NOT_FOUND", "review manually; using XBRL", xv
         elif xv is None:
             status, note, final = "XBRL_MISSING", "", pv
         elif abs(xv - pv) <= tolerance(p):
             status, note, final = "MATCH", "", xv
-        elif key[2] == "Percent" and abs(xv * 100 - pv) <= tolerance(p):
+        elif key[2] == "Percent" and xv <= 1 and abs(xv * 100 - pv) <= tolerance(p):
             status, note, final = "MATCH", "XBRL stores fraction; converted to %", pv
         else:
             se = _scale_error(xv, pv)

@@ -7,8 +7,6 @@ nsearchives.nseindia.com are generally not restricted.
 from __future__ import annotations
 
 import os
-import re
-
 import requests
 
 BASE = "https://www.nseindia.com"
@@ -52,14 +50,24 @@ def _urls(rec: dict) -> tuple[str | None, str | None]:
 
 
 def pick(filings: list[dict], fy: str | None) -> dict:
-    """Latest filing, or the one whose fields mention the FY (e.g. '2024-2025' or '2024-25')."""
+    """Latest filing, or the one for FY (e.g. '2025-26' -> fyFrom 2025)."""
     if fy:
-        y1, y2 = fy.split("-")
-        pat = re.compile(rf"{y1}\s*-\s*(?:20)?{y2[-2:]}")
-        filings = [f for f in filings if any(pat.search(str(v)) for v in f.values())]
+        y1 = int(fy.split("-")[0])
+        filings = [f for f in filings if str(f.get("fyFrom")) == str(y1)]
     if not filings:
         raise SystemExit(f"No BRSR filing found for FY {fy}")
     return filings[0]
+
+
+def _get_archive(s: requests.Session, url: str) -> bytes:
+    """Files live on either nsearchives.nseindia.com or .in; the listing's host is not reliable."""
+    alts = [url, url.replace("nseindia.in/", "nseindia.com/"), url.replace("nseindia.com/", "nseindia.in/")]
+    last = None
+    for u in dict.fromkeys(alts):
+        last = s.get(u, timeout=120)
+        if last.ok:
+            return last.content
+    last.raise_for_status()
 
 
 def download(symbol: str, fy: str | None, outdir: str) -> tuple[str, str, dict]:
@@ -73,8 +81,6 @@ def download(symbol: str, fy: str | None, outdir: str) -> tuple[str, str, dict]:
     for url in (pdf_url, xml_url):
         p = os.path.join(outdir, os.path.basename(url))
         if not os.path.exists(p):
-            r = s.get(url, timeout=120)
-            r.raise_for_status()
-            open(p, "wb").write(r.content)
+            open(p, "wb").write(_get_archive(s, url))
         paths.append(p)
     return paths[0], paths[1], rec

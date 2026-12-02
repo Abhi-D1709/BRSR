@@ -13,7 +13,7 @@ SCALES = {
 _UNIT_RE = r"(crores?|cr\.?|lakhs?|lacs?|lac|million|mn|billion|bn|thousands?)"
 NUM_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?|-?\.\d+")
 INLINE_UNIT_RE = re.compile(r"(" + NUM_RE.pattern + r")\s*" + _UNIT_RE + r"(?![a-z])", re.I)
-HEADER_UNIT_RE = re.compile(r"(?:in|₹|rs\.?|inr|amount)\s*(?:in\s*)?" + _UNIT_RE + r"\b", re.I)
+HEADER_UNIT_RE = re.compile(r"(?:\bin|₹|`|\brs\.?|\binr|\bamount|\()\s*(?:in\s*)?" + _UNIT_RE + r"(?![a-z])", re.I)
 
 
 def scale_of(word: str | None) -> float:
@@ -32,7 +32,7 @@ def parse_number(cell: str | None, default_scale: float = 1.0):
     s = str(cell).replace("\n", " ").strip()
     if not s:
         return None
-    if re.fullmatch(r"(nil|none|-+|–|—|0)", s, re.I):
+    if re.fullmatch(r"(nil|none|n\.?a\.?|not\s+applicable|-+|–|—|0)", s, re.I):
         return (0.0, 0.0, default_scale, 0)
     m = INLINE_UNIT_RE.search(s)
     if m:
