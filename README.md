@@ -58,141 +58,22 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 ## Per-company layout rules
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
-## Results so far (FY 2025-26, NSE, 127 symbols)
-109 processed, 18 skipped. 7144/7848 values (91.0%) agree; the rest are in `review.csv`.
-OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
+## Results (FY 2025-26, all NSE BRSR filers)
+Run: `python tools/bulk.py config/symbols_all_fy2025-26.txt --out output/full` (63 min on 4 cores). Browse in the dashboard.
 
-| Symbol | OK | flagged |
-|---|---|---|
-| INFY | 72 | 0 |
-| TCS | 72 | 0 |
-| RELIANCE | 72 | 0 |
-| ITC | 66 | 6 |
-| TATASTEEL | 60 | 12 |
-| HDFCBANK | – | skipped: PDF 404 on NSE |
-| WIPRO | 57 | 15 |
-| HCLTECH | 67 | 5 |
-| SBIN | 70 | 2 |
-| ICICIBANK | 72 | 0 |
-| BHARTIARTL | 64 | 8 |
-| LT | 58 | 14 |
-| MARUTI | 68 | 4 |
-| SUNPHARMA | – | skipped: PDF 404 on NSE |
-| HINDUNILVR | 62 | 10 |
-| ASIANPAINT | 61 | 11 |
-| ULTRACEMCO | 70 | 2 |
-| NTPC | 60 | 12 |
-| ONGC | 70 | 2 |
-| COALINDIA | 57 | 15 |
-| BAJFINANCE | 69 | 3 |
-| TITAN | – | skipped: PDF 404 on NSE |
-| JSWSTEEL | 72 | 0 |
-| ADANIPORTS | 71 | 1 |
-| DRREDDY | 65 | 7 |
-| TMPV | 66 | 6 |
-| TMCV | 63 | 9 |
-| AXISBANK | 67 | 5 |
-| KOTAKBANK | 69 | 3 |
-| BAJAJFINSV | 70 | 2 |
-| BAJAJ-AUTO | 65 | 7 |
-| BEL | – | skipped: PDF 404 on NSE |
-| CIPLA | 64 | 8 |
-| EICHERMOT | 56 | 16 |
-| ETERNAL | 33 | 39 |
-| GRASIM | 71 | 1 |
-| HDFCLIFE | 68 | 4 |
-| HEROMOTOCO | 70 | 2 |
-| HINDALCO | – | skipped: PDF 404 on NSE |
-| INDUSINDBK | 72 | 0 |
-| JIOFIN | 65 | 7 |
-| M&M | 66 | 6 |
-| NESTLEIND | – | skipped: PDF 404 on NSE |
-| POWERGRID | 62 | 10 |
-| SBILIFE | 64 | 8 |
-| SHRIRAMFIN | 71 | 1 |
-| TATACONSUM | 64 | 8 |
-| TECHM | 66 | 6 |
-| TRENT | 63 | 9 |
-| APOLLOHOSP | 70 | 2 |
-| ADANIENT | 68 | 4 |
-| BPCL | – | skipped: no filing on NSE |
-| ADANIGREEN | 60 | 12 |
-| ADANIPOWER | 71 | 1 |
-| AMBUJACEM | 72 | 0 |
-| DMART | 60 | 12 |
-| BANKBARODA | – | skipped: PDF 404 on NSE |
-| BOSCHLTD | 64 | 8 |
-| CANBK | 65 | 7 |
-| CHOLAFIN | 68 | 4 |
-| DABUR | 72 | 0 |
-| DLF | – | skipped: PDF 404 on NSE |
-| GAIL | 69 | 3 |
-| GODREJCP | – | skipped: PDF 404 on NSE |
-| HAVELLS | 62 | 10 |
-| HAL | 72 | 0 |
-| ICICIGI | 65 | 7 |
-| IOC | 60 | 12 |
-| INDIGO | – | skipped: PDF 404 on NSE |
-| NAUKRI | 70 | 2 |
-| LTIM | – | skipped: no filing on NSE |
-| PIDILITIND | 72 | 0 |
-| PFC | – | skipped: truncated PDF on NSE |
-| SIEMENS | 69 | 3 |
-| TATAPOWER | 71 | 1 |
-| TORNTPHARM | 61 | 11 |
-| VEDL | 71 | 1 |
-| ABB | 71 | 1 |
-| ADANIENSOL | – | skipped: no filing on NSE |
-| BAJAJHLDNG | 67 | 5 |
-| BRITANNIA | 70 | 2 |
-| CGPOWER | 71 | 1 |
-| ICICIPRULI | 70 | 2 |
-| INDHOTEL | 72 | 0 |
-| IRFC | 69 | 3 |
-| JINDALSTEL | 62 | 10 |
-| JSWENERGY | 68 | 4 |
-| LICI | 62 | 10 |
-| LODHA | 66 | 6 |
-| MAXHEALTH | 56 | 16 |
-| MOTHERSON | 62 | 10 |
-| NHPC | 63 | 9 |
-| PNB | – | skipped: PDF 404 on NSE |
-| RECLTD | 64 | 8 |
-| SHREECEM | 69 | 3 |
-| SOLARINDS | 70 | 2 |
-| TVSMOTOR | 62 | 10 |
-| UNITDSPR | 56 | 16 |
-| VBL | 66 | 6 |
-| ZYDUSLIFE | 66 | 6 |
-| HYUNDAI | – | skipped: no filing on NSE |
-| SWIGGY | 70 | 2 |
-| MAZDOCK | – | skipped: truncated PDF on NSE |
-| HDFCAMC | 72 | 0 |
-| POLYCAB | 68 | 4 |
-| DIVISLAB | 68 | 4 |
-| TORNTPOWER | 70 | 2 |
-| PERSISTENT | 70 | 2 |
-| COFORGE | 66 | 6 |
-| MUTHOOTFIN | 69 | 3 |
-| BHEL | 48 | 24 |
-| INDUSTOWER | 67 | 5 |
-| HINDZINC | 68 | 4 |
-| ABCAPITAL | 70 | 2 |
-| AUROPHARMA | 66 | 6 |
-| LUPIN | 69 | 3 |
-| MARICO | 68 | 4 |
-| COLPAL | 72 | 0 |
-| OFSS | – | skipped: PDF 404 on NSE |
-| SBICARD | 69 | 3 |
-| UNIONBANK | 66 | 6 |
-| IDFCFIRSTB | 62 | 10 |
-| YESBANK | 68 | 4 |
-| ASHOKLEY | 72 | 0 |
-| BHARATFORG | 51 | 21 |
-| CUMMINSIND | 9 | 63 |
-| TATAELXSI | 62 | 10 |
+| | |
+|---|---|
+| Companies with an FY 2025-26 BRSR filing on NSE | 1261 |
+| Verified | 1180 |
+| Not verifiable (PDF 404 / truncated on NSE, missing links) | 81 |
+| Values checked | 84,960 |
+| Agree with PDF | 85.6% |
+| XBRL errors corrected with PDF value | 5,258 in 915 companies |
+| Present in PDF but not tagged in XBRL | 1,021 |
+| PDF row not readable (XBRL kept, manual review) | 5,967 |
+| Companies ≥90% / 75–90% / <75% verified | 620 / 389 / 171 |
 
-TATAMOTORS has demerged (TMPV, TMCV). CUMMINSIND's PDF is scanned (no text layer). Per-company overrides: TATASTEEL, APOLLOHOSP.
+Per-company overrides: TATASTEEL, APOLLOHOSP. TATAMOTORS has demerged (TMPV, TMCV).
 
 ## Known limits
 - Scanned (image) PDFs, or tables whose numbers aren't extractable text (e.g. ETERNAL), go to review.csv.
