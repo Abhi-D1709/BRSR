@@ -79,7 +79,7 @@ def numbers(text: str) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
-        if not t or _YEAR.match(t) or re.fullmatch(r"\d\.", t):   # "1." list / footnote numbering
+        if not t or _YEAR.match(t) or re.fullmatch(r"\d\.|\d+(?:st|nd|rd|th)", t, re.I):   # "1." numbering, "31st"
             continue
         p = units.parse_number(t)
         if p is None:
@@ -90,6 +90,12 @@ def numbers(text: str) -> list[Num]:
 
 
 _PAGES: dict = {}
+# footnote numbers glued to words: "withdrawal76 by source", "Water75," (not "Scope1", "m3", "CO2")
+_GLUED_FN = re.compile(r"\b(?!scope)([A-Za-z][a-z]{3,})\d{1,3}(?=[\s,.;:)])", re.I)
+
+
+def _clean(t: str) -> str:
+    return _GLUED_FN.sub(r"\1", t)
 
 
 def _candidate_pages(pdf_path: str) -> set[int] | None:
@@ -105,7 +111,7 @@ def _candidate_pages(pdf_path: str) -> set[int] | None:
                              capture_output=True, timeout=300).stdout.decode("utf-8", "replace")
     except Exception:
         return None
-    pages = txt.split("\f")
+    pages = [_clean(p) for p in txt.split("\f")]
     keep: set[int] = set()
     for sec in SECTIONS.values():
         rx = re.compile(sec.hint, re.I)
@@ -123,7 +129,7 @@ def page_texts(pdf_path: str) -> list[str]:
         keep = _candidate_pages(pdf_path)
         with pdfplumber.open(pdf_path) as pdf:
             # dedupe_chars: bold text is often drawn twice ("MMeeddiiaann")
-            _PAGES[pdf_path] = [p.dedupe_chars().extract_text() or "" if keep is None or i in keep else ""
+            _PAGES[pdf_path] = [_clean(p.dedupe_chars().extract_text() or "") if keep is None or i in keep else ""
                                 for i, p in enumerate(pdf.pages)]
     return _PAGES[pdf_path]
 
@@ -139,7 +145,7 @@ def split_page(pdf_path: str, i: int) -> str:
         with pdfplumber.open(pdf_path) as pdf:
             p = pdf.pages[i].dedupe_chars()
             w, h = p.width, p.height
-            _SPLIT[key] = "\n".join((p.crop(b).extract_text() or "") for b in ((0, 0, w / 2, h), (w / 2, 0, w, h)))
+            _SPLIT[key] = _clean("\n".join((p.crop(b).extract_text() or "") for b in ((0, 0, w / 2, h), (w / 2, 0, w, h))))
     return _SPLIT[key]
 
 
@@ -209,9 +215,10 @@ def find_windows(block: str, page: int, hint_pos: int, sec: Section) -> dict:
     starts = set(cands)
     labelled: dict[int, list] = {}
     for i, lst in cands.items():
-        block_end = min([k for k in starts if k > i] + [len(lines)])
+        block_end = min([k for k in starts if k > i] + [len(lines), i + 4])   # the row's own lines only
         block = "\n".join(lines[i:block_end])
         ok = [c for c in lst if not any(j in starts for j in range(i + 1, c[2] + 1))
+              and not (c[0].before and re.search(c[0].before, "\n".join(lines[:i]), re.I))
               and not (c[0].exclude and re.search(c[0].exclude, block, re.I))]
         if ok:
             best = max(c[1].end() - c[1].start() for c in ok)
@@ -295,7 +302,7 @@ def _close(v: float, x: float, tol: float) -> bool:
         return False
     if v and x:
         return 0.5 <= v / x <= 2
-    return abs(v - x) <= tol
+    return v == x          # a printed 0 / Nil only matches 0 (a lakh-scaled "0" must not absorb 103)
 
 
 def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:

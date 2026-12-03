@@ -26,6 +26,7 @@ class Row:
     occurrence: int | None = None      # force the n-th label hit (1-based) — set via overrides
     exclude: str | None = None         # reject the label if the row's text block matches this
     note: str = ""
+    before: str | None = None          # label must come before the first match of this regex (end of table)
 
     @property
     def rx(self):
@@ -46,7 +47,7 @@ class Section:
         rows = []
         for r in self.rows:
             o = ov.get("rows", {}).get(r.key)
-            kw = {k: v for k, v in (o or {}).items() if k in ("label", "occurrence", "note", "total_line", "exclude")}
+            kw = {k: v for k, v in (o or {}).items() if k in ("label", "occurrence", "note", "total_line", "exclude", "before")}
             if o:
                 kw["note"] = "[override] " + kw.get("note", "company-specific layout rule")
             rows.append(replace(r, **kw))

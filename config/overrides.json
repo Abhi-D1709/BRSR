@@ -15,5 +15,30 @@
         }
       }
     }
+  },
+  "APOLLOHOSP": {
+    "energy": {
+      "rows": {
+        "NRE_Electricity": {
+          "label": "electricity\\s+consumption\\s*\\(\\s*A\\s*\\)",
+          "occurrence": 2,
+          "note": "PDF letters non-renewable rows (A)/(B)/(C) instead of (D)/(E)/(F); 2nd occurrence used."
+        },
+        "NRE_Fuel": {
+          "label": "fuel\\s+consumption\\s*\\(\\s*B\\s*\\)",
+          "occurrence": 2,
+          "note": "PDF letters non-renewable rows (A)/(B)/(C) instead of (D)/(E)/(F); 2nd occurrence used."
+        },
+        "NRE_Other": {
+          "label": "other\\s+sources\\s*\\(\\s*C\\s*\\)",
+          "occurrence": 2,
+          "note": "PDF letters non-renewable rows (A)/(B)/(C) instead of (D)/(E)/(F); 2nd occurrence used."
+        },
+        "NRE_Total": {
+          "label": "total\\s+energy\\s+consumed\\s+from\\s+non-renewable\\s+sources\\s*\\(\\s*A\\s*\\+\\s*B\\s*\\+\\s*C\\s*\\)",
+          "note": "PDF letters non-renewable rows (A)/(B)/(C) instead of (D)/(E)/(F); 2nd occurrence used."
+        }
+      }
+    }
   }
 }
