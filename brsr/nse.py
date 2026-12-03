@@ -27,12 +27,24 @@ def session() -> requests.Session:
     return s
 
 
-def list_filings(symbol: str, s: requests.Session | None = None) -> list[dict]:
+def list_filings(symbol: str, s: requests.Session | None = None, tries: int = 3) -> list[dict]:
+    """BRSR filings for a symbol. NSE sometimes returns an empty list or 401 under load: retry."""
+    import time
     s = s or session()
-    r = s.get(LIST_API, params={"index": "equities", "symbol": symbol.upper()}, timeout=30)
-    r.raise_for_status()
-    data = r.json()
-    return data.get("data", data) if isinstance(data, dict) else data
+    data = []
+    for i in range(tries):
+        try:
+            r = s.get(LIST_API, params={"index": "equities", "symbol": symbol.upper()}, timeout=30)
+            r.raise_for_status()
+            data = r.json()
+            data = data.get("data", data) if isinstance(data, dict) else data
+            if data:
+                return data
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(2 * (i + 1))
+        s.get(HEADERS["Referer"], timeout=30)  # refresh cookies
+    return data
 
 
 def _urls(rec: dict) -> tuple[str | None, str | None]:
@@ -55,7 +67,7 @@ def pick(filings: list[dict], fy: str | None) -> dict:
         y1 = int(fy.split("-")[0])
         filings = [f for f in filings if str(f.get("fyFrom")) == str(y1)]
     if not filings:
-        raise SystemExit(f"No BRSR filing found for FY {fy}")
+        raise LookupError(f"no BRSR filing listed on NSE (FY {fy or 'latest'})")
     return filings[0]
 
 
@@ -67,15 +79,15 @@ def _get_archive(s: requests.Session, url: str) -> bytes:
         last = s.get(u, timeout=120)
         if last.ok:
             return last.content
-    last.raise_for_status()
+    raise FileNotFoundError(f"file missing on NSE archive (404 on .com and .in): {url}")
 
 
-def download(symbol: str, fy: str | None, outdir: str) -> tuple[str, str, dict]:
-    s = session()
+def download(symbol: str, fy: str | None, outdir: str, s: requests.Session | None = None) -> tuple[str, str, dict]:
+    s = s or session()
     rec = pick(list_filings(symbol, s), fy)
     pdf_url, xml_url = _urls(rec)
     if not (pdf_url and xml_url):
-        raise SystemExit(f"Could not find both PDF and XBRL links in record: {rec}")
+        raise LookupError(f"filing record lacks PDF or XBRL link: {rec}")
     os.makedirs(outdir, exist_ok=True)
     paths = []
     for url in (pdf_url, xml_url):

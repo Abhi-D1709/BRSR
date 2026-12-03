@@ -69,32 +69,51 @@ def main():
                 print(f.period_end, f.concept, f.dims, f.unit, f.decimals, f.value, sep=" | ")
         return
 
-    jobs = []
-    if a.xbrl and a.pdf:
-        jobs.append((a.name or os.path.splitext(os.path.basename(a.xbrl))[0], a.xbrl, a.pdf))
-    if a.symbol:
-        from brsr import nse
-        for s in a.symbol:
-            try:
-                pdf, x, _ = nse.download(s, a.fy, os.path.join("data", s.upper()))
-                jobs.append((s.upper(), x, pdf))
-            except Exception as e:  # keep going on other companies
-                print(f"{s}: DOWNLOAD FAILED - {e}")
-    if not jobs:
-        ap.error("need --symbol or --xbrl/--pdf")
-
     os.makedirs(a.out, exist_ok=True)
     overrides = load_overrides()
-    review = []
-    for name, x, pdf in jobs:
+    review, summary = [], []
+
+    def handle(name, x, pdf):
         rows = process(name, x, pdf, a.section, overrides, a.out)
-        review += [r for r in rows if r["status"] not in OK or r["confidence"] != "high"
-                   or (r["note"] or "").startswith("[override]")]
+        review.extend(r for r in rows if r["status"] not in OK or r["confidence"] != "high"
+                      or (r["note"] or "").startswith("[override]"))
+        rec = {"symbol": name, "result": "ok", "values": len(rows)}
+        for st in ("MATCH", "NOT_REPORTED", "MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH", "PDF_NOT_FOUND", "XBRL_MISSING"):
+            rec[st] = sum(r["status"] == st for r in rows)
+        summary.append(rec)
+
+    if a.xbrl and a.pdf:
+        handle(a.name or os.path.splitext(os.path.basename(a.xbrl))[0], a.xbrl, a.pdf)
+    if a.symbol:
+        from brsr import nse
+        s = nse.session()
+        for sym in a.symbol:
+            sym = sym.upper()
+            try:
+                pdf, x, _ = nse.download(sym, a.fy, os.path.join("data", sym), s)
+            except Exception as e:  # keep going on other companies
+                print(f"{sym}: SKIPPED - {e}")
+                summary.append({"symbol": sym, "result": f"skipped: {e}"})
+                continue
+            try:
+                handle(sym, x, pdf)
+            except Exception as e:
+                print(f"{sym}: ERROR - {e!r}")
+                summary.append({"symbol": sym, "result": f"error: {e!r}"})
+    if not summary:
+        ap.error("need --symbol or --xbrl/--pdf")
+
     with open(os.path.join(a.out, "review.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         w.writeheader()
         w.writerows(review)
-    print(f"\n{len(review)} rows need review -> {os.path.join(a.out, 'review.csv')}")
+    keys = ["symbol", "result", "values", "MATCH", "NOT_REPORTED", "MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH",
+            "PDF_NOT_FOUND", "XBRL_MISSING"]
+    with open(os.path.join(a.out, "summary.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=keys)
+        w.writeheader()
+        w.writerows(summary)
+    print(f"\n{len(review)} rows need review -> {os.path.join(a.out, 'review.csv')}; summary -> summary.csv")
 
 
 if __name__ == "__main__":
