@@ -399,6 +399,16 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
                                     -sum(x["status"] in ("UNIT_MISMATCH", "SCALE_ERROR") for x in r),
                                     -sum(x["pdf_raw"] is not None for x in r)))
         best += results[0] if results else _not_found(row, idx, per)
+    # tag shift: an XBRL value that equals the PDF value of a *different* row (same column)
+    for r in best:
+        if r["status"] in ("MISMATCH", "SCALE_ERROR") and r["xbrl_value"]:
+            for o in best:
+                if o is not r and o["col"] == r["col"] and o["pdf_value"] and o["row"] != r["row"] \
+                        and math.isclose(o["pdf_value"], r["xbrl_value"], rel_tol=0.01):
+                    r["status"] = "MISTAGGED"
+                    r["note"] = (r["note"] + "; " if r["note"] else "") + \
+                        f"XBRL value belongs to PDF row '{o['row']}' (tag shifted)"
+                    break
     for r in best:
         r["section"] = sec.name
         r["final_value"] = r["xbrl_value"] if r["status"] in ("MATCH", "PDF_NOT_FOUND", "NOT_REPORTED", "BASIS_DIFF") else r["pdf_value"]

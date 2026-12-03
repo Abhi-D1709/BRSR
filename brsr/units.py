@@ -88,7 +88,7 @@ def quantity_factor(kind: str, text: str) -> float | None:
 
 def per_denominator(text: str) -> float:
     """'per ₹ crore' / '/crore' style denominators in intensity labels -> divisor to per-rupee."""
-    m = re.search(r"(?:per|/)\s*(?:₹|`|\$|rs\.?|inr|usd|[IJ](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
+    m = re.search(r"(?:per|/)\s*(?:₹|`|\$|rs\.?|inr|usd|[IJR](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
     return scale_of(m.group(1)) if m else 1.0
 
 
