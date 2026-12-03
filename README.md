@@ -44,8 +44,8 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 ## Per-company layout rules
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
-## Results so far (FY 2025-26, NSE: Nifty 50 + 25 Nifty Next 50, 77 symbols)
-64 processed, 13 skipped. 4222/4608 values (91.6%) agree; the rest are in `review.csv`.
+## Results so far (FY 2025-26, NSE, 127 symbols)
+109 processed, 18 skipped. 7144/7848 values (91.0%) agree; the rest are in `review.csv`.
 OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 
 | Symbol | OK | flagged |
@@ -127,8 +127,58 @@ OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 | TATAPOWER | 71 | 1 |
 | TORNTPHARM | 61 | 11 |
 | VEDL | 71 | 1 |
+| ABB | 71 | 1 |
+| ADANIENSOL | – | skipped: no filing on NSE |
+| BAJAJHLDNG | 67 | 5 |
+| BRITANNIA | 70 | 2 |
+| CGPOWER | 71 | 1 |
+| ICICIPRULI | 70 | 2 |
+| INDHOTEL | 72 | 0 |
+| IRFC | 69 | 3 |
+| JINDALSTEL | 62 | 10 |
+| JSWENERGY | 68 | 4 |
+| LICI | 62 | 10 |
+| LODHA | 66 | 6 |
+| MAXHEALTH | 56 | 16 |
+| MOTHERSON | 62 | 10 |
+| NHPC | 63 | 9 |
+| PNB | – | skipped: PDF 404 on NSE |
+| RECLTD | 64 | 8 |
+| SHREECEM | 69 | 3 |
+| SOLARINDS | 70 | 2 |
+| TVSMOTOR | 62 | 10 |
+| UNITDSPR | 56 | 16 |
+| VBL | 66 | 6 |
+| ZYDUSLIFE | 66 | 6 |
+| HYUNDAI | – | skipped: no filing on NSE |
+| SWIGGY | 70 | 2 |
+| MAZDOCK | – | skipped: truncated PDF on NSE |
+| HDFCAMC | 72 | 0 |
+| POLYCAB | 68 | 4 |
+| DIVISLAB | 68 | 4 |
+| TORNTPOWER | 70 | 2 |
+| PERSISTENT | 70 | 2 |
+| COFORGE | 66 | 6 |
+| MUTHOOTFIN | 69 | 3 |
+| BHEL | 48 | 24 |
+| INDUSTOWER | 67 | 5 |
+| HINDZINC | 68 | 4 |
+| ABCAPITAL | 70 | 2 |
+| AUROPHARMA | 66 | 6 |
+| LUPIN | 69 | 3 |
+| MARICO | 68 | 4 |
+| COLPAL | 72 | 0 |
+| OFSS | – | skipped: PDF 404 on NSE |
+| SBICARD | 69 | 3 |
+| UNIONBANK | 66 | 6 |
+| IDFCFIRSTB | 62 | 10 |
+| YESBANK | 68 | 4 |
+| ASHOKLEY | 72 | 0 |
+| BHARATFORG | 51 | 21 |
+| CUMMINSIND | 9 | 63 |
+| TATAELXSI | 62 | 10 |
 
-TATAMOTORS has demerged; its filings are under TMPV and TMCV. Per-company overrides: TATASTEEL, APOLLOHOSP.
+TATAMOTORS has demerged (TMPV, TMCV). CUMMINSIND's PDF is scanned (no text layer). Per-company overrides: TATASTEEL, APOLLOHOSP.
 
 ## Known limits
 - Scanned (image) PDFs, or tables whose numbers aren't extractable text (e.g. ETERNAL), go to review.csv.

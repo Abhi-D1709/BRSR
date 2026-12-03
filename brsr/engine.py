@@ -69,6 +69,7 @@ _XREF = re.compile(r"(?i)\b(?:pages?|pg\.?|annexure|schedule|note|section)\s*[-â
 
 def numbers(text: str) -> list[Num]:
     text = _XREF.sub(" ", text)
+    text = re.sub(r"(?<![\w,.])[`â‚¹DHIJR](?=\d)", "", text)    # rupee glyph glued to a number: "D72,12,288"
     toks = _MARKERS.sub(" ", text).replace("%", " ").split()
     joined: list[str] = []
     for t in toks:
@@ -134,6 +135,22 @@ def page_texts(pdf_path: str) -> list[str]:
     return _PAGES[pdf_path]
 
 
+_SCANNED: dict = {}
+
+
+def is_scanned(pdf_path: str) -> bool:
+    """Image-only PDF: almost no extractable text per page."""
+    if pdf_path not in _SCANNED:
+        import subprocess
+        try:
+            out = subprocess.run(["pdftotext", "-q", pdf_path, "-"], capture_output=True, timeout=300).stdout
+            n = max(1, out.count(b"\f"))
+            _SCANNED[pdf_path] = len(out) / n < 100
+        except Exception:
+            _SCANNED[pdf_path] = False
+    return _SCANNED[pdf_path]
+
+
 _SPLIT: dict = {}
 
 
@@ -144,8 +161,9 @@ def split_page(pdf_path: str, i: int) -> str:
     if key not in _SPLIT:
         with pdfplumber.open(pdf_path) as pdf:
             p = pdf.pages[i].dedupe_chars()
-            w, h = p.width, p.height
-            _SPLIT[key] = _clean("\n".join((p.crop(b).extract_text() or "") for b in ((0, 0, w / 2, h), (w / 2, 0, w, h))))
+            x0, y0, x1, y1 = p.bbox          # pages can have a non-zero origin (MediaBox offset)
+            xm = (x0 + x1) / 2
+            _SPLIT[key] = _clean("\n".join((p.crop(b).extract_text() or "") for b in ((x0, y0, xm, y1), (xm, y0, x1, y1))))
     return _SPLIT[key]
 
 
@@ -418,6 +436,13 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
                         and math.isclose(n.raw, xr, rel_tol=0.05) and not math.isclose(v, x, rel_tol=0.05):
                     um = (i, v, None)
                     break
+        if um and c.kind in ("energy", "water", "ghg") and units.quantity_factor(c.kind, ctx) is None \
+                and units.quantity_factor(c.kind, win.header, last=True) is None:
+            # PDF prints no unit for this table: the XBRL figure equals the printed one -> accept XBRL's unit
+            rec.update(pdf_raw=nums[um[0]].text, pdf_value=x, status="MATCH", confidence="low",
+                       note=(rec["note"] + "; " if rec["note"] else "") + f"PDF states no unit; XBRL unit ({fact.unit}) assumed")
+            out.append(rec)
+            continue
         if um:
             rec.update(pdf_raw=nums[um[0]].text, pdf_value=um[1], status="UNIT_MISMATCH",
                        note=(rec["note"] + "; " if rec["note"] else "")
@@ -491,7 +516,8 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
         if r["status"] == "PDF_NOT_FOUND":
             xref = any(_XREF.search(b) and re.search(r"(?i)\brefer", b) for b, _, _ in blocks[:60])
             r["note"] = (r["note"] + "; " if r["note"] else "") + (
-                "PDF cross-refers to another document (e.g. 'refer page N'); using XBRL" if xref
+                "scanned/image PDF (no text layer): cannot verify; using XBRL" if is_scanned(pdf_path)
+                else "PDF cross-refers to another document (e.g. 'refer page N'); using XBRL" if xref
                 else "review manually; using XBRL")
     return best
 

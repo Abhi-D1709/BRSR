@@ -59,17 +59,18 @@ def detect_header_scale(text: str) -> float:
 # Physical-quantity units -> factor to the XBRL base unit (GJ, kl, tCO2e)
 QUANTITY_UNITS = {
     "energy": [  # base GJ
-        (r"(?:million|mn)\s+(?:GJ\b|giga\s*joules?)", 1e6), (r"\bPJ\b|peta\s*joules?", 1e6), (r"\bTJ\b|tera\s*joules?", 1e3), (r"\bGJ\b|giga\s*joules?", 1.0),
+        (r"(?:million|mn)\s+(?:GJ\b|giga\s*joules?)", 1e6), (r"(?:['‘’]\s*000|thousand)\s+(?:GJ\b|giga\s*joules?)", 1e3), (r"\bPJ\b|peta\s*joules?", 1e6), (r"\bTJ\b|tera\s*joules?", 1e3), (r"\bGJ\b|giga\s*joules?", 1.0),
         (r"\bMJ\b|mega\s*joules?", 1e-3), (r"\bkJ\b|kilo\s*joules?", 1e-6), (r"\bGWh\b", 3600.0), (r"\bMWh\b", 3.6), (r"\bkWh\b", 0.0036),
     ],
     "water": [  # base kilolitres
         (r"million\s+kilo\s*-?\s*lit\w*|million\s+kl\b|\bmn\s*kl\b|(?:million|mn)\s+(?:cubic\s+met\w*|m3\b|m³)", 1e6),
         (r"kilo\s*-?\s*lit(?:re|er)s?|\bkl\b|\bm3\b|m³|cubic\s+met", 1.0),
         (r"million\s+lit(?:re|er)s?|mega\s*lit(?:re|er)s?|\bML\b|\bmn\.?\s*l\b|\bmn\.?\s*lit", 1e3),
+        (r"(?:['‘’]\s*000|thousand)\s+(?:kl\b|kilo\s*-?\s*lit\w*|m3\b|m³|cubic\s+met)", 1e3),
         (r"\blit(?:re|er)s\b|\(\s*[lI]\s*/\s*(?:rupee|₹|inr|usd)", 1e-3),
     ],
     "ghg": [  # base tonnes CO2e
-        (r"\bkt\s*co|kilo\s*-?\s*tonnes?|thousand\s+(?:metric\s+)?tonnes|'000\s*t", 1e3),
+        (r"\bkt\s*co|kilo\s*-?\s*tonnes?|thousand\s+(?:metric\s+)?tonnes|['‘’]\s*000\s*t", 1e3),
         (r"(?:million|mn)\s+(?:metric\s+)?(?:tonnes|t\s*co)", 1e6),
         (r"\bkg\s*co", 1e-3),
         (r"tco|tonnes?|\bmt\b", 1.0),
