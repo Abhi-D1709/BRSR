@@ -15,6 +15,20 @@ Output goes to `output/`:
 - `<SYMBOL>.csv`: every value, with its section, row, column, status, XBRL value as filed and its unit, XBRL value in base units, PDF value, final value, PDF page and note
 - `review.csv`: only the rows a person should look at (errors, low confidence, per-company layout rules)
 
+## Dashboard
+```
+pip install -r requirements.txt
+streamlit run app.py            # opens http://localhost:8501
+```
+Views: **Overview** (KPIs, per-company verification %), **Company report** (BRSR-format tables with a status
+badge per value; flagged cells show the XBRL figure), **Discrepancies** (filterable list of every XBRL error /
+unreadable row, CSV export), **Download data** (final verified values; remuneration also as a wide table).
+
+The dashboard reads `results/` (committed). Refresh it after a run:
+```
+tools/run_all.sh config/symbols.txt 4      # runs in 4 parallel batches, then tools/publish.py -> results/
+```
+
 ## Sections (`brsr/sections/`)
 | name | BRSR item | base unit |
 |---|---|---|

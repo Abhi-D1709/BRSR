@@ -1,0 +1,306 @@
+"""BRSR XBRL vs PDF verification dashboard.   Run:  streamlit run app.py"""
+import math
+import os
+
+import pandas as pd
+import streamlit as st
+
+DATA = os.path.join(os.path.dirname(__file__), "results")
+
+st.set_page_config(page_title="BRSR Data Verification", page_icon="📊", layout="wide")
+
+# ----------------------------------------------------------------------------- labels
+SECTIONS = {
+    "remuneration": "Remuneration / Salary / Wages",
+    "energy": "Energy consumption & intensity",
+    "water": "Water withdrawal & consumption",
+    "ghg": "GHG emissions (Scope 1 & 2)",
+}
+ROWS = {
+    "remuneration": {"BoD": "Board of Directors (BoD)", "KMP": "Key Managerial Personnel (KMP)",
+                     "Employees": "Employees other than BoD and KMP", "Workers": "Workers",
+                     "FemaleWagesPct": "Gross wages paid to females (% of total)"},
+    "energy": {"RE_Electricity": "Renewable – electricity (A)", "RE_Fuel": "Renewable – fuel (B)",
+               "RE_Other": "Renewable – other sources (C)", "RE_Total": "Total renewable (A+B+C)",
+               "NRE_Electricity": "Non-renewable – electricity (D)", "NRE_Fuel": "Non-renewable – fuel (E)",
+               "NRE_Other": "Non-renewable – other sources (F)", "NRE_Total": "Total non-renewable (D+E+F)",
+               "Total": "Total energy consumed", "IntensityPerRupee": "Intensity per ₹ of turnover",
+               "IntensityPPP": "Intensity per ₹ of turnover (PPP)", "IntensityPhysical": "Intensity – physical output"},
+    "water": {"SurfaceWater": "Surface water", "Groundwater": "Groundwater", "ThirdParty": "Third-party water",
+              "Seawater": "Seawater / desalinated", "Others": "Others", "TotalWithdrawal": "Total withdrawal",
+              "TotalConsumption": "Total consumption", "IntensityPerRupee": "Intensity per ₹ of turnover",
+              "IntensityPPP": "Intensity per ₹ of turnover (PPP)", "IntensityPhysical": "Intensity – physical output"},
+    "ghg": {"Scope1": "Total Scope 1 emissions", "Scope2": "Total Scope 2 emissions",
+            "IntensityPerRupee": "Scope 1+2 intensity per ₹ of turnover",
+            "IntensityPPP": "Scope 1+2 intensity per ₹ (PPP)", "IntensityPhysical": "Scope 1+2 intensity – physical output"},
+}
+UNITS = {"energy": "GJ", "water": "kL", "ghg": "tCO₂e"}
+
+STATUS = {  # label, colour, meaning
+    "MATCH": ("Verified", "#1b7f3b", "XBRL agrees with the PDF"),
+    "NOT_REPORTED": ("Not reported", "#6b7280", "Blank / NA in both"),
+    "BASIS_DIFF": ("Basis differs", "#2563eb", "PPP intensity on a different denominator; XBRL kept"),
+    "MISMATCH": ("Mismatch", "#c62828", "XBRL differs from the PDF; PDF value used"),
+    "SCALE_ERROR": ("Scale error", "#d9480f", "XBRL off by 10ⁿ (e.g. lakh/crore); PDF value used"),
+    "UNIT_MISMATCH": ("Unit error", "#d9480f", "Same number, wrong unit tagged in XBRL; PDF value used"),
+    "MISTAGGED": ("Mis-tagged", "#7c3aed", "XBRL value belongs to another row; PDF value used"),
+    "PDF_NOT_FOUND": ("Needs review", "#b7791f", "Could not read the PDF row; XBRL value used"),
+    "XBRL_MISSING": ("XBRL missing", "#6b7280", "Not tagged in XBRL; PDF value used"),
+}
+OK = ("MATCH", "NOT_REPORTED", "BASIS_DIFF")
+ERRORS = ("MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH", "MISTAGGED")
+
+st.markdown("""
+<style>
+  .block-container {padding-top: 1.6rem;}
+  .badge {display:inline-block;padding:2px 9px;border-radius:10px;color:#fff;font-size:0.78rem;font-weight:600}
+  .kpi {border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;background:#fafafa}
+  .kpi .v {font-size:1.7rem;font-weight:700;color:#111827}
+  .kpi .l {font-size:0.82rem;color:#6b7280;text-transform:uppercase;letter-spacing:.04em}
+  table.brsr {border-collapse:collapse;width:100%;font-size:0.92rem}
+  table.brsr th {background:#f3f4f6;text-align:left;padding:8px;border:1px solid #e5e7eb;font-weight:600}
+  table.brsr td {padding:8px;border:1px solid #e5e7eb;vertical-align:top}
+  table.brsr td.num {text-align:right;font-variant-numeric:tabular-nums}
+  .sub {color:#6b7280;font-size:0.75rem}
+</style>""", unsafe_allow_html=True)
+
+
+# ----------------------------------------------------------------------------- data
+@st.cache_data
+def load():
+    v = pd.read_csv(os.path.join(DATA, "values.csv"), dtype={"xbrl_raw": str, "pdf_raw": str})
+    s = pd.read_csv(os.path.join(DATA, "summary.csv"))
+    v["note"] = v["note"].fillna("")
+    return v, s
+
+
+def indian(n: float, dec: int = 0) -> str:
+    """12345678.9 -> 1,23,45,679 (Indian digit grouping)."""
+    neg, n = n < 0, abs(n)
+    whole, frac = f"{n:.{dec}f}".split(".") if dec else (f"{n:.0f}", "")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        whole = ",".join(([head] if head else []) + parts + [tail])
+    return ("-" if neg else "") + whole + ("." + frac if frac else "")
+
+
+def fmt(val, section: str, row: str, col: str) -> str:
+    if val is None or (isinstance(val, float) and math.isnan(val)):
+        return "—"
+    val = float(val)
+    if row == "FemaleWagesPct":
+        return f"{val * 100:.2f}%" if abs(val) <= 1 else f"{val:.2f}%"
+    if section == "remuneration":
+        return indian(val) if col.endswith("Number") else "₹ " + indian(val)
+    if "Intensity" in row:
+        return f"{val:.4g}" if abs(val) >= 1e-3 or val == 0 else f"{val:.3e}"
+    return indian(val, 2 if abs(val) < 100 and val != int(val) else 0)
+
+
+def badge(status: str) -> str:
+    lab, col, tip = STATUS.get(status, (status, "#6b7280", ""))
+    return f'<span class="badge" style="background:{col}" title="{tip}">{lab}</span>'
+
+
+def kpi(col, label, value):
+    col.markdown(f'<div class="kpi"><div class="l">{label}</div><div class="v">{value}</div></div>',
+                 unsafe_allow_html=True)
+
+
+values, summary = load()
+ok_cos = summary[summary["result"] == "ok"]
+
+# ----------------------------------------------------------------------------- sidebar
+st.sidebar.title("BRSR Verification")
+st.sidebar.caption("XBRL filings checked against the PDF report (the source of truth). "
+                   "Where they differ, the PDF value is used.")
+page = st.sidebar.radio("View", ["Overview", "Company report", "Discrepancies", "Download data"])
+st.sidebar.divider()
+st.sidebar.markdown("**Status legend**")
+st.sidebar.markdown("".join(f'<div style="margin:4px 0">{badge(k)}<div class="sub" style="margin:1px 0 6px 2px">{tip}</div></div>'
+                             for k, (lab, col, tip) in STATUS.items()), unsafe_allow_html=True)
+st.sidebar.divider()
+st.sidebar.caption("Source: NSE BRSR filings, FY 2025-26")
+
+
+def company_table() -> pd.DataFrame:
+    rows = []
+    for _, r in ok_cos.iterrows():
+        sub = values[values["symbol"] == r["symbol"]]
+        n = len(sub)
+        rows.append({
+            "Company": r["symbol"],
+            "Values": n,
+            "Verified %": round(100 * sub["status"].isin(OK).mean(), 1) if n else 0,
+            "XBRL errors": int(sub["status"].isin(ERRORS).sum()),
+            "Needs review": int((sub["status"] == "PDF_NOT_FOUND").sum()),
+        })
+    return pd.DataFrame(rows).sort_values("Verified %", ascending=False)
+
+
+# ----------------------------------------------------------------------------- pages
+if page == "Overview":
+    st.title("BRSR data verification — overview")
+    st.caption("Each value in the company's XBRL filing is located in the PDF report and compared.")
+    c1, c2, c3, c4, c5 = st.columns(5)
+    kpi(c1, "Companies verified", f"{len(ok_cos)} / {len(summary)}")
+    kpi(c2, "Values checked", indian(len(values)))
+    kpi(c3, "Agree with PDF", f"{100 * values['status'].isin(OK).mean():.1f}%")
+    kpi(c4, "XBRL errors corrected", indian(int(values["status"].isin(ERRORS).sum())))
+    kpi(c5, "Need manual review", indian(int((values["status"] == "PDF_NOT_FOUND").sum())))
+    st.write("")
+
+    left, right = st.columns([3, 2])
+    with left:
+        st.subheader("Companies")
+        ct = company_table()
+        st.dataframe(ct, hide_index=True, use_container_width=True, height=460,
+                     column_config={"Verified %": st.column_config.ProgressColumn(
+                         "Verified %", min_value=0, max_value=100, format="%.1f%%")})
+    with right:
+        st.subheader("Results by status")
+        sc = values["status"].value_counts().rename_axis("status").reset_index(name="values")
+        sc["Status"] = sc["status"].map(lambda s: STATUS.get(s, (s,))[0])
+        st.bar_chart(sc.set_index("Status")["values"], horizontal=True, color="#374151", height=260)
+        st.subheader("XBRL errors by section")
+        es = values[values["status"].isin(ERRORS)]["section"].map(SECTIONS).value_counts()
+        st.bar_chart(es, horizontal=True, color="#c62828", height=180)
+
+    skipped = summary[summary["result"] != "ok"]
+    if len(skipped):
+        with st.expander(f"Not verified ({len(skipped)} companies)"):
+            def reason(s):
+                s = str(s)
+                return ("PDF not available on NSE (404)" if "404" in s else "PDF on NSE is truncated" if "truncated" in s
+                        else "No BRSR filing listed on NSE" if "no BRSR" in s else s[:80])
+            st.dataframe(pd.DataFrame({"Company": skipped["symbol"], "Reason": skipped["result"].map(reason)}),
+                         hide_index=True, use_container_width=True)
+
+elif page == "Company report":
+    cos = sorted(ok_cos["symbol"])
+    sym = st.selectbox("Company", cos, index=cos.index("INFY") if "INFY" in cos else 0)
+    sub = values[values["symbol"] == sym]
+    st.title(sym)
+    c1, c2, c3, c4 = st.columns(4)
+    kpi(c1, "Values", len(sub))
+    kpi(c2, "Verified", f"{100 * sub['status'].isin(OK).mean():.0f}%")
+    kpi(c3, "XBRL errors corrected", int(sub["status"].isin(ERRORS).sum()))
+    kpi(c4, "Needs review", int((sub["status"] == "PDF_NOT_FOUND").sum()))
+    st.write("")
+    only_flags = st.toggle("Show only flagged values", value=False)
+
+    tabs = st.tabs([SECTIONS[s] for s in SECTIONS])
+    for tab, sec in zip(tabs, SECTIONS):
+        with tab:
+            d = sub[sub["section"] == sec]
+            if d.empty:
+                st.info("No data.")
+                continue
+            if sec == "remuneration":
+                st.markdown("**a. Median remuneration / wages** — final values (PDF wins on conflict)")
+                cols = ["Male/Number", "Male/Median", "Female/Number", "Female/Median"]
+                html = ('<table class="brsr"><tr><th rowspan=2>Category</th><th colspan=2>Male</th><th colspan=2>Female</th></tr>'
+                        '<tr><th>Number</th><th>Median remuneration</th><th>Number</th><th>Median remuneration</th></tr>')
+                for rk in ["BoD", "KMP", "Employees", "Workers"]:
+                    rr = d[d["row"] == rk].set_index("col")
+                    if only_flags and rr["status"].isin(OK).all():
+                        continue
+                    html += f"<tr><td>{ROWS[sec][rk]}</td>"
+                    for c in cols:
+                        if c in rr.index:
+                            x = rr.loc[c]
+                            extra = ""
+                            if x["status"] not in OK:
+                                extra = f'<br><span class="sub">XBRL: {fmt(x["xbrl_value"], sec, rk, c)}</span>'
+                            html += f'<td class="num">{fmt(x["final_value"], sec, rk, c)}<br>{badge(x["status"])}{extra}</td>'
+                        else:
+                            html += "<td>—</td>"
+                    html += "</tr>"
+                html += "</table>"
+                st.markdown(html, unsafe_allow_html=True)
+                fw = d[d["row"] == "FemaleWagesPct"].set_index("col")
+                if not fw.empty:
+                    st.markdown("**b. Gross wages paid to females as % of total wages**")
+                    html = '<table class="brsr"><tr><th></th><th>Current FY</th><th>Previous FY</th></tr><tr><td>Gross wages paid to females</td>'
+                    for c in ["current", "previous"]:
+                        if c in fw.index:
+                            x = fw.loc[c]
+                            html += f'<td class="num">{fmt(x["final_value"], sec, "FemaleWagesPct", c)}<br>{badge(x["status"])}</td>'
+                    st.markdown(html + "</tr></table>", unsafe_allow_html=True)
+            else:
+                unit = UNITS[sec]
+                st.markdown(f"Final values · quantities in **{unit}**, intensities per ₹ of turnover "
+                            "(physical-output intensities in the company's own unit)")
+                html = ('<table class="brsr"><tr><th>Parameter</th><th>Current FY</th><th>Previous FY</th></tr>')
+                for rk, lab in ROWS[sec].items():
+                    rr = d[d["row"] == rk].set_index("col")
+                    if rr.empty or (only_flags and rr["status"].isin(OK).all()):
+                        continue
+                    html += f"<tr><td>{lab}</td>"
+                    for c in ["current", "previous"]:
+                        if c in rr.index:
+                            x = rr.loc[c]
+                            extra = ""
+                            if x["status"] not in OK:
+                                extra = f'<br><span class="sub">XBRL: {fmt(x["xbrl_value"], sec, rk, c)}</span>'
+                            html += f'<td class="num">{fmt(x["final_value"], sec, rk, c)}<br>{badge(x["status"])}{extra}</td>'
+                        else:
+                            html += "<td>—</td>"
+                    html += "</tr>"
+                st.markdown(html + "</table>", unsafe_allow_html=True)
+
+            flagged = d[~d["status"].isin(OK)]
+            if len(flagged):
+                with st.expander(f"Details of {len(flagged)} flagged value(s)"):
+                    st.dataframe(flagged[["row", "col", "status", "xbrl_raw", "xbrl_unit", "pdf_raw", "pdf_page", "note"]]
+                                 .rename(columns={"row": "Row", "col": "Column", "status": "Status", "xbrl_raw": "XBRL (as filed)",
+                                                  "xbrl_unit": "XBRL unit", "pdf_raw": "PDF (as printed)",
+                                                  "pdf_page": "PDF page", "note": "Note"}),
+                                 hide_index=True, use_container_width=True)
+
+elif page == "Discrepancies":
+    st.title("Discrepancies")
+    st.caption("Every value where the XBRL filing does not agree with the PDF, or the PDF could not be read.")
+    f1, f2, f3 = st.columns(3)
+    stat = f1.multiselect("Status", [s for s in STATUS if s not in OK], default=list(ERRORS),
+                          format_func=lambda s: STATUS[s][0])
+    secs = f2.multiselect("Section", list(SECTIONS), default=list(SECTIONS), format_func=SECTIONS.get)
+    cos = f3.multiselect("Company", sorted(values["symbol"].unique()))
+    d = values[values["status"].isin(stat) & values["section"].isin(secs)]
+    if cos:
+        d = d[d["symbol"].isin(cos)]
+    st.markdown(f"**{len(d)}** values")
+    view = pd.DataFrame({
+        "Company": d["symbol"], "Section": d["section"].map(SECTIONS),
+        "Parameter": [ROWS.get(s, {}).get(r, r) for s, r in zip(d["section"], d["row"])],
+        "Column": d["col"], "Status": d["status"].map(lambda s: STATUS[s][0]),
+        "XBRL (as filed)": d["xbrl_raw"], "XBRL unit": d["xbrl_unit"], "PDF (as printed)": d["pdf_raw"],
+        "PDF page": d["pdf_page"], "Final value": d["final_value"], "Note": d["note"],
+    })
+    st.dataframe(view, hide_index=True, use_container_width=True, height=600)
+    st.download_button("Download as CSV", view.to_csv(index=False).encode(), "brsr_discrepancies.csv", "text/csv")
+
+else:
+    st.title("Download verified data")
+    st.caption("Final value = XBRL where it agrees with the PDF, otherwise the PDF value (in base units: "
+               "₹, GJ, kL, tCO₂e; intensities per ₹).")
+    secs = st.multiselect("Sections", list(SECTIONS), default=list(SECTIONS), format_func=SECTIONS.get)
+    d = values[values["section"].isin(secs)]
+    clean = pd.DataFrame({
+        "symbol": d["symbol"], "section": d["section"], "parameter": [ROWS.get(s, {}).get(r, r) for s, r in zip(d["section"], d["row"])],
+        "column": d["col"], "final_value": d["final_value"], "status": d["status"], "source": d["status"].map(
+            lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s == "PDF_NOT_FOUND" else "PDF"),
+        "xbrl_value": d["xbrl_value"], "pdf_value": d["pdf_value"], "pdf_page": d["pdf_page"], "note": d["note"],
+    })
+    st.dataframe(clean.head(200), hide_index=True, use_container_width=True, height=420)
+    c1, c2 = st.columns(2)
+    c1.download_button("Download verified data (CSV)", clean.to_csv(index=False).encode(), "brsr_verified.csv", "text/csv")
+    if "remuneration" in secs:
+        r = d[(d["section"] == "remuneration") & (d["row"] != "FemaleWagesPct")]
+        wide = r.pivot_table(index=["symbol", "row"], columns="col", values="final_value", aggfunc="first").reset_index()
+        c2.download_button("Download remuneration table (wide)", wide.to_csv(index=False).encode(),
+                           "brsr_remuneration.csv", "text/csv")
