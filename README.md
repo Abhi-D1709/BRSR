@@ -44,18 +44,42 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 ## Per-company layout rules
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
-## Results so far (FY 2025-26, NSE)
-| Symbol | remuneration | energy | water | ghg | flagged |
-|---|---|---|---|---|---|
-| INFY | 18/18 | 24/24 | 20/20 | 10/10 | none |
-| TCS | 18/18 | 24/24 | 20/20 | 10/10 | none |
-| RELIANCE | 18/18 | 24/24 | 20/20 | 10/10 | none |
-| ITC | 16/18 | 20/24 | 18/20 | 6/10 | % female wages 0 in XBRL (PDF 11%/10%); PPP & physical-output intensities tagged with wrong units (TJ, ktCO2e, per ₹) |
-| TATASTEEL | 18/18* | 22/24 | 20/20 | 2/10 | Scope 1/2 filed as 64/5 "MtCO2e" (PDF: million tonnes); intensity per ₹ = 0 in XBRL; energy PPP intensity ×10⁶ |
+## Results so far (FY 2025-26, NSE, 26 companies)
+OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 
-\* via override (non-standard layout). HDFCBANK: the PDF link in NSE's listing returns 404.
+| Symbol | OK | flagged | main findings |
+|---|---|---|---|
+| INFY | 72 | 0 |  |
+| TCS | 72 | 0 |  |
+| RELIANCE | 72 | 0 |  |
+| ITC | 60 | 12 | female wages % = 0; intensity units/scale |
+| TATASTEEL | 60 | 12 | Scope 1/2 unit; intensity per ₹ = 0; PPP ×10⁶ (*override) |
+| HDFCBANK | – | – | skipped: PDF 404 on NSE |
+| WIPRO | 59 | 13 | remuneration cross-referenced (manual); water consumption −11 |
+| HCLTECH | 68 | 4 | employee median filed in lakh (15 vs 14.83 lakh) |
+| SBIN | 70 | 2 |  |
+| ICICIBANK | 72 | 0 |  |
+| BHARTIARTL | 64 | 8 |  |
+| LT | 58 | 14 | PPP field holds per-rupee value |
+| MARUTI | 69 | 3 | GHG intensity tags shifted |
+| SUNPHARMA | – | – | skipped: PDF 404 on NSE |
+| HINDUNILVR | 62 | 10 | per-rupee intensities filed per ₹ crore; KMP row needs manual check |
+| ASIANPAINT | 62 | 10 | PPP intensities ×10⁷–10⁹ |
+| ULTRACEMCO | 72 | 0 |  |
+| NTPC | 62 | 10 | water withdrawal (−3M kl), water intensity tags shifted, energy/₹ |
+| ONGC | 71 | 1 |  |
+| COALINDIA | 55 | 17 | current-year energy/water/GHG differ |
+| BAJFINANCE | 69 | 3 |  |
+| TITAN | – | – | skipped: PDF 404 on NSE |
+| JSWSTEEL | 72 | 0 |  |
+| ADANIPORTS | 71 | 1 | workers 833 vs 883 |
+| DRREDDY | 67 | 5 | third-party water PY −6 |
+| TATAMOTORS | – | – | skipped: no filing on NSE |
+
+Only TATASTEEL needed a per-company override; all other layouts are handled generically.
 
 ## Known limits
 - Scanned (image) PDFs are not supported.
+- Two-column pages are also read column-wise; heavily scrambled layouts (e.g. HUL KMP row) go to review.csv.
 - PPP intensity denominators vary between companies (per ₹ PPP, per USD, per million USD), so these rows are often flagged.
 - NSE file links sometimes 404 on one archive host (.in/.com); both are tried.
