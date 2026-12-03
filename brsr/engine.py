@@ -79,7 +79,7 @@ def numbers(text: str) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
-        if not t or _YEAR.match(t) or re.fullmatch(r"\d\.|\d+(?:st|nd|rd|th)", t, re.I):   # "1." numbering, "31st"
+        if not t or _YEAR.match(t) or re.fullmatch(r"\d\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
             continue
         p = units.parse_number(t)
         if p is None:
@@ -296,13 +296,15 @@ def _scale_hit(xv, pv):
     return None
 
 
-def _close(v: float, x: float, tol: float) -> bool:
+def _close(v: float, x: float, tol: float, dec: int = 0) -> bool:
     """Equal within PDF rounding (<= 1 unit of the last printed digit) and same order of magnitude."""
     if abs(v - x) > 2 * tol:
         return False
     if v and x:
         return 0.5 <= v / x <= 2
-    return v == x          # a printed 0 / Nil only matches 0 (a lakh-scaled "0" must not absorb 103)
+    # a bare 0 / Nil / "-" only matches 0 (a lakh-scaled "0" must not absorb 103);
+    # "0.00" is a rounded small value and may match a tiny XBRL figure
+    return v == x or (v == 0 and dec > 0 and abs(x) <= tol)
 
 
 def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
@@ -321,7 +323,7 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
             continue
         for ni in range(pos, len(nums)):
             v, tol = conv(nums[ni], c)
-            if _close(v, x, tol):
+            if _close(v, x, tol, nums[ni].dec):
                 assigned[ci], pos = ni, ni + 1
                 break
 

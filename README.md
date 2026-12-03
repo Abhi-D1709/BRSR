@@ -45,7 +45,7 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
 ## Results so far (FY 2025-26, NSE: Nifty 50 + 25 Nifty Next 50, 77 symbols)
-64 processed, 13 skipped. 4216/4608 values (91.5%) agree; the rest are in `review.csv`.
+64 processed, 13 skipped. 4222/4608 values (91.6%) agree; the rest are in `review.csv`.
 OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 
 | Symbol | OK | flagged |
@@ -56,33 +56,33 @@ OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 | ITC | 66 | 6 |
 | TATASTEEL | 60 | 12 |
 | HDFCBANK | – | skipped: PDF 404 on NSE |
-| WIPRO | 59 | 13 |
-| HCLTECH | 69 | 3 |
+| WIPRO | 57 | 15 |
+| HCLTECH | 67 | 5 |
 | SBIN | 70 | 2 |
 | ICICIBANK | 72 | 0 |
 | BHARTIARTL | 64 | 8 |
 | LT | 58 | 14 |
-| MARUTI | 69 | 3 |
+| MARUTI | 68 | 4 |
 | SUNPHARMA | – | skipped: PDF 404 on NSE |
 | HINDUNILVR | 62 | 10 |
-| ASIANPAINT | 62 | 10 |
-| ULTRACEMCO | 72 | 0 |
-| NTPC | 62 | 10 |
-| ONGC | 71 | 1 |
-| COALINDIA | 55 | 17 |
+| ASIANPAINT | 61 | 11 |
+| ULTRACEMCO | 70 | 2 |
+| NTPC | 60 | 12 |
+| ONGC | 70 | 2 |
+| COALINDIA | 57 | 15 |
 | BAJFINANCE | 69 | 3 |
 | TITAN | – | skipped: PDF 404 on NSE |
 | JSWSTEEL | 72 | 0 |
 | ADANIPORTS | 71 | 1 |
-| DRREDDY | 67 | 5 |
-| TMPV | 68 | 4 |
-| TMCV | 62 | 10 |
-| AXISBANK | 68 | 4 |
-| KOTAKBANK | 57 | 15 |
+| DRREDDY | 65 | 7 |
+| TMPV | 66 | 6 |
+| TMCV | 63 | 9 |
+| AXISBANK | 67 | 5 |
+| KOTAKBANK | 69 | 3 |
 | BAJAJFINSV | 70 | 2 |
-| BAJAJ-AUTO | 64 | 8 |
+| BAJAJ-AUTO | 65 | 7 |
 | BEL | – | skipped: PDF 404 on NSE |
-| CIPLA | 66 | 6 |
+| CIPLA | 64 | 8 |
 | EICHERMOT | 56 | 16 |
 | ETERNAL | 33 | 39 |
 | GRASIM | 71 | 1 |
@@ -94,41 +94,41 @@ OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 | M&M | 66 | 6 |
 | NESTLEIND | – | skipped: PDF 404 on NSE |
 | POWERGRID | 62 | 10 |
-| SBILIFE | 65 | 7 |
+| SBILIFE | 64 | 8 |
 | SHRIRAMFIN | 71 | 1 |
 | TATACONSUM | 64 | 8 |
-| TECHM | 61 | 11 |
-| TRENT | 65 | 7 |
-| APOLLOHOSP | 64 | 8 |
+| TECHM | 66 | 6 |
+| TRENT | 63 | 9 |
+| APOLLOHOSP | 70 | 2 |
 | ADANIENT | 68 | 4 |
 | BPCL | – | skipped: no filing on NSE |
 | ADANIGREEN | 60 | 12 |
-| ADANIPOWER | 69 | 3 |
+| ADANIPOWER | 71 | 1 |
 | AMBUJACEM | 72 | 0 |
-| DMART | 58 | 14 |
+| DMART | 60 | 12 |
 | BANKBARODA | – | skipped: PDF 404 on NSE |
-| BOSCHLTD | 62 | 10 |
+| BOSCHLTD | 64 | 8 |
 | CANBK | 65 | 7 |
-| CHOLAFIN | 69 | 3 |
+| CHOLAFIN | 68 | 4 |
 | DABUR | 72 | 0 |
 | DLF | – | skipped: PDF 404 on NSE |
 | GAIL | 69 | 3 |
 | GODREJCP | – | skipped: PDF 404 on NSE |
 | HAVELLS | 62 | 10 |
 | HAL | 72 | 0 |
-| ICICIGI | 67 | 5 |
+| ICICIGI | 65 | 7 |
 | IOC | 60 | 12 |
 | INDIGO | – | skipped: PDF 404 on NSE |
 | NAUKRI | 70 | 2 |
 | LTIM | – | skipped: no filing on NSE |
 | PIDILITIND | 72 | 0 |
 | PFC | – | skipped: truncated PDF on NSE |
-| SIEMENS | 70 | 2 |
+| SIEMENS | 69 | 3 |
 | TATAPOWER | 71 | 1 |
-| TORNTPHARM | 63 | 9 |
+| TORNTPHARM | 61 | 11 |
 | VEDL | 71 | 1 |
 
-TATAMOTORS has demerged; its filings are under TMPV and TMCV. Only TATASTEEL needs a per-company override.
+TATAMOTORS has demerged; its filings are under TMPV and TMCV. Per-company overrides: TATASTEEL, APOLLOHOSP.
 
 ## Known limits
 - Scanned (image) PDFs, or tables whose numbers aren't extractable text (e.g. ETERNAL), go to review.csv.

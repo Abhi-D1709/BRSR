@@ -66,7 +66,7 @@ QUANTITY_UNITS = {
         (r"million\s+kilo\s*-?\s*lit\w*|million\s+kl\b|\bmn\s*kl\b|(?:million|mn)\s+(?:cubic\s+met\w*|m3\b|m³)", 1e6),
         (r"kilo\s*-?\s*lit(?:re|er)s?|\bkl\b|\bm3\b|m³|cubic\s+met", 1.0),
         (r"million\s+lit(?:re|er)s?|mega\s*lit(?:re|er)s?|\bML\b|\bmn\.?\s*l\b|\bmn\.?\s*lit", 1e3),
-        (r"\blit(?:re|er)s\b", 1e-3),
+        (r"\blit(?:re|er)s\b|\(\s*[lI]\s*/\s*(?:rupee|₹|inr|usd)", 1e-3),
     ],
     "ghg": [  # base tonnes CO2e
         (r"\bkt\s*co|kilo\s*-?\s*tonnes?|thousand\s+(?:metric\s+)?tonnes|'000\s*t", 1e3),
@@ -94,7 +94,7 @@ def quantity_factor(kind: str, text: str, last: bool = False) -> float | None:
 
 def per_denominator(text: str) -> float:
     """'per ₹ crore' / '/crore' style denominators in intensity labels -> divisor to per-rupee."""
-    m = re.search(r"(?:per|/)\s*(?:₹|`|\$|rs\.?|inr|usd|[IJR](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
+    m = re.search(r"(?:per|/)\s*(?:₹|`|\$|rs\.?|inr|usd|[IJRH](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
     return scale_of(m.group(1)) if m else 1.0
 
 
