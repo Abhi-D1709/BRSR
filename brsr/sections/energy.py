@@ -3,7 +3,8 @@ from ..spec import GAP, Section, two_years as R
 
 
 def L(x):
-    return r"\(\s*" + r"\s*\+\s*".join(x) + r"\s*\)"
+    # optional unit between label and letter marker: "consumption – Gigajoules (A)"
+    return r"[^()\n\d]{0,30}?\(\s*" + r"\s*\+\s*".join(x) + r"\s*\)"
 
 
 SECTION = Section(

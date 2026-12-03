@@ -71,18 +71,22 @@ QUANTITY_UNITS = {
     "ghg": [  # base tonnes CO2e
         (r"\bkt\s*co|kilo\s*-?\s*tonnes?|thousand\s+(?:metric\s+)?tonnes|'000\s*t", 1e3),
         (r"million\s+(?:metric\s+)?tonnes", 1e6),
+        (r"\bkg\s*co", 1e-3),
         (r"tco|tonnes?|\bmt\b", 1.0),
     ],
 }
 
 
-def quantity_factor(kind: str, text: str) -> float | None:
-    """First unit of `kind` mentioned in text -> factor to base unit, or None."""
+def quantity_factor(kind: str, text: str, last: bool = False) -> float | None:
+    """First (or, for headers, last/nearest) unit of `kind` in text -> factor to base unit, or None."""
     best = None
     for rx, f in QUANTITY_UNITS.get(kind, []):
-        m = re.search(rx, text or "", re.I)
-        if m and (best is None or m.start() < best[0]):
-            best = (m.start(), f)
+        ms = list(re.finditer(rx, text or "", re.I))
+        if not ms:
+            continue
+        pos = ms[-1].start() if last else ms[0].start()
+        if best is None or (pos > best[0] if last else pos < best[0]):
+            best = (pos, f)
     return best[1] if best else None
 
 

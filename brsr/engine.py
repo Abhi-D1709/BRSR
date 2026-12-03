@@ -20,7 +20,7 @@ from .xbrl import Fact
 
 # footnote / abbreviation markers: (1) (a) (*) (KMP) (BoD), and bare * # ^
 _MARKERS = re.compile(r"\(\s*(?:\d{1,2}|[a-z]|[ivx]{1,4}|\*+|[A-Za-z]{2,5})\s*\)|[*#^@$]+")
-_YEAR = re.compile(r"^\W*(?:fy)?\s*(?:19|20)\d\d(?:\s*-\s*\d{2,4})?\W*$", re.I)
+_YEAR = re.compile(r"^\W*(?:fy)?\s*(?:(?:19|20)\d\d(?:\s*-\s*\d{2,4})?|\d{2}\s*-\s*\d{2})\W*$", re.I)
 _UNIT_WORD = re.compile(r"(?i)^(cr|crores?|lakhs?|lacs?|mn|million)\.?$")
 SCALE_FACTORS = {10: "x10", 100: "x100 (lakh<->crore, or %)", 1e3: "x1,000 (thousand / MJ<->GJ)",
                  1e5: "x1 lakh", 1e6: "x1 million", 1e7: "x1 crore", 1e9: "x1 billion"}
@@ -100,16 +100,37 @@ def page_texts(pdf_path: str) -> list[str]:
     return _PAGES[pdf_path]
 
 
-def section_text(pages: list[str], sec: Section) -> list[tuple[str, int, int]]:
-    """Candidate (text, page_no, hint_offset) blocks: hint page + next page."""
+_SPLIT: dict = {}
+
+
+def split_page(pdf_path: str, i: int) -> str:
+    """Page text read as two columns (left half, then right half): for 2-column report layouts
+    where a table sits beside unrelated prose and its labels start mid-line."""
+    key = (pdf_path, i)
+    if key not in _SPLIT:
+        with pdfplumber.open(pdf_path) as pdf:
+            p = pdf.pages[i].dedupe_chars()
+            w, h = p.width, p.height
+            _SPLIT[key] = "\n".join((p.crop(b).extract_text() or "") for b in ((0, 0, w / 2, h), (w / 2, 0, w, h)))
+    return _SPLIT[key]
+
+
+def section_text(pages: list[str], sec: Section, pdf_path: str | None = None) -> list[tuple[str, int, int]]:
+    """Candidate (text, page_no, hint_offset) blocks: hint page + next page, plus (with pdf_path)
+    the same pages read column-wise."""
     rx = re.compile(sec.hint, re.I)
-    out = []
+    out, split = [], []
     for i, t in enumerate(pages):
         m = rx.search(t)
         if m:
             nxt = pages[i + 1] if i + 1 < len(pages) else ""
             out.append((t + "\n" + nxt, i + 1, m.start()))
-    return out
+            if pdf_path and len(split) < 6:
+                st = split_page(pdf_path, i) + "\n" + (split_page(pdf_path, i + 1) if nxt else "")
+                ms = rx.search(st)
+                if ms:
+                    split.append((st, i + 1, ms.start()))
+    return out + split
 
 
 @dataclass
@@ -170,6 +191,11 @@ def find_windows(block: str, page: int, hint_pos: int, sec: Section) -> dict:
 
     first_label = min(labelled) if labelled else 0
     header = "\n".join(pre + lines[:first_label])
+    # scale notes printed *below* the table ("Note - Remuneration values are in crores")
+    after = "\n".join(lines[first_label: first_label + 25]) if labelled else ""
+    note = re.search(r"(?i)(?:values?|amounts?|figures?|remuneration)\s+(?:are\s+|is\s+)?(?:in|stated\s+in)\s+(?:₹|rs\.?|inr)?\s*(crores?|lakhs?|million)", after)
+    if note:
+        header = f"(in {note.group(1)})\n" + header
     out: dict = {}
     for i in sorted(labelled):
         nxt = min([k for k in labelled if k > i] + [len(lines), i + 6])
@@ -192,6 +218,15 @@ def find_windows(block: str, page: int, hint_pos: int, sec: Section) -> dict:
 
 
 # ---------------------------------------------------------------- conversion & matching
+def _sig_close(v: float, x: float, fact) -> bool:
+    """XBRL intensity rounded to its own significant digits (e.g. 0.0000004388 vs PDF 438.77/crore)."""
+    digits = fact.value.lstrip("-").replace(".", "").lstrip("0").rstrip("0") if fact is not None else ""
+    if len(digits) < 2 or not x:
+        return False
+    return abs(v - x) <= 0.5 * 10 ** (1 - len(digits)) * abs(x) * (1 + 1e-9)
+
+
+
 def convert(n: Num, kind: str, ctx: str, header: str, sec_unit: str | None) -> tuple[float, float]:
     """Convert a PDF number to the XBRL base unit; return (value, tolerance)."""
     if kind == "count":
@@ -200,13 +235,13 @@ def convert(n: Num, kind: str, ctx: str, header: str, sec_unit: str | None) -> t
         hs = units.detect_header_scale(ctx)
         f = n.inline_scale or (hs if hs != 1.0 else units.detect_header_scale(header))
     elif kind in ("energy", "water", "ghg"):
-        f = units.quantity_factor(kind, ctx) or units.quantity_factor(kind, header) or 1.0
+        f = units.quantity_factor(kind, ctx) or units.quantity_factor(kind, header, last=True) or 1.0
     elif kind.startswith("physical:"):    # denominator is company-chosen (FTE, tonne, ...): numerator only
         q = kind.split(":")[1]
-        f = units.quantity_factor(q, ctx) or units.quantity_factor(q, header) or 1.0
+        f = units.quantity_factor(q, ctx) or units.quantity_factor(q, header, last=True) or 1.0
     elif kind.startswith("intensity:"):
         q = kind.split(":")[1]
-        f = (units.quantity_factor(q, ctx) or units.quantity_factor(q, header) or 1.0) / units.per_denominator(ctx)
+        f = (units.quantity_factor(q, ctx) or units.quantity_factor(q, header, last=True) or 1.0) / units.per_denominator(ctx)
     else:
         f = 1.0
     v = n.raw * f
@@ -271,7 +306,9 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
             if ni in assigned.values():
                 continue
             v, _ = conv(nums[ni], c)
-            if v and nums[ni].dec > digits and abs(v / fac - raw) < unit * (1 + 1e-9):
+            if v and ((nums[ni].dec > digits and abs(v / fac - raw) < unit * (1 + 1e-9))
+                      or (abs(v - x) <= 1e-7 * abs(x) and abs(x) >= 1000)     # last-decimal noise on large values
+                      or (c.kind.startswith(("intensity:", "physical:")) and ni == ci and _sig_close(v, x, fact))):
                 assigned[ci] = ni
                 rounded.add(ci)
                 break
@@ -294,7 +331,7 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
                 basis[ci] = (ni, "BASIS_DIFF", "PPP intensity: XBRL holds the PDF figure on the PDF's own basis")
                 break
             hit = next((k for k in ((3, 5, 6, 7) if ppp else (5, 6, 7))
-                        if v and _close(v / 10 ** k, x, tol / 10 ** k)), None)
+                        if v and (_close(v / 10 ** k, x, tol / 10 ** k) or _sig_close(v / 10 ** k, x, fact))), None)
             if hit:
                 basis[ci] = (ni, "BASIS_DIFF" if ppp else "MATCH",
                              f"PDF intensity is per 10^{hit} (e.g. per ₹ crore / million USD); XBRL per unit")
@@ -384,8 +421,8 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
 
 def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
     idx, per = index_facts(facts), periods(facts)
-    blocks = section_text(page_texts(pdf_path), sec)
-    wins_per_block = [find_windows(block, page, pos, sec) for block, page, pos in blocks[:60]]
+    blocks = section_text(page_texts(pdf_path), sec, pdf_path)
+    wins_per_block = [find_windows(block, page, pos, sec) for block, page, pos in (blocks[:60] + blocks[-6:] if len(blocks) > 60 else blocks)]
     best: list[dict] = []
     for row in sec.rows:
         results = []
