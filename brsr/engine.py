@@ -408,6 +408,8 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
             rec.update(pdf_raw=n.text, pdf_value=v)
             if x is None:
                 rec["status"] = "XBRL_MISSING"
+            elif x == 0 and v == 0:                      # "NA"/"-"/"Nil" in PDF, 0 in XBRL
+                rec["status"] = "MATCH"
             else:
                 rec["status"] = "MISMATCH"
                 rec["note"] = (rec["note"] + "; " if rec["note"] else "") + f"diff={x - v:,.6g}"

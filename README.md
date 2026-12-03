@@ -74,12 +74,15 @@ OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 | JSWSTEEL | 72 | 0 |  |
 | ADANIPORTS | 71 | 1 | workers 833 vs 883 |
 | DRREDDY | 67 | 5 | third-party water PY −6 |
-| TATAMOTORS | – | – | skipped: no filing on NSE |
+| TATAMOTORS | – | – | demerged: use TMPV / TMCV (below) |
+| TMPV | 66 | 6 | medians filed in ₹ lakh, rounded (21 vs 20.6 lakh) |
+| TMCV | 61 | 11 | medians filed in ₹ lakh, rounded; GHG PPP/physical rows need manual check |
 
 Only TATASTEEL needed a per-company override; all other layouts are handled generically.
 
 ## Known limits
 - Scanned (image) PDFs are not supported.
 - Two-column pages are also read column-wise; heavily scrambled layouts (e.g. HUL KMP row) go to review.csv.
+- BSE: its API (api.bseindia.com) returns Akamai 'Access Denied' to scripts, so filings NSE can't serve (HDFCBANK, SUNPHARMA, TITAN PDFs) must be downloaded manually and run with `--pdf/--xbrl/--name`.
 - PPP intensity denominators vary between companies (per ₹ PPP, per USD, per million USD), so these rows are often flagged.
 - NSE file links sometimes 404 on one archive host (.in/.com); both are tried.
