@@ -92,7 +92,11 @@ def download(symbol: str, fy: str | None, outdir: str, s: requests.Session | Non
     paths = []
     for url in (pdf_url, xml_url):
         p = os.path.join(outdir, os.path.basename(url))
-        if not os.path.exists(p):
-            open(p, "wb").write(_get_archive(s, url))
+        if not os.path.exists(p) or os.path.getsize(p) == 0:
+            data = _get_archive(s, url)           # raises before any file is created
+            if p.endswith(".pdf") and not data.startswith(b"%PDF"):
+                raise ValueError(f"not a PDF: {url}")
+            with open(p, "wb") as fh:
+                fh.write(data)
         paths.append(p)
     return paths[0], paths[1], rec

@@ -13,6 +13,6 @@ SECTION = Section(
         R("Scope2", r"total\s+scope\s*2\s+emissions", "TotalScope2Emissions", "ghg"),
         R("IntensityPerRupee", S12 + GAP + r"\brupee\b", "TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnover", "intensity:ghg", exclude=r"adjusted|\bppp\b|physical\s+output"),
         R("IntensityPPP", S12 + GAP + r"(?:adjusted|\bppp\b)", "TotalScope1AndScope2EmissionsIntensityPerRupeeOfTurnoverAdjustedForPurchasingPowerParity", "intensity:ghg", exclude=r"physical\s+output"),
-        R("IntensityPhysical", S12 + GAP + r"physical\s+output", "TotalScope1AndScope2EmissionsIntensityInTermOfPhysicalOutput", "intensity:ghg"),
+        R("IntensityPhysical", S12 + GAP + r"physical\s+output", "TotalScope1AndScope2EmissionsIntensityInTermOfPhysicalOutput", "physical:ghg"),
     ),
 )

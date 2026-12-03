@@ -64,7 +64,11 @@ class Num:
     text: str
 
 
+_XREF = re.compile(r"(?i)\b(?:pages?|pg\.?|annexure|schedule|note|section)\s*[-–:#]?\s*[\w.]*\d+(?:\s*(?:to|-|–|&|and)\s*\d+)*")
+
+
 def numbers(text: str) -> list[Num]:
+    text = _XREF.sub(" ", text)
     toks = _MARKERS.sub(" ", text).replace("%", " ").split()
     joined: list[str] = []
     for t in toks:
@@ -91,7 +95,8 @@ _PAGES: dict = {}
 def page_texts(pdf_path: str) -> list[str]:
     if pdf_path not in _PAGES:
         with pdfplumber.open(pdf_path) as pdf:
-            _PAGES[pdf_path] = [p.extract_text() or "" for p in pdf.pages]
+            # dedupe_chars: bold text is often drawn twice ("MMeeddiiaann")
+            _PAGES[pdf_path] = [p.dedupe_chars().extract_text() or "" for p in pdf.pages]
     return _PAGES[pdf_path]
 
 
@@ -176,7 +181,7 @@ def find_windows(block: str, page: int, hint_pos: int, sec: Section) -> dict:
             tail = span[min(m.end(), len(span)):]
             if label_txt.endswith(")"):
                 tail = re.sub(r"^\d{1,3}(?=\s)", " ", tail)      # glued footnote "(E)72"
-            if row.total_line:
+            if row.total_line and len(numbers(tail.split("\n")[0])) < len(row.cells):
                 for l in tail.splitlines()[1:]:
                     if re.match(r"^\W*total\b", l, re.I):
                         tail = re.sub(r"^\W*total\b", "", l, flags=re.I)
@@ -196,6 +201,9 @@ def convert(n: Num, kind: str, ctx: str, header: str, sec_unit: str | None) -> t
         f = n.inline_scale or (hs if hs != 1.0 else units.detect_header_scale(header))
     elif kind in ("energy", "water", "ghg"):
         f = units.quantity_factor(kind, ctx) or units.quantity_factor(kind, header) or 1.0
+    elif kind.startswith("physical:"):    # denominator is company-chosen (FTE, tonne, ...): numerator only
+        q = kind.split(":")[1]
+        f = units.quantity_factor(q, ctx) or units.quantity_factor(q, header) or 1.0
     elif kind.startswith("intensity:"):
         q = kind.split(":")[1]
         f = (units.quantity_factor(q, ctx) or units.quantity_factor(q, header) or 1.0) / units.per_denominator(ctx)
@@ -235,6 +243,7 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
 
     # 1. XBRL-guided in-order match
     assigned: dict[int, int] = {}
+    rounded: set[int] = set()
     pos = 0
     for ci, c in enumerate(row.cells):
         x = xv[ci][0]
@@ -246,23 +255,49 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
                 assigned[ci], pos = ni, ni + 1
                 break
 
-    # XBRL rounded to fewer decimals than the PDF: compare in the filing's own units.
-    # Only for non-zero XBRL values with >= 2 significant digits (a bare 0 is never "rounded").
+    # XBRL rounded/truncated to fewer decimals than the PDF (incl. integers): compare in the
+    # filing's own units. Only for XBRL values with >= 2 significant digits (a bare 0 is never "rounded").
     for ci, c in enumerate(row.cells):
         x, fact = xv[ci]
-        if ci in assigned or not x or fact is None or "." not in fact.value:
+        if ci in assigned or not x or fact is None:
             continue
         raw = fact.as_float()
-        digits = fact.value.split(".")[1].rstrip("0")
-        if not raw or len(re.sub(r"^0+", "", fact.value.replace(".", "").lstrip("-0"))) < 2:
+        digits = len(fact.value.split(".")[1].rstrip("0")) if "." in fact.value else 0
+        if not raw or len(fact.value.replace(".", "").replace("-", "").strip("0")) < 2:
             continue
         fac = x / raw
+        unit = 10 ** -digits
         for ni in range(len(nums)):
             if ni in assigned.values():
                 continue
             v, _ = conv(nums[ni], c)
-            if v and math.isclose(round(v / fac, len(digits)), raw, rel_tol=1e-9):
+            if v and nums[ni].dec > digits and abs(v / fac - raw) < unit * (1 + 1e-9):
                 assigned[ci] = ni
+                rounded.add(ci)
+                break
+
+    # intensity basis: XBRL is per rupee; PDF may print per ₹ crore / lakh / million (or per million USD
+    # for PPP) without the denominator being detected. XBRL == PDF / 10^k is then not an error.
+    basis: dict[int, tuple] = {}
+    for ci, c in enumerate(row.cells):
+        x, fact = xv[ci]
+        if ci in assigned or not x or not c.kind.startswith("intensity:"):
+            continue
+        ppp = "PurchasingPowerParity" in c.concept
+        order = sorted(range(len(nums)), key=lambda i: abs(i - ci))
+        for ni in order:
+            if ni in assigned.values():
+                continue
+            v, tol = conv(nums[ni], c)
+            raw_x = fact.as_float()
+            if ppp and raw_x and math.isclose(nums[ni].raw, raw_x, rel_tol=0.01):
+                basis[ci] = (ni, "BASIS_DIFF", "PPP intensity: XBRL holds the PDF figure on the PDF's own basis")
+                break
+            hit = next((k for k in ((3, 5, 6, 7) if ppp else (5, 6, 7))
+                        if v and _close(v / 10 ** k, x, tol / 10 ** k)), None)
+            if hit:
+                basis[ci] = (ni, "BASIS_DIFF" if ppp else "MATCH",
+                             f"PDF intensity is per 10^{hit} (e.g. per ₹ crore / million USD); XBRL per unit")
                 break
 
     # positional guess: drop lone single digits (subscripts like CO2) when there are too many numbers
@@ -283,8 +318,17 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
             n = nums[assigned[ci]]
             v, tol = conv(n, c)
             rec.update(pdf_raw=n.text, pdf_value=v, status="MATCH")
-            if abs(v - x) > tol:
+            if ci in rounded:
+                rec["note"] = (rec["note"] + "; " if rec["note"] else "") + "XBRL rounded/truncated vs PDF"
+            elif abs(v - x) > tol:
                 rec["note"] = (rec["note"] + "; " if rec["note"] else "") + "differs by PDF rounding (<=1 last digit)"
+            out.append(rec)
+            continue
+        if ci in basis:
+            ni, st, note = basis[ci]
+            v, _ = conv(nums[ni], c)
+            rec.update(pdf_raw=nums[ni].text, pdf_value=v, status=st,
+                       note=(rec["note"] + "; " if rec["note"] else "") + note)
             out.append(rec)
             continue
         # 2a. XBRL holds the PDF number as printed, but PDF unit != XBRL unit
@@ -341,7 +385,7 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
 def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
     idx, per = index_facts(facts), periods(facts)
     blocks = section_text(page_texts(pdf_path), sec)
-    wins_per_block = [find_windows(block, page, pos, sec) for block, page, pos in blocks[:6]]
+    wins_per_block = [find_windows(block, page, pos, sec) for block, page, pos in blocks[:60]]
     best: list[dict] = []
     for row in sec.rows:
         results = []
@@ -357,9 +401,12 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
         best += results[0] if results else _not_found(row, idx, per)
     for r in best:
         r["section"] = sec.name
-        r["final_value"] = r["xbrl_value"] if r["status"] in ("MATCH", "PDF_NOT_FOUND", "NOT_REPORTED") else r["pdf_value"]
+        r["final_value"] = r["xbrl_value"] if r["status"] in ("MATCH", "PDF_NOT_FOUND", "NOT_REPORTED", "BASIS_DIFF") else r["pdf_value"]
         if r["status"] == "PDF_NOT_FOUND":
-            r["note"] = (r["note"] + "; " if r["note"] else "") + "review manually; using XBRL"
+            xref = any(_XREF.search(b) and re.search(r"(?i)\brefer", b) for b, _, _ in blocks[:60])
+            r["note"] = (r["note"] + "; " if r["note"] else "") + (
+                "PDF cross-refers to another document (e.g. 'refer page N'); using XBRL" if xref
+                else "review manually; using XBRL")
     return best
 
 

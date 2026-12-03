@@ -15,7 +15,7 @@ def _cells(num_concept, med_concept):
 SECTION = Section(
     name="remuneration",
     title="Details of Remuneration/Salary/Wages (P5 EI-3)",
-    hint=r"details\s+of\s+remuneration|median\s+remuneration|remuneration\s*/\s*salary\s*/\s*wages",
+    hint=r"details\s+of\s+remuneration\s*/\s*salary|median\s+remuneration|remuneration\s*/\s*salary\s*/\s*wages",
     unit_kind="money",
     end=r"focal\s+point|internal\s+mechanisms?\s+in\s+place\s+to\s+redress",
     max_lines=140,
@@ -29,7 +29,7 @@ SECTION = Section(
         Row("Employees", r"employees\W*(?:\(\w{1,2}\)\W*)?other(?:\s+than\s+(?:the\s+)?(?:bod|board)\w*(?:\s+and\s+kmp)?)?",
             _cells("NumberOfEmployeesOtherThanBodAndKMPForRemunerationOrSalaryOrWages",
                    "MedianOfRemunerationOrSalaryOrWagesOfEmployeesOtherThanBodAndKMP"), total_line=True),
-        Row("Workers", r"^\W*workers?\b",
+        Row("Workers", r"^\W*workers?\b|(?<=\s)workers?\W{0,2}(?=\s+(?:\d|-|–|nil|na\b|n\.a))",
             _cells("NumberOfWorkersForRemunerationOrSalaryOrWages",
                    "MedianOfRemunerationOrSalaryOrWagesOfWorkers")),
         Row("FemaleWagesPct", r"gross\s+wages\s+paid\s+to\s+females?",

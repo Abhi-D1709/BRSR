@@ -60,12 +60,12 @@ def detect_header_scale(text: str) -> float:
 QUANTITY_UNITS = {
     "energy": [  # base GJ
         (r"\bPJ\b|peta\s*joules?", 1e6), (r"\bTJ\b|tera\s*joules?", 1e3), (r"\bGJ\b|giga\s*joules?", 1.0),
-        (r"\bMJ\b|mega\s*joules?", 1e-3), (r"\bGWh\b", 3600.0), (r"\bMWh\b", 3.6), (r"\bkWh\b", 0.0036),
+        (r"\bMJ\b|mega\s*joules?", 1e-3), (r"\bkJ\b|kilo\s*joules?", 1e-6), (r"\bGWh\b", 3600.0), (r"\bMWh\b", 3.6), (r"\bkWh\b", 0.0036),
     ],
     "water": [  # base kilolitres
         (r"million\s+kilo\s*-?\s*lit\w*|million\s+kl\b|\bmn\s*kl\b", 1e6),
         (r"kilo\s*-?\s*lit(?:re|er)s?|\bkl\b|\bm3\b|m³|cubic\s+met", 1.0),
-        (r"million\s+lit(?:re|er)s?|mega\s*lit(?:re|er)s?|\bML\b", 1e3),
+        (r"million\s+lit(?:re|er)s?|mega\s*lit(?:re|er)s?|\bML\b|\bmn\.?\s*l\b|\bmn\.?\s*lit", 1e3),
         (r"\blit(?:re|er)s\b", 1e-3),
     ],
     "ghg": [  # base tonnes CO2e
@@ -88,14 +88,14 @@ def quantity_factor(kind: str, text: str) -> float | None:
 
 def per_denominator(text: str) -> float:
     """'per ₹ crore' / '/crore' style denominators in intensity labels -> divisor to per-rupee."""
-    m = re.search(r"(?:per|/)\s*(?:₹|`|rs\.?|inr|[IJ](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
+    m = re.search(r"(?:per|/)\s*(?:₹|`|\$|rs\.?|inr|usd|[IJ](?=\s))?\s*(crores?|cr|lakhs?|lacs?|million|mn)\b", text or "", re.I)
     return scale_of(m.group(1)) if m else 1.0
 
 
 # XBRL unit measure (numerator) -> factor to base unit. Denominators (/INR) are per rupee already.
 # NOTE: "MtCO2e" is used by most NSE filers for *metric* tonnes (e.g. Infosys 11,483), so factor 1.
 XBRL_UNITS = {
-    "gj": 1.0, "mj": 1e-3, "tj": 1e3, "pj": 1e6, "kwh": 0.0036, "mwh": 3.6, "gwh": 3600.0,
+    "gj": 1.0, "mj": 1e-3, "kj": 1e-6, "tj": 1e3, "pj": 1e6, "kwh": 0.0036, "mwh": 3.6, "gwh": 3600.0,
     "kl": 1.0, "kilolitre": 1.0, "kiloliter": 1.0, "m3": 1.0, "ml": 1e3, "megalitre": 1e3, "litre": 1e-3,
     "tco2e": 1.0, "mtco2e": 1.0, "ktco2e": 1e3,
     "inr": 1.0, "pure": 1.0, "kg": 1e-3, "mt": 1.0, "tonne": 1.0,

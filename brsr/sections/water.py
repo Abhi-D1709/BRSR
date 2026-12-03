@@ -17,6 +17,6 @@ SECTION = Section(
         R("TotalConsumption", r"total\s+volume\s+of\s+water\s+consumption", "TotalVolumeOfWaterConsumption", "water"),
         R("IntensityPerRupee", r"water\s+intensity\s+per\s+rupee\b" + GAP + r"turnover", "WaterIntensityPerRupeeOfTurnover", "intensity:water", exclude=r"adjusted|\bppp\b|physical\s+output"),
         R("IntensityPPP", r"water\s+intensity\s+per\b" + GAP + r"(?:adjusted|\bppp\b)", "WaterIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity", "intensity:water", exclude=r"physical\s+output"),
-        R("IntensityPhysical", r"water\s+intensity\s+in\s+terms?" + GAP + r"physical", "WaterIntensityInTermOfPhysicalOutput", "intensity:water"),
+        R("IntensityPhysical", r"water\s+intensity\s+in\s+terms?" + GAP + r"physical", "WaterIntensityInTermOfPhysicalOutput", "physical:water"),
     ),
 )

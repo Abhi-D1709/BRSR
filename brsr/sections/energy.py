@@ -24,6 +24,6 @@ SECTION = Section(
         R("Total", r"total\s+energy\s+consum\w*" + GAP + L("ABCDEF"), "TotalEnergyConsumedFromRenewableAndNonRenewableSources", "energy"),
         R("IntensityPerRupee", r"energy\s+intensity\s+per\s+rupee\b" + GAP + r"turnover", "EnergyIntensityPerRupeeOfTurnover", "intensity:energy", exclude=r"adjusted|\bppp\b|physical\s+output"),
         R("IntensityPPP", r"energy\s+intensity\s+per\b" + GAP + r"(?:adjusted|\bppp\b)", "EnergyIntensityPerRupeeOfTurnoverAdjustingForPurchasingPowerParity", "intensity:energy", exclude=r"physical\s+output"),
-        R("IntensityPhysical", r"energy\s+intensity\s+in\s+terms?" + GAP + r"physical", "EnergyIntensityInTermOfPhysicalOutput", "intensity:energy"),
+        R("IntensityPhysical", r"energy\s+intensity\s+in\s+terms?" + GAP + r"physical", "EnergyIntensityInTermOfPhysicalOutput", "physical:energy"),
     ),
 )

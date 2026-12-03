@@ -15,7 +15,7 @@ import os
 from brsr import engine, xbrl
 from brsr.sections import SECTIONS
 
-OK = ("MATCH", "NOT_REPORTED")
+OK = ("MATCH", "NOT_REPORTED", "BASIS_DIFF")
 FIELDS = ["symbol", "section", "row", "col", "status", "confidence", "xbrl_raw", "xbrl_unit", "xbrl_value", "pdf_value", "final_value",
           "pdf_raw", "pdf_page", "concept", "xbrl_context", "note"]
 
@@ -78,7 +78,7 @@ def main():
         review.extend(r for r in rows if r["status"] not in OK or r["confidence"] != "high"
                       or (r["note"] or "").startswith("[override]"))
         rec = {"symbol": name, "result": "ok", "values": len(rows)}
-        for st in ("MATCH", "NOT_REPORTED", "MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH", "PDF_NOT_FOUND", "XBRL_MISSING"):
+        for st in ("MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH", "PDF_NOT_FOUND", "XBRL_MISSING"):
             rec[st] = sum(r["status"] == st for r in rows)
         summary.append(rec)
 
@@ -107,7 +107,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         w.writeheader()
         w.writerows(review)
-    keys = ["symbol", "result", "values", "MATCH", "NOT_REPORTED", "MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH",
+    keys = ["symbol", "result", "values", "MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH",
             "PDF_NOT_FOUND", "XBRL_MISSING"]
     with open(os.path.join(a.out, "summary.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys)

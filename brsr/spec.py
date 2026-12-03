@@ -40,7 +40,7 @@ class Section:
     rows: tuple
     unit_kind: str | None = None       # header unit to detect: money | energy | water | ghg
     end: str = r"^\s*(?:\d{1,2}\.|Q\.?\s*\d{1,2})\s+[A-Z]"   # text marking the next question
-    max_lines: int = 90
+    max_lines: int = 160
 
     def with_overrides(self, ov: dict) -> "Section":
         rows = []
