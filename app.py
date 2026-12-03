@@ -158,7 +158,7 @@ if page == "Overview":
     with left:
         st.subheader("Companies")
         ct = company_table()
-        st.dataframe(ct, hide_index=True, use_container_width=True, height=460,
+        st.dataframe(ct, hide_index=True, width="stretch", height=460,
                      column_config={"Verified %": st.column_config.ProgressColumn(
                          "Verified %", min_value=0, max_value=100, format="%.1f%%")})
     with right:
@@ -178,7 +178,7 @@ if page == "Overview":
                 return ("PDF not available on NSE (404)" if "404" in s else "PDF on NSE is truncated" if "truncated" in s
                         else "No BRSR filing listed on NSE" if "no BRSR" in s else s[:80])
             st.dataframe(pd.DataFrame({"Company": skipped["symbol"], "Reason": skipped["result"].map(reason)}),
-                         hide_index=True, use_container_width=True)
+                         hide_index=True, width="stretch")
 
 elif page == "Company report":
     cos = sorted(ok_cos["symbol"])
@@ -260,7 +260,7 @@ elif page == "Company report":
                                  .rename(columns={"row": "Row", "col": "Column", "status": "Status", "xbrl_raw": "XBRL (as filed)",
                                                   "xbrl_unit": "XBRL unit", "pdf_raw": "PDF (as printed)",
                                                   "pdf_page": "PDF page", "note": "Note"}),
-                                 hide_index=True, use_container_width=True)
+                                 hide_index=True, width="stretch")
 
 elif page == "Discrepancies":
     st.title("Discrepancies")
@@ -281,7 +281,7 @@ elif page == "Discrepancies":
         "XBRL (as filed)": d["xbrl_raw"], "XBRL unit": d["xbrl_unit"], "PDF (as printed)": d["pdf_raw"],
         "PDF page": d["pdf_page"], "Final value": d["final_value"], "Note": d["note"],
     })
-    st.dataframe(view, hide_index=True, use_container_width=True, height=600)
+    st.dataframe(view, hide_index=True, width="stretch", height=600)
     st.download_button("Download as CSV", view.to_csv(index=False).encode(), "brsr_discrepancies.csv", "text/csv")
 
 else:
@@ -296,7 +296,7 @@ else:
             lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s == "PDF_NOT_FOUND" else "PDF"),
         "xbrl_value": d["xbrl_value"], "pdf_value": d["pdf_value"], "pdf_page": d["pdf_page"], "note": d["note"],
     })
-    st.dataframe(clean.head(200), hide_index=True, use_container_width=True, height=420)
+    st.dataframe(clean.head(200), hide_index=True, width="stretch", height=420)
     c1, c2 = st.columns(2)
     c1.download_button("Download verified data (CSV)", clean.to_csv(index=False).encode(), "brsr_verified.csv", "text/csv")
     if "remuneration" in secs:
