@@ -27,9 +27,30 @@ def session() -> requests.Session:
     return s
 
 
+_BULK: dict[str, list[dict]] = {}
+
+
+def list_all(s: requests.Session | None = None) -> list[dict]:
+    """Every BRSR filing NSE lists (one request, ~1,300 records)."""
+    s = s or session()
+    r = s.get(LIST_API, params={"index": "equities"}, timeout=120)
+    r.raise_for_status()
+    d = r.json()
+    return d.get("data", d) if isinstance(d, dict) else d
+
+
+def use_listing(records: list[dict]) -> None:
+    """Answer list_filings() from a bulk listing instead of one API call per symbol."""
+    _BULK.clear()
+    for rec in records:
+        _BULK.setdefault(str(rec.get("symbol", "")).upper(), []).append(rec)
+
+
 def list_filings(symbol: str, s: requests.Session | None = None, tries: int = 3) -> list[dict]:
     """BRSR filings for a symbol. NSE sometimes returns an empty list or 401 under load: retry."""
     import time
+    if symbol.upper() in _BULK:
+        return _BULK[symbol.upper()]
     s = s or session()
     data = []
     for i in range(tries):

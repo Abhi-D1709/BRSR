@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--section", nargs="*", default=list(SECTIONS), choices=list(SECTIONS))
     ap.add_argument("--dump", metavar="KEYWORD")
     ap.add_argument("--out", default="output")
+    ap.add_argument("--listing", help="bulk NSE listing JSON (tools/listing.py) to avoid per-symbol lookups")
+    ap.add_argument("--skip-done", action="store_true", help="reuse <out>/<SYMBOL>.csv if present (resume a run)")
     a = ap.parse_args()
 
     if a.dump:
@@ -73,8 +75,8 @@ def main():
     overrides = load_overrides()
     review, summary = [], []
 
-    def handle(name, x, pdf):
-        rows = process(name, x, pdf, a.section, overrides, a.out)
+    def handle(name, x, pdf, rows=None):
+        rows = rows if rows is not None else process(name, x, pdf, a.section, overrides, a.out)
         review.extend(r for r in rows if r["status"] not in OK or r["confidence"] != "high"
                       or (r["note"] or "").startswith("[override]"))
         rec = {"symbol": name, "result": "ok", "values": len(rows)}
@@ -87,8 +89,14 @@ def main():
     if a.symbol:
         from brsr import nse
         s = nse.session()
+        if a.listing:
+            nse.use_listing(json.load(open(a.listing)))
         for sym in a.symbol:
             sym = sym.upper()
+            done = os.path.join(a.out, f"{sym}.csv")
+            if a.skip_done and os.path.exists(done):
+                handle(sym, None, None, list(csv.DictReader(open(done))))
+                continue
             try:
                 pdf, x, _ = nse.download(sym, a.fy, os.path.join("data", sym), s)
             except Exception as e:  # keep going on other companies
