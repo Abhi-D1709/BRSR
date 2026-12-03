@@ -217,7 +217,7 @@ ADANIENT,ghg,IntensityPhysical,current,MATCH,high,129,tCO2e,129.0,129.0,129.0,12
 ADANIENT,ghg,IntensityPhysical,previous,MATCH,high,81,tCO2e,81.0,81.0,81.0,81,21,TotalScope1AndScope2EmissionsIntensityInTermOfPhysicalOutput,DPYMain,
 ADANIGREEN,remuneration,BoD,Male/Number,MATCH,high,9,pure,9.0,9.0,9.0,9,19,NumberOfBoardOfDirectorsForRemunerationOrSalaryOrWages,D_Male_p5,
 ADANIGREEN,remuneration,BoD,Male/Median,MATCH,high,1,INR,1.0,1.0,1.0,1,19,MedianOfRemunerationOrSalaryOrWagesOfBoardOfDirectors,D_Male_p5,
-ADANIGREEN,remuneration,BoD,Female/Number,MISMATCH,high,1,pure,1.0,1.0,1.0,1,19,NumberOfBoardOfDirectorsForRemunerationOrSalaryOrWages,D_Female_p5,diff=0
+ADANIGREEN,remuneration,BoD,Female/Number,MATCH,high,1,pure,1.0,1.0,1.0,1,19,NumberOfBoardOfDirectorsForRemunerationOrSalaryOrWages,D_Female_p5,
 ADANIGREEN,remuneration,BoD,Female/Median,MISMATCH,high,1,INR,1.0,5400000.0,5400000.0,0.54 Cr,19,MedianOfRemunerationOrSalaryOrWagesOfBoardOfDirectors,D_Female_p5,diff=-5.4e+06
 ADANIGREEN,remuneration,KMP,Male/Number,MATCH,high,5,pure,5.0,5.0,5.0,5,19,NumberOfKeyManagerialPersonnelForRemunerationOrSalaryOrWages,D_Male_p5,
 ADANIGREEN,remuneration,KMP,Male/Median,UNIT_MISMATCH,high,9,INR,9.0,90000000.0,90000000.0,9.0 Cr,19,MedianOfRemunerationOrSalaryOrWagesOfKeyManagerialPersonnel,D_Male_p5,XBRL has the PDF figure as printed (9 tagged INR) but the PDF unit differs (PDF value = 9e+07 in base units)
