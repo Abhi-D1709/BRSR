@@ -92,11 +92,39 @@ def numbers(text: str) -> list[Num]:
 _PAGES: dict = {}
 
 
+def _candidate_pages(pdf_path: str) -> set[int] | None:
+    """Fast pre-filter with poppler's pdftotext: pages matching any section hint (+ next page).
+    None (= parse every page) if pdftotext is missing or some section's hint is never found."""
+    import shutil
+    import subprocess
+    from .sections import SECTIONS
+    if not shutil.which("pdftotext"):
+        return None
+    try:
+        txt = subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", pdf_path, "-"],
+                             capture_output=True, timeout=300).stdout.decode("utf-8", "replace")
+    except Exception:
+        return None
+    pages = txt.split("\f")
+    keep: set[int] = set()
+    for sec in SECTIONS.values():
+        rx = re.compile(sec.hint, re.I)
+        hits = [i for i, t in enumerate(pages) if rx.search(t)]
+        if not hits:
+            return None
+        for i in hits:
+            keep.update((i - 1, i, i + 1, i + 2))
+    return keep
+
+
 def page_texts(pdf_path: str) -> list[str]:
+    """Per-page text (pdfplumber). Pages the pre-filter rules out are left empty."""
     if pdf_path not in _PAGES:
+        keep = _candidate_pages(pdf_path)
         with pdfplumber.open(pdf_path) as pdf:
             # dedupe_chars: bold text is often drawn twice ("MMeeddiiaann")
-            _PAGES[pdf_path] = [p.dedupe_chars().extract_text() or "" for p in pdf.pages]
+            _PAGES[pdf_path] = [p.dedupe_chars().extract_text() or "" if keep is None or i in keep else ""
+                                for i, p in enumerate(pdf.pages)]
     return _PAGES[pdf_path]
 
 
