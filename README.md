@@ -44,44 +44,94 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 ## Per-company layout rules
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
-## Results so far (FY 2025-26, NSE, 26 companies)
+## Results so far (FY 2025-26, NSE: Nifty 50 + 25 Nifty Next 50, 77 symbols)
+64 processed, 13 skipped. 4216/4608 values (91.5%) agree; the rest are in `review.csv`.
 OK = MATCH + NOT_REPORTED + BASIS_DIFF out of 72 values.
 
-| Symbol | OK | flagged | main findings |
-|---|---|---|---|
-| INFY | 72 | 0 |  |
-| TCS | 72 | 0 |  |
-| RELIANCE | 72 | 0 |  |
-| ITC | 60 | 12 | female wages % = 0; intensity units/scale |
-| TATASTEEL | 60 | 12 | Scope 1/2 unit; intensity per ₹ = 0; PPP ×10⁶ (*override) |
-| HDFCBANK | – | – | skipped: PDF 404 on NSE |
-| WIPRO | 59 | 13 | remuneration cross-referenced (manual); water consumption −11 |
-| HCLTECH | 68 | 4 | employee median filed in lakh (15 vs 14.83 lakh) |
-| SBIN | 70 | 2 |  |
-| ICICIBANK | 72 | 0 |  |
-| BHARTIARTL | 64 | 8 |  |
-| LT | 58 | 14 | PPP field holds per-rupee value |
-| MARUTI | 69 | 3 | GHG intensity tags shifted |
-| SUNPHARMA | – | – | skipped: PDF 404 on NSE |
-| HINDUNILVR | 62 | 10 | per-rupee intensities filed per ₹ crore; KMP row needs manual check |
-| ASIANPAINT | 62 | 10 | PPP intensities ×10⁷–10⁹ |
-| ULTRACEMCO | 72 | 0 |  |
-| NTPC | 62 | 10 | water withdrawal (−3M kl), water intensity tags shifted, energy/₹ |
-| ONGC | 71 | 1 |  |
-| COALINDIA | 55 | 17 | current-year energy/water/GHG differ |
-| BAJFINANCE | 69 | 3 |  |
-| TITAN | – | – | skipped: PDF 404 on NSE |
-| JSWSTEEL | 72 | 0 |  |
-| ADANIPORTS | 71 | 1 | workers 833 vs 883 |
-| DRREDDY | 67 | 5 | third-party water PY −6 |
-| TATAMOTORS | – | – | demerged: use TMPV / TMCV (below) |
-| TMPV | 66 | 6 | medians filed in ₹ lakh, rounded (21 vs 20.6 lakh) |
-| TMCV | 61 | 11 | medians filed in ₹ lakh, rounded; GHG PPP/physical rows need manual check |
+| Symbol | OK | flagged |
+|---|---|---|
+| INFY | 72 | 0 |
+| TCS | 72 | 0 |
+| RELIANCE | 72 | 0 |
+| ITC | 66 | 6 |
+| TATASTEEL | 60 | 12 |
+| HDFCBANK | – | skipped: PDF 404 on NSE |
+| WIPRO | 59 | 13 |
+| HCLTECH | 69 | 3 |
+| SBIN | 70 | 2 |
+| ICICIBANK | 72 | 0 |
+| BHARTIARTL | 64 | 8 |
+| LT | 58 | 14 |
+| MARUTI | 69 | 3 |
+| SUNPHARMA | – | skipped: PDF 404 on NSE |
+| HINDUNILVR | 62 | 10 |
+| ASIANPAINT | 62 | 10 |
+| ULTRACEMCO | 72 | 0 |
+| NTPC | 62 | 10 |
+| ONGC | 71 | 1 |
+| COALINDIA | 55 | 17 |
+| BAJFINANCE | 69 | 3 |
+| TITAN | – | skipped: PDF 404 on NSE |
+| JSWSTEEL | 72 | 0 |
+| ADANIPORTS | 71 | 1 |
+| DRREDDY | 67 | 5 |
+| TMPV | 68 | 4 |
+| TMCV | 62 | 10 |
+| AXISBANK | 68 | 4 |
+| KOTAKBANK | 57 | 15 |
+| BAJAJFINSV | 70 | 2 |
+| BAJAJ-AUTO | 64 | 8 |
+| BEL | – | skipped: PDF 404 on NSE |
+| CIPLA | 66 | 6 |
+| EICHERMOT | 56 | 16 |
+| ETERNAL | 33 | 39 |
+| GRASIM | 71 | 1 |
+| HDFCLIFE | 68 | 4 |
+| HEROMOTOCO | 70 | 2 |
+| HINDALCO | – | skipped: PDF 404 on NSE |
+| INDUSINDBK | 72 | 0 |
+| JIOFIN | 65 | 7 |
+| M&M | 66 | 6 |
+| NESTLEIND | – | skipped: PDF 404 on NSE |
+| POWERGRID | 62 | 10 |
+| SBILIFE | 65 | 7 |
+| SHRIRAMFIN | 71 | 1 |
+| TATACONSUM | 64 | 8 |
+| TECHM | 61 | 11 |
+| TRENT | 65 | 7 |
+| APOLLOHOSP | 64 | 8 |
+| ADANIENT | 68 | 4 |
+| BPCL | – | skipped: no filing on NSE |
+| ADANIGREEN | 60 | 12 |
+| ADANIPOWER | 69 | 3 |
+| AMBUJACEM | 72 | 0 |
+| DMART | 58 | 14 |
+| BANKBARODA | – | skipped: PDF 404 on NSE |
+| BOSCHLTD | 62 | 10 |
+| CANBK | 65 | 7 |
+| CHOLAFIN | 69 | 3 |
+| DABUR | 72 | 0 |
+| DLF | – | skipped: PDF 404 on NSE |
+| GAIL | 69 | 3 |
+| GODREJCP | – | skipped: PDF 404 on NSE |
+| HAVELLS | 62 | 10 |
+| HAL | 72 | 0 |
+| ICICIGI | 67 | 5 |
+| IOC | 60 | 12 |
+| INDIGO | – | skipped: PDF 404 on NSE |
+| NAUKRI | 70 | 2 |
+| LTIM | – | skipped: no filing on NSE |
+| PIDILITIND | 72 | 0 |
+| PFC | – | skipped: truncated PDF on NSE |
+| SIEMENS | 70 | 2 |
+| TATAPOWER | 71 | 1 |
+| TORNTPHARM | 63 | 9 |
+| VEDL | 71 | 1 |
 
-Only TATASTEEL needed a per-company override; all other layouts are handled generically.
+TATAMOTORS has demerged; its filings are under TMPV and TMCV. Only TATASTEEL needs a per-company override.
 
 ## Known limits
-- Scanned (image) PDFs are not supported.
+- Scanned (image) PDFs, or tables whose numbers aren't extractable text (e.g. ETERNAL), go to review.csv.
 - Two-column pages are also read column-wise; heavily scrambled layouts (e.g. HUL KMP row) go to review.csv.
 - BSE: its API (api.bseindia.com) returns Akamai 'Access Denied' to scripts, so filings NSE can't serve (HDFCBANK, SUNPHARMA, TITAN PDFs) must be downloaded manually and run with `--pdf/--xbrl/--name`.
 - PPP intensity denominators vary between companies (per ₹ PPP, per USD, per million USD), so these rows are often flagged.
