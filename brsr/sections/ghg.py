@@ -1,7 +1,7 @@
 """Principle 6, Essential Indicator 7: Scope 1 & 2 GHG emissions and intensity."""
 from ..spec import GAP, Section, two_years as R
 
-S12 = r"total\s+scope\s*1\s+and\s+scope\s*2\s+emissions?\b"
+S12 = r"total\s+scope\s*(?:1|I)\s+and\s+scope\s*(?:2|II)\s+emissions?\b"   # "Scope I" typo seen (Grasim)
 SECTION = Section(
     name="ghg",
     title="GHG emissions Scope 1 & 2 (P6 EI-7)",

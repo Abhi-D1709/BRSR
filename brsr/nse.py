@@ -96,6 +96,8 @@ def download(symbol: str, fy: str | None, outdir: str, s: requests.Session | Non
             data = _get_archive(s, url)           # raises before any file is created
             if p.endswith(".pdf") and not data.startswith(b"%PDF"):
                 raise ValueError(f"not a PDF: {url}")
+            if p.endswith(".pdf") and b"%%EOF" not in data[-2048:]:
+                raise ValueError(f"truncated PDF on NSE archive (no %%EOF): {url}")
             with open(p, "wb") as fh:
                 fh.write(data)
         paths.append(p)

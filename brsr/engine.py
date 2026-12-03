@@ -79,7 +79,7 @@ def numbers(text: str) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
-        if not t or _YEAR.match(t):
+        if not t or _YEAR.match(t) or re.fullmatch(r"\d\.", t):   # "1." list / footnote numbering
             continue
         p = units.parse_number(t)
         if p is None:
