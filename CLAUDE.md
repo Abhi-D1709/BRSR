@@ -20,6 +20,7 @@ wrong units, shifted tags). Extract data from XBRL, verify every value against t
 | `brsr/spec.py` | declarative `Cell`, `Row` (label regex, exclude, occurrence, before, after, total_line), `Section`; `GAP` regex for wrapped labels |
 | `brsr/sections/*.py` | section specs: `workforce` (Sec A Q20), `remuneration`, `energy`, `water`, `ghg` (exact SEBI XBRL tag names) |
 | `brsr/fontfix.py` | decode `(cid:N)` Calibri glyph ids (fonts without ToUnicode); only if ~all ids are known Calibri glyphs |
+| `brsr/tablereaders.py` | Q20 table readers (tagged structure, Docling, XBRL-anchored coordinates) + consensus `reconcile` |
 | `brsr/checks.py` | employees/workers arithmetic + plausibility checks (Error/Review, cross-year) on any value set |
 | `brsr/engine.py` | PDF text (pdftotext pre-filter → pdfplumber on candidate pages; 2-column split fallback), row windows, matching, statuses |
 | `brsr/nse.py` | NSE API: session/cookies, `list_all()` bulk listing, `use_listing()`, `download()` (.com/.in hosts, %PDF/%%EOF checks) |

@@ -51,6 +51,7 @@ STATUS = {  # label, colour, meaning
     "UNIT_MISMATCH": ("Unit error", "#d9480f", "Same number, wrong unit tagged in XBRL; PDF value used"),
     "MISTAGGED": ("Mis-tagged", "#7c3aed", "XBRL value belongs to another row; PDF value used"),
     "PDF_NOT_FOUND": ("Needs review", "#b7791f", "Could not read the PDF row; XBRL value used"),
+    "PDF_UNCONFIRMED": ("PDF differs – unconfirmed", "#a16207", "A PDF reading differs from XBRL but no second independent reader confirms it; XBRL kept"),
     "XBRL_INCONSISTENT": ("XBRL doesn't add up", "#b45309", "PDF row unreadable and XBRL totals inconsistent; XBRL value used, review"),
     "XBRL_MISSING": ("XBRL missing", "#6b7280", "Not tagged in XBRL; PDF value used"),
 }
@@ -158,6 +159,8 @@ def verdict(r) -> tuple[str, str]:
         v, e = "Wrong in XBRL – corrected from PDF", f"XBRL {x} belongs to another row (tag shifted); PDF {p}"
     elif st_ == "XBRL_MISSING":
         v, e = "Wrong in XBRL – corrected from PDF", f"not tagged in XBRL; PDF value {p} used"
+    elif st_ == "PDF_UNCONFIRMED":
+        v, e = "Not verified", "a PDF reading differs from XBRL but no second reader confirms it; XBRL kept"
     elif st_ == "XBRL_INCONSISTENT":
         v, e = "Not verified", "PDF row unreadable and the XBRL figures don't add up"
     else:  # PDF_NOT_FOUND
@@ -202,7 +205,7 @@ def company_table() -> pd.DataFrame:
             "Values": n,
             "Verified %": round(100 * sub["status"].isin(OK).mean(), 1) if n else 0,
             "XBRL errors": int(sub["status"].isin(ERRORS).sum()),
-            "Needs review": int(sub["status"].isin(["PDF_NOT_FOUND", "XBRL_INCONSISTENT"]).sum()),
+            "Needs review": int(sub["status"].isin(["PDF_NOT_FOUND", "PDF_UNCONFIRMED", "XBRL_INCONSISTENT"]).sum()),
         })
     return pd.DataFrame(rows).sort_values("Verified %", ascending=False)
 
@@ -216,7 +219,7 @@ if page == "Overview":
     kpi(c2, "Values checked", indian(len(values)))
     kpi(c3, "Agree with PDF", f"{100 * values['status'].isin(OK).mean():.1f}%")
     kpi(c4, "XBRL errors corrected", indian(int(values["status"].isin(ERRORS).sum())))
-    kpi(c5, "Need manual review", indian(int(values["status"].isin(["PDF_NOT_FOUND", "XBRL_INCONSISTENT"]).sum())))
+    kpi(c5, "Need manual review", indian(int(values["status"].isin(["PDF_NOT_FOUND", "PDF_UNCONFIRMED", "XBRL_INCONSISTENT"]).sum())))
     st.write("")
 
     left, right = st.columns([3, 2])
@@ -254,7 +257,7 @@ elif page == "Company report":
     kpi(c1, "Values", len(sub))
     kpi(c2, "Verified", f"{100 * sub['status'].isin(OK).mean():.0f}%")
     kpi(c3, "XBRL errors corrected", int(sub["status"].isin(ERRORS).sum()))
-    kpi(c4, "Needs review", int(sub["status"].isin(["PDF_NOT_FOUND", "XBRL_INCONSISTENT"]).sum()))
+    kpi(c4, "Needs review", int(sub["status"].isin(["PDF_NOT_FOUND", "PDF_UNCONFIRMED", "XBRL_INCONSISTENT"]).sum()))
     st.write("")
     only_flags = st.toggle("Show only flagged values", value=False)
 
@@ -391,7 +394,7 @@ else:
         "symbol": d["symbol"], "section": d["section"], "parameter": [ROWS.get(s, {}).get(r, r) for s, r in zip(d["section"], d["row"])],
         "column": d["col"], "final_value": d["final_value"], "verdict": [v for v, _ in vd], "error": [e for _, e in vd],
         "status": d["status"], "source": d["status"].map(
-            lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s in ("PDF_NOT_FOUND", "XBRL_INCONSISTENT") else "PDF"),
+            lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s in ("PDF_NOT_FOUND", "PDF_UNCONFIRMED", "XBRL_INCONSISTENT") else "PDF"),
         "xbrl_value": d["xbrl_value"], "pdf_value": d["pdf_value"], "pdf_page": d["pdf_page"], "note": d["note"],
         "check": d["check"],
     })

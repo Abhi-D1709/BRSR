@@ -112,7 +112,7 @@ def check_arithmetic(recs):
                      note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) is not a percentage; using XBRL")
     # PDF row unreadable: still check the XBRL figures against the table's arithmetic
     for k, r in by.items():
-        if r["status"] == "PDF_NOT_FOUND" and not k[1].endswith("Pct") and xv[k] is not None:
+        if r["status"] in ("PDF_NOT_FOUND", "PDF_UNCONFIRMED") and not k[1].endswith("Pct") and xv[k] is not None:
             ok = [test(xv) for cells, test in _identities(k) if all(xv.get(c) is not None for c in cells)
                   and not any(c[1].endswith("Pct") for c in cells)]
             if ok and not all(ok):
@@ -138,13 +138,20 @@ def check_arithmetic(recs):
             break
 
 
+def _post(recs, pdf):
+    if pdf:
+        from ..tablereaders import reconcile
+        reconcile(recs, pdf)
+    check_arithmetic(recs)
+
+
 SECTION = Section(
     name="workforce",
     title="Employees & workers incl. differently abled (Section A, Q20)",
     hint=EMP,
     end=r"participation\s*/\s*inclusion\s*/\s*representation\s+of\s+women",
     max_lines=140,
-    post=check_arithmetic,
+    post=lambda recs, pdf=None: _post(recs, pdf),
     rows=tuple(
         _table("Emp", "Employees", *_A1, after=None, before=WRK + "|" + DEMP)
         + _table("Wrk", "Workers", *_A1, after=WRK, before=DEMP)

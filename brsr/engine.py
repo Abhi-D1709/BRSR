@@ -547,7 +547,7 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
                 else "PDF cross-refers to another document (e.g. 'refer page N'); using XBRL" if xref
                 else "review manually; using XBRL")
     if sec.post:
-        sec.post(best)
+        sec.post(best, pdf_path)
     return best
 
 

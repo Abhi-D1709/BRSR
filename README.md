@@ -82,6 +82,11 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 Employees/workers checks: a flagged PDF reading that breaks both its row (Total = Male + Female) and column
 (Total = Permanent + Other) while the XBRL figure satisfies them is treated as a PDF misread (XBRL kept,
 `confidence=low`). Percentages > 100 read from the PDF are rejected.
+Employees/workers table readers (`brsr/tablereaders.py`): besides the line parser, the table is read from the PDF's
+tagged structure (`pdfinfo -struct-text`), by IBM Docling (TableFormer; `pip install -r requirements-pdf.txt`), and from
+word coordinates with column positions learnt from the XBRL values. A cell is verified if any reader finds the XBRL value;
+it is corrected only when two independent readings agree on a different value (rows that add up only; never when the
+PDF splits the table by scope, e.g. shore/fleet); otherwise XBRL is kept as `PDF_UNCONFIRMED`.
 Arithmetic arbitration: a flagged PDF reading is also replaced by XBRL (low confidence) when, given the table's other
 final values, the XBRL figure satisfies every identity (Total = Male + Female, Total = Permanent + Other, % = count / Total)
 and the PDF reading does not. Every workforce value carries a `check` column listing the arithmetic rules its final value

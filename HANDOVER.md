@@ -1,6 +1,10 @@
 # HANDOVER — status as of 2026-12-07
 
 ## Done
+- **Table-reader trial (32 hard filings)**: tagged structure 99% accurate but only ~4/32 PDFs have real table tags;
+  Docling 75% coverage / 95% acc; XBRL-anchored coordinates 53% / 95%. Alone each was right only ~65-75% when overruling
+  XBRL; consensus (2 independent readings) 91% (misses only split-line layouts GOPAL/RAJRATAN). Implemented as
+  `brsr/tablereaders.reconcile` (workforce post-pass, Docling only for filings with unconfirmed cells), status PDF_UNCONFIRMED.
 - `brsr/checks.py`: all reviewer checks (Error + Review, incl. cross-year) used by publish (`check`/`review` columns on final
   values) and by `tools/xbrl_excel.py` (results/BRSR_employees_workers_XBRL_only.xlsx = XBRL values only, all filers incl.
   79 whose PDF is missing, with findings). Verdict "Doesn't add up" whenever a check fails (was hidden behind "corrected").
