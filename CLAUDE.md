@@ -17,14 +17,14 @@ wrong units, shifted tags). Extract data from XBRL, verify every value against t
 |---|---|
 | `brsr/xbrl.py` | XBRL parser → `Fact` (concept, value, unit, dims, period) |
 | `brsr/units.py` | number parsing (Indian grouping, Nil/NA), lakh/crore/million scale, energy/water/GHG unit factors, `per_denominator`, XBRL unit factors |
-| `brsr/spec.py` | declarative `Cell`, `Row` (label regex, exclude, occurrence, before, total_line), `Section`; `GAP` regex for wrapped labels |
-| `brsr/sections/*.py` | section specs: `remuneration`, `energy`, `water`, `ghg` (exact SEBI XBRL tag names) |
+| `brsr/spec.py` | declarative `Cell`, `Row` (label regex, exclude, occurrence, before, after, total_line), `Section`; `GAP` regex for wrapped labels |
+| `brsr/sections/*.py` | section specs: `workforce` (Sec A Q20), `remuneration`, `energy`, `water`, `ghg` (exact SEBI XBRL tag names) |
 | `brsr/engine.py` | PDF text (pdftotext pre-filter → pdfplumber on candidate pages; 2-column split fallback), row windows, matching, statuses |
 | `brsr/nse.py` | NSE API: session/cookies, `list_all()` bulk listing, `use_listing()`, `download()` (.com/.in hosts, %PDF/%%EOF checks) |
 | `run.py` | CLI: `--symbol ...`, `--xbrl/--pdf/--name`, `--section`, `--dump KEYWORD`, `--listing`, `--skip-done`, `--out` |
 | `tools/bulk.py` | **full runs**: thread pool downloads + process pool parsing, resumable, writes summary/review, publishes `results/` |
-| `tools/listing.py` | fetch NSE bulk listing → `data/_listing.json` + `config/symbols_all_fy<..>.txt` |
-| `tools/publish.py` | merge output dirs → `results/values.csv`, `results/summary.csv` (dashboard data, committed) |
+| `tools/listing.py` | NSE listing by submission-date range (all FYs) → `data/_listing.json` + `config/symbols_all_fy<..>.txt`; `config/shards/` = split lists for parallel sessions |
+| `tools/publish.py` | merge `output/fyYYYY-YY*` dirs → `results/values.csv.gz`, `results/summary.csv` with `fy` column (dashboard data, committed) |
 | `tools/run_all.sh` | older batch runner (superseded by bulk.py) |
 | `app.py` + `.streamlit/config.toml` | Streamlit dashboard (Overview, Company report, Discrepancies, Download) |
 | `config/overrides.json` | per-company layout rules (TATASTEEL, APOLLOHOSP) |
@@ -33,8 +33,9 @@ wrong units, shifted tags). Extract data from XBRL, verify every value against t
 
 ## Commands
 ```
-python tools/listing.py 2025                                           # refresh list of FY2025-26 filers
-python tools/bulk.py config/symbols_all_fy2025-26.txt --out output/full   # ~63 min, 4 cores; resumable
+python tools/listing.py 2025 2024                                      # FY2025-26 + FY2024-25 filer lists
+python tools/bulk.py config/shards/fy2025-26_1of4.txt --out output/fy2025-26 --fy 2025-26 --no-publish   # ~15 min/shard
+python tools/publish.py output/fy2025-26 output/fy2024-25 output/shards/*   # dir names must contain fyYYYY-YY
 python run.py --symbol INFY TCS --out output/x                          # ad-hoc
 python run.py --xbrl f.xml --dump Scope                                 # inspect XBRL facts
 streamlit run app.py
@@ -58,4 +59,6 @@ Post-pass: MISTAGGED (XBRL value equals another row's PDF value). final_value = 
   "'000 GJ", "million GJ/m³/tCO2e", kgCO2e, "l/Rupee"; roman numerals; 2-column pages; units only in a note below the table;
   "Scope I"; year tokens ("FY 25-26"); list markers ("1.", "31st", "1Details").
 - Don't edit `tools/run_all.sh` while it runs (bash reads scripts incrementally).
+- NSE list API: without dates returns latest FY only; `from_date/to_date` (submission dates) returns all FYs.
+- Parallel runs: one cloud session per shard (CPU-bound, 4 cores each); shards push `output/` CSVs to `claude/shard-*` branches.
 - Scanned PDFs (no text layer, e.g. CUMMINSIND) are labelled, not OCR'd (OCR errors would create false flags).

@@ -1,6 +1,10 @@
 # HANDOVER — status as of 2026-12-07
 
 ## Done
+- **2026-12-07: added `workforce` section (Section A Q20, 60 values) and ran FY 2025-26 + FY 2024-25** for all NSE filers
+  (7 parallel cloud shards, ~20 min). Results in `results/` (fy column); see README table. Employees/workers: 92–93% agree,
+  ~1,300 XBRL errors/yr corrected (e.g. PRECAM contract workers 829 in XBRL vs 0 in PDF). Known gap: 2-column pages where
+  the table is interleaved with Q21/Q22 (e.g. WESTLIFE) and bare 'N.A.' tables.
 - Pipeline verifies 4 BRSR sections (72 values/company): Remuneration (P5 EI-3), Energy (P6 EI-1), Water (P6 EI-3), GHG (P6 EI-7).
 - **Full NSE run, FY 2025-26** (`output/full`, published to `results/`, commit 3f74d97):
   - 1,261 filers listed by NSE; **1,180 verified**, 81 not verifiable.

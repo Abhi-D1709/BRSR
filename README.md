@@ -24,14 +24,19 @@ Views: **Overview** (KPIs, per-company verification %), **Company report** (BRSR
 badge per value; flagged cells show the XBRL figure), **Discrepancies** (filterable list of every XBRL error /
 unreadable row, CSV export), **Download data** (final verified values; remuneration also as a wide table).
 
-The dashboard reads `results/` (committed). Refresh it after a run:
+The dashboard reads `results/` (committed; `values.csv.gz` + `summary.csv`, with an `fy` column). Sidebar picks the FY.
+Refresh it after a run:
 ```
-tools/run_all.sh config/symbols.txt 4      # runs in 4 parallel batches, then tools/publish.py -> results/
+python tools/listing.py 2025 2024                                           # FY2025-26 + FY2024-25 symbol lists
+python tools/bulk.py config/symbols_all_fy2024-25.txt --out output/fy2024-25 --fy 2024-25 --no-publish
+python tools/publish.py output/fy2025-26 output/fy2024-25                   # FY read from dir name
 ```
+Faster: split into `config/shards/*.txt` and run each shard in its own cloud session (~20 min for both years on 7 machines).
 
 ## Sections (`brsr/sections/`)
 | name | BRSR item | base unit |
 |---|---|---|
+| workforce | Section A Q20: employees & workers (incl. differently abled), permanent / other than permanent / total, by gender (no. and %) | headcount, % |
 | remuneration | P5 EI-3: median remuneration by gender (BoD, KMP, employees, workers) and % gross wages paid to females | ₹, %, headcount |
 | energy | P6 EI-1: energy by renewable/non-renewable source, totals, intensities | GJ |
 | water | P6 EI-3: water withdrawal by source, consumption, intensities | kl |
@@ -58,20 +63,18 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 ## Per-company layout rules
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
-## Results (FY 2025-26, all NSE BRSR filers)
-Run: `python tools/bulk.py config/symbols_all_fy2025-26.txt --out output/full` (63 min on 4 cores). Browse in the dashboard.
-
-| | |
-|---|---|
-| Companies with an FY 2025-26 BRSR filing on NSE | 1261 |
-| Verified | 1180 |
-| Not verifiable (PDF 404 / truncated on NSE, missing links) | 81 |
-| Values checked | 84,960 |
-| Agree with PDF | 85.6% |
-| XBRL errors corrected with PDF value | 5,258 in 915 companies |
-| Present in PDF but not tagged in XBRL | 1,021 |
-| PDF row not readable (XBRL kept, manual review) | 5,967 |
-| Companies ≥90% / 75–90% / <75% verified | 620 / 389 / 171 |
+## Results (all NSE BRSR filers, 5 sections, 132 values per company-year)
+| | FY 2025-26 | FY 2024-25 |
+|---|---|---|
+| Filers listed on NSE | 1,263 | 1,229 |
+| Verified (rest: PDF 404 / truncated on NSE) | 1,176 | 1,218 |
+| Values checked | 155,232 | 160,776 |
+| Agree with PDF | 88.8% | 87.7% |
+| XBRL errors corrected with PDF value | 6,571 in 969 cos | 6,748 in 992 cos |
+| Present in PDF, not tagged in XBRL | 1,005 | 1,658 |
+| PDF row not readable (XBRL kept, review) | 9,745 | 11,352 |
+| Employees/workers table: agree | 92.7% | 92.0% |
+| Employees/workers table: XBRL errors corrected | 1,379 in 339 cos | 1,272 in 352 cos |
 
 Per-company overrides: TATASTEEL, APOLLOHOSP. TATAMOTORS has demerged (TMPV, TMCV).
 
