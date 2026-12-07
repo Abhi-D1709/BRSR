@@ -67,19 +67,21 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 | | FY 2025-26 | FY 2024-25 |
 |---|---|---|
 | Filers listed on NSE | 1,263 | 1,229 |
-| Verified (rest: PDF 404 / truncated on NSE) | 1,191 | 1,220 |
-| Values checked | 157,212 | 161,040 |
-| Agree with PDF | 89.3% | 88.1% |
-| XBRL errors corrected with PDF value | 5,994 in 945 cos | 6,029 in 971 cos |
-| Present in PDF, not tagged in XBRL | 1,031 | 1,656 |
-| PDF row not readable (XBRL kept, review) | 9,855 | 11,451 |
-| Employees/workers table: agree | 93.6% | 92.9% |
-| Employees/workers: XBRL errors corrected | 710 in 210 cos | 589 in 203 cos |
-| Employees/workers: PDF read fails table arithmetic, XBRL kept (low confidence) | 340 | 281 |
+| Verified (rest: PDF 404 / truncated on NSE) | 1,193 | 1,220 |
+| Values checked | 157,476 | 161,040 |
+| Agree with PDF | 89.4% | 88.2% |
+| XBRL errors corrected with PDF value | 5,813 in 936 cos | 5,936 in 963 cos |
+| Present in PDF, not tagged in XBRL | 1,030 | 1,655 |
+| PDF row not readable (XBRL kept, review) | 9,798 | 11,416 |
+| Employees/workers table: agree | 93.8% | 92.9% |
+| Employees/workers: XBRL errors corrected | 595 in 165 cos | 504 in 161 cos |
+| Employees/workers: PDF read fails table arithmetic, XBRL kept (low confidence) | 208 | 155 |
+| Employees/workers: PDF unreadable and XBRL totals don't add up (XBRL_INCONSISTENT) | 0 | 7 |
 
 Employees/workers checks: a flagged PDF reading that breaks both its row (Total = Male + Female) and column
 (Total = Permanent + Other) while the XBRL figure satisfies them is treated as a PDF misread (XBRL kept,
 `confidence=low`). Percentages > 100 read from the PDF are rejected.
+PDFs whose Calibri fonts lack a ToUnicode map (text shows as `(cid:N)`) are decoded by `brsr/fontfix.py`.
 
 Per-company overrides: TATASTEEL, APOLLOHOSP. TATAMOTORS has demerged (TMPV, TMCV).
 

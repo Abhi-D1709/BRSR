@@ -1,6 +1,9 @@
 # HANDOVER — status as of 2026-12-07
 
 ## Done
+- **v4 re-run**: Calibri glyph-id decoding (`brsr/fontfix.py`, e.g. ACCELYA FY24-25 now read: permanent 1,241 vs XBRL 1,282),
+  `XBRL_INCONSISTENT` status (PDF unreadable + XBRL totals don't add up), workforce rows end at Q21/Q22, `(cid:N)` tokens never
+  parsed as numbers. Fixed a bug where PDF_NOT_FOUND notes were dropped. Non-Calibri glyph fonts (e.g. HLEGLAS) still unreadable.
 - **v2 re-run (both FYs)** after user's manual review workbook (765 corrections, kept separate — not merged into results):
   fixes = 4-digit headcounts no longer dropped as years (except 2019-2027), row window cut at table end, unmatched rows
   prefer the section's page, workforce arithmetic check (`brsr/sections/workforce.py: check_arithmetic`), % > 100 rejected.
