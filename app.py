@@ -44,6 +44,7 @@ UNITS = {"energy": "GJ", "water": "kL", "ghg": "tCO₂e"}
 
 STATUS = {  # label, colour, meaning
     "MATCH": ("Verified", "#1b7f3b", "XBRL agrees with the PDF"),
+    "MANUAL": ("Manually verified", "#0f766e", "Checked by hand against the NSE PDF (config/manual_values.csv)"),
     "NOT_REPORTED": ("Not reported", "#6b7280", "Blank / NA in both"),
     "BASIS_DIFF": ("Basis differs", "#2563eb", "PPP intensity on a different denominator; XBRL kept"),
     "MISMATCH": ("Mismatch", "#c62828", "XBRL differs from the PDF; PDF value used"),
@@ -53,7 +54,7 @@ STATUS = {  # label, colour, meaning
     "PDF_NOT_FOUND": ("Needs review", "#b7791f", "Could not read the PDF row; XBRL value used"),
     "XBRL_MISSING": ("XBRL missing", "#6b7280", "Not tagged in XBRL; PDF value used"),
 }
-OK = ("MATCH", "NOT_REPORTED", "BASIS_DIFF")
+OK = ("MATCH", "NOT_REPORTED", "BASIS_DIFF", "MANUAL")
 ERRORS = ("MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH", "MISTAGGED")
 
 st.markdown("""
@@ -339,7 +340,7 @@ else:
     clean = pd.DataFrame({
         "symbol": d["symbol"], "section": d["section"], "parameter": [ROWS.get(s, {}).get(r, r) for s, r in zip(d["section"], d["row"])],
         "column": d["col"], "final_value": d["final_value"], "status": d["status"], "source": d["status"].map(
-            lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s == "PDF_NOT_FOUND" else "PDF"),
+            lambda s: "Manual (NSE PDF)" if s == "MANUAL" else "XBRL (verified)" if s in OK else "XBRL (unverified)" if s == "PDF_NOT_FOUND" else "PDF"),
         "xbrl_value": d["xbrl_value"], "pdf_value": d["pdf_value"], "pdf_page": d["pdf_page"], "note": d["note"],
     })
     st.dataframe(clean.head(200), hide_index=True, width="stretch", height=420)

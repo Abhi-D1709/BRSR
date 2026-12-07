@@ -61,10 +61,19 @@ def _identities(key):
 
 
 def _holds(key, vals, row_only=False):
-    """None if no identity can be evaluated, else whether all evaluable identities hold."""
+    """None if no identity can be evaluated, else whether all evaluable identities hold.
+    row_only: only Total = Male + Female of the cell's own row (percentages printed in PDFs are too loosely rounded)."""
     res = [test(vals) for cells, test in _identities(key) if all(vals.get(c) is not None for c in cells)
-           and not (row_only and len({c[0] for c in cells}) > 1)]
+           and not (row_only and (len({c[0] for c in cells}) > 1 or any(c[1].endswith("Pct") for c in cells)))]
     return all(res) if res else None
+
+
+def _pdf_fails(key, vals):
+    """The PDF reading fails every count identity it takes part in (its row's Total = Male + Female and its
+    column's Total = Permanent + Other than permanent). Percentages are ignored (PDFs round them loosely)."""
+    res = [test(vals) for cells, test in _identities(key) if all(vals.get(c) is not None for c in cells)
+           and not any(c[1].endswith("Pct") for c in cells)]
+    return bool(res) and not any(res)
 
 
 def check_arithmetic(recs):
@@ -78,6 +87,10 @@ def check_arithmetic(recs):
             return None
     by = {(r["row"], r["col"]): r for r in recs}
     xv = {k: num(r["xbrl_value"]) for k, r in by.items()}
+    for k, r in by.items():         # a percentage above 100 is a misread (a year, a headcount): keep XBRL, review
+        if k[1].endswith("Pct") and r["status"] in FLAGGED and (num(r["pdf_value"]) or 0) > 100.5:
+            r.update(status="PDF_NOT_FOUND", final_value=r["xbrl_value"], pdf_value=None,
+                     note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) is not a percentage; using XBRL")
     for _ in range(3):
         changed = False
         fv = {k: num(r["final_value"]) for k, r in by.items()}
@@ -85,7 +98,7 @@ def check_arithmetic(recs):
             if r["status"] not in FLAGGED or xv[k] is None:
                 continue
             # PDF side: only the row's own arithmetic (a filing's columns may legitimately not add up)
-            if _holds(k, xv) and _holds(k, fv, row_only=True) is False:
+            if _holds(k, xv) and _pdf_fails(k, fv):
                 r.update(status="MATCH", confidence="low", final_value=r["xbrl_value"],
                          note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) breaks the table's "
                          "totals/percentages, XBRL satisfies them: likely PDF misread, XBRL kept")
