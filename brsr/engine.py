@@ -81,6 +81,8 @@ def numbers(text: str, keep_years: bool = False) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
+        if "cid:" in t:                                         # undecodable glyph ids are not numbers
+            continue
         if not t or (_YEAR.match(t) and not (keep_years and re.fullmatch(r"\d{4}", t) and not 2019 <= int(t) <= 2027)) or re.fullmatch(r"\d{1,2}\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
             continue
         p = units.parse_number(t)

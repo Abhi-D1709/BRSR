@@ -10,6 +10,7 @@ _BARE = r"(?im:^)\W*workers" + _Q + r":?[ \t]*(?m:$)"   # bare "WORKERS" / "Work
 WRK = _H + r"(?<!and\n)(?<!and \n)workers" + _Q + r"\(\s*including|" + _BARE
 DEMP = _H + r"differently[\s-]+abled\s+employees"
 DWRK = _H + r"differently[\s-]+abled\s+workers|" + DEMP + r"[\s\S]*" + _BARE
+END = r"participation\s*/\s*inclusion|turnover\s+rate"     # next questions (Q21, Q22): end of the table
 _NUM = r"^\W*(?:\d{1,2}\W*)?"
 LABELS = {"Permanent": _NUM + r"permanent\b", "OtherThanPermanent": r"other[\s-]+than[\s-]+permanent",
           "Total": _NUM + r"total\b"}
@@ -28,7 +29,7 @@ def _table(prefix, who, num, pct, axis, after, before):
     for key, lab in LABELS.items():
         member = {"Permanent": f"Permanent{who}Member", "OtherThanPermanent": f"OtherThanPermanent{who}Member",
                   "Total": f"{who}Member"}[key]
-        rows.append(Row(f"{prefix}_{key}", lab, _cells(num, pct, axis, member), after=after, before=before))
+        rows.append(Row(f"{prefix}_{key}", lab, _cells(num, pct, axis, member), after=after, before=before + "|" + END))
     return rows
 
 
@@ -127,6 +128,6 @@ SECTION = Section(
         _table("Emp", "Employees", *_A1, after=None, before=WRK + "|" + DEMP)
         + _table("Wrk", "Workers", *_A1, after=WRK, before=DEMP)
         + _table("DAEmp", "Employees", *_A2, after=DEMP, before=DWRK)
-        + _table("DAWrk", "Workers", *_A2, after=DWRK, before=r"participation\s*/\s*inclusion|turnover\s+rate")
+        + _table("DAWrk", "Workers", *_A2, after=DWRK, before=END)
     ),
 )
