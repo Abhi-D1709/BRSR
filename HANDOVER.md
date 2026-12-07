@@ -1,6 +1,11 @@
 # HANDOVER — status as of 2026-12-07
 
 ## Done
+- **v2 re-run (both FYs)** after user's manual review workbook (765 corrections, kept separate — not merged into results):
+  fixes = 4-digit headcounts no longer dropped as years (except 2019-2027), row window cut at table end, unmatched rows
+  prefer the section's page, workforce arithmetic check (`brsr/sections/workforce.py: check_arithmetic`), % > 100 rejected.
+  Vs user's corrected cells: wrong 757 -> 278 (527 fixed, 48 newly wrong). Other sections: +73 verified, no losses in controls.
+  Remaining misses: shipping cos (shore + floating tables), scanned/garbled PDFs, PDFs whose own columns don't add up.
 - **2026-12-07: added `workforce` section (Section A Q20, 60 values) and ran FY 2025-26 + FY 2024-25** for all NSE filers
   (7 parallel cloud shards, ~20 min). Results in `results/` (fy column); see README table. Employees/workers: 92–93% agree,
   ~1,300 XBRL errors/yr corrected (e.g. PRECAM contract workers 829 in XBRL vs 0 in PDF). Known gap: 2-column pages where
