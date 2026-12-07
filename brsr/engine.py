@@ -68,7 +68,7 @@ _XREF = re.compile(r"(?i)\b(?:pages?|pg\.?|annexure|schedule|note|section|gri)\s
 
 
 def numbers(text: str, keep_years: bool = False) -> list[Num]:
-    """keep_years: bare 4-digit tokens like 2040 are headcounts, not years (FY ranges are still dropped)."""
+    """keep_years: bare 4-digit tokens like 2040 are headcounts, not years (FY ranges and 2019-2027 are still dropped)."""
     text = _XREF.sub(" ", text)
     text = re.sub(r"(?<![\w,.])[`₹DHIJR](?=\d)", "", text)    # rupee glyph glued to a number: "D72,12,288"
     toks = _MARKERS.sub(" ", text).replace("%", " ").split()
@@ -81,7 +81,7 @@ def numbers(text: str, keep_years: bool = False) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
-        if not t or (_YEAR.match(t) and not (keep_years and re.fullmatch(r"\d{4}", t))) or re.fullmatch(r"\d{1,2}\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
+        if not t or (_YEAR.match(t) and not (keep_years and re.fullmatch(r"\d{4}", t) and not 2019 <= int(t) <= 2027)) or re.fullmatch(r"\d{1,2}\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
             continue
         p = units.parse_number(t)
         if p is None:
