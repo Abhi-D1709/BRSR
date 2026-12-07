@@ -63,21 +63,16 @@ To add a section, write a module that lists its rows. Each row needs a PDF label
 ## Per-company layout rules
 `config/overrides.json`: symbol → section → row → `label` / `occurrence` / `note`. Example: Tata Steel's PDF merges "Employees & Permanent Workers" and splits India from overseas. Rows with an override always appear in `review.csv`.
 
-## Results (all NSE BRSR filers, 5 sections, 132 values per company-year)
+## Results (all NSE BRSR filers, 5 sections, 132 values per company-year; v5 with table readers)
 | | FY 2025-26 | FY 2024-25 |
 |---|---|---|
 | Filers listed on NSE | 1,263 | 1,229 |
-| Verified (rest: PDF 404 / truncated on NSE) | 1,193 | 1,220 |
-| Values checked | 157,476 | 161,040 |
-| Agree with PDF | 89.4% | 88.2% |
-| XBRL errors corrected with PDF value | 5,813 in 936 cos | 5,936 in 963 cos |
-| Present in PDF, not tagged in XBRL | 1,030 | 1,655 |
-| PDF row not readable (XBRL kept, review) | 9,798 | 11,416 |
-| Employees/workers table: agree | 94.0% | 93.2% |
-| Employees/workers: XBRL errors corrected | 432 in 91 cos | 334 in 91 cos |
-| Employees/workers: values failing an arithmetic check (`check` column) | 650 in 79 cos | 515 in 62 cos |
-| Employees/workers: PDF read fails table arithmetic, XBRL kept (low confidence) | 696 (both FYs) | |
-| Employees/workers: PDF unreadable and XBRL totals don't add up (XBRL_INCONSISTENT) | 0 | 7 |
+| Verified (rest: PDF 404 / truncated on NSE) | 1,194 | 1,222 |
+| All sections: agree with PDF | 90.0% | 88.7% |
+| Employees/workers: agree with PDF | 95.1% | 94.0% |
+| Employees/workers: XBRL corrected (2 independent PDF readings agree) | 144 in 24 cos | 166 in 27 cos |
+| Employees/workers: PDF differs but unconfirmed (XBRL kept) | 426 | 420 |
+| Employees/workers: PDF row not readable (XBRL kept) | 2,944 | 3,793 |
 
 Employees/workers checks: a flagged PDF reading that breaks both its row (Total = Male + Female) and column
 (Total = Permanent + Other) while the XBRL figure satisfies them is treated as a PDF misread (XBRL kept,
