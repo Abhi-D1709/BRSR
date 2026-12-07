@@ -129,6 +129,45 @@ def kpi(col, label, value):
                  unsafe_allow_html=True)
 
 
+def _num(x) -> str:
+    try:
+        return f"{float(x):,.6g}"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def verdict(r) -> tuple[str, str]:
+    """(verdict, what the error is) for one value row."""
+    st_, note, chk = r["status"], r.get("note") or "", r.get("check") or ""
+    x, p = _num(r["xbrl_value"]), (r["pdf_raw"] if isinstance(r["pdf_raw"], str) else _num(r["pdf_value"]))
+    if st_ in ("MATCH", "BASIS_DIFF", "NOT_REPORTED"):
+        v, e = "Correct", ""
+        if "likely PDF misread" in note:
+            e = "XBRL kept: the PDF reading did not add up (low confidence)"
+        elif st_ == "BASIS_DIFF":
+            e = "PPP intensity on a different basis in the PDF; XBRL kept"
+    elif st_ == "MISMATCH":
+        v, e = "Wrong in XBRL – corrected from PDF", f"XBRL {x} differs from PDF {p}"
+    elif st_ == "SCALE_ERROR":
+        v, e = "Wrong in XBRL – corrected from PDF", f"XBRL {x} off by a power of 10 vs PDF {p} (lakh/crore/thousand)"
+    elif st_ == "UNIT_MISMATCH":
+        v, e = "Wrong in XBRL – corrected from PDF", f"XBRL has the PDF number ({x}) but tagged in the wrong unit"
+    elif st_ == "MISTAGGED":
+        v, e = "Wrong in XBRL – corrected from PDF", f"XBRL {x} belongs to another row (tag shifted); PDF {p}"
+    elif st_ == "XBRL_MISSING":
+        v, e = "Wrong in XBRL – corrected from PDF", f"not tagged in XBRL; PDF value {p} used"
+    elif st_ == "XBRL_INCONSISTENT":
+        v, e = "Not verified", "PDF row unreadable and the XBRL figures don't add up"
+    else:  # PDF_NOT_FOUND
+        v = "Not verified"
+        e = ("scanned PDF" if "scanned" in note else "PDF cross-refers elsewhere" if "cross-refers" in note
+             else "PDF row could not be read") + "; XBRL value used unchecked"
+    if chk:
+        v = "Doesn't add up" if v == "Correct" else v
+        e = (e + "; " if e else "") + "doesn't add up: " + chk
+    return v, e
+
+
 values, summary = load()
 FYS = sorted(values["fy"].unique(), reverse=True)
 st.sidebar.title("BRSR Verification")
@@ -334,14 +373,18 @@ elif page == "Discrepancies":
 
 else:
     st.title("Download verified data")
-    st.caption("Final value = XBRL where it agrees with the PDF, otherwise the PDF value (in base units: "
+    st.caption("verdict: Correct (XBRL agrees with the PDF) · Wrong in XBRL – corrected from PDF · Not verified "
+               "(PDF unreadable, XBRL used) · Doesn't add up (totals / % inconsistent); 'error' says what is wrong. "
+               "Final value = XBRL where it agrees with the PDF, otherwise the PDF value (in base units: "
                "₹, GJ, kL, tCO₂e; intensities per ₹; percentages 0–100). The sidebar FY selects the year; "
                "'all years' files hold every FY.")
     secs = st.multiselect("Sections", list(SECTIONS), default=list(SECTIONS), format_func=SECTIONS.get)
     d = values[values["section"].isin(secs)]
+    vd = [verdict(r) for r in d.to_dict("records")]
     clean = pd.DataFrame({
         "symbol": d["symbol"], "section": d["section"], "parameter": [ROWS.get(s, {}).get(r, r) for s, r in zip(d["section"], d["row"])],
-        "column": d["col"], "final_value": d["final_value"], "status": d["status"], "source": d["status"].map(
+        "column": d["col"], "final_value": d["final_value"], "verdict": [v for v, _ in vd], "error": [e for _, e in vd],
+        "status": d["status"], "source": d["status"].map(
             lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s in ("PDF_NOT_FOUND", "XBRL_INCONSISTENT") else "PDF"),
         "xbrl_value": d["xbrl_value"], "pdf_value": d["pdf_value"], "pdf_page": d["pdf_page"], "note": d["note"],
         "check": d["check"],
@@ -354,8 +397,14 @@ else:
         allv = load()[0]
         w = allv[allv["section"] == "workforce"]
         wide = w.pivot_table(index=["symbol", "fy", "row"], columns="col", values="final_value", aggfunc="first").reset_index()
+        rank = {"Correct": 0, "Doesn't add up": 1, "Not verified": 2, "Wrong in XBRL – corrected from PDF": 3}
+        vw = w.assign(_v=[verdict(r) for r in w.to_dict("records")])
+        agg = vw.groupby(["symbol", "fy", "row"])["_v"].apply(lambda s: pd.Series({
+            "verdict": max((v for v, _ in s), key=rank.get),
+            "error": " | ".join(dict.fromkeys(e for _, e in s if e))})).unstack().reset_index()
+        wide = wide.merge(agg, on=["symbol", "fy", "row"], how="left")
         wide["row"] = wide["row"].map(ROWS["workforce"])
-        wide = wide[["symbol", "fy", "row", "Total", "Male/Number", "Male/Pct", "Female/Number", "Female/Pct"]]
+        wide = wide[["symbol", "fy", "row", "Total", "Male/Number", "Male/Pct", "Female/Number", "Female/Pct", "verdict", "error"]]
         c1.download_button("Download employees & workers table (wide, all years)", wide.to_csv(index=False).encode(),
                            "brsr_employees_workers_all_years.csv", "text/csv")
     if "remuneration" in secs:

@@ -1,4 +1,6 @@
 """Section A, Q20 (Q18 in older formats): Employees and workers (incl. differently abled) at the end of the FY."""
+import re
+
 from ..spec import Cell, Row, Section
 
 G = "GenderAxis"
@@ -97,6 +99,13 @@ def check_arithmetic(recs):
             return None
     by = {(r["row"], r["col"]): r for r in recs}
     xv = {k: num(r["xbrl_value"]) for k, r in by.items()}
+    for k, r in by.items():         # "tag shifted" needs an exact match for headcounts (1,282 vs 1,285 is not one)
+        if r["status"] == "MISTAGGED" and not k[1].endswith("Pct"):
+            m = re.search(r"belongs to PDF row '(\w+)'", r["note"] or "")
+            other = by.get((m.group(1), k[1])) if m else None
+            if other is None or num(other["pdf_value"]) != xv[k]:
+                r["status"] = "MISMATCH"
+                r["note"] = re.sub(r";?\s*XBRL value belongs to PDF row '\w+' \(tag shifted\)", "", r["note"] or "").strip("; ")
     for k, r in by.items():         # a percentage above 100 is a misread (a year, a headcount): keep XBRL, review
         if k[1].endswith("Pct") and r["status"] in FLAGGED and (num(r["pdf_value"]) or 0) > 100.5:
             r.update(status="PDF_NOT_FOUND", final_value=r["xbrl_value"], pdf_value=None,

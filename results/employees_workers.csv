@@ -390,7 +390,7 @@ ACCELYA,2024-25,DAWrk_OtherThanPermanent,0.0,0.0,0.0,0.0,0.0,OK,
 ACCELYA,2024-25,DAWrk_Permanent,0.0,0.0,0.0,0.0,0.0,OK,
 ACCELYA,2024-25,DAWrk_Total,0.0,0.0,0.0,0.0,0.0,OK,
 ACCELYA,2024-25,Emp_OtherThanPermanent,44.0,33.0,75.0,11.0,25.0,MISMATCH,
-ACCELYA,2024-25,Emp_Permanent,1241.0,738.0,59.0,503.0,41.0,"MISMATCH,MISTAGGED",
+ACCELYA,2024-25,Emp_Permanent,1241.0,738.0,59.0,503.0,41.0,MISMATCH,
 ACCELYA,2024-25,Emp_Total,1285.0,771.0,60.0,514.0,40.0,MISMATCH,
 ACCELYA,2024-25,Wrk_OtherThanPermanent,0.0,0.0,0.0,0.0,0.0,OK,
 ACCELYA,2024-25,Wrk_Permanent,0.0,0.0,0.0,0.0,0.0,OK,
@@ -15176,7 +15176,7 @@ LLOYDSENGG,2024-25,DAWrk_Total,0.0,0.0,0.0,0.0,0.0,OK,
 LLOYDSENGG,2024-25,Emp_OtherThanPermanent,17.0,16.0,94.12,1.0,5.89,OK,
 LLOYDSENGG,2024-25,Emp_Permanent,270.0,247.0,91.49000000000001,23.0,8.52,OK,
 LLOYDSENGG,2024-25,Emp_Total,287.0,263.0,91.64,24.0,8.37,OK,
-LLOYDSENGG,2024-25,Wrk_OtherThanPermanent,134.0,134.0,100.0,134.0,0.0,"MISMATCH,MISTAGGED",% 0 vs count/Total 100.00; Male 134 + Female 134 = 268 vs Total 134
+LLOYDSENGG,2024-25,Wrk_OtherThanPermanent,134.0,134.0,100.0,134.0,0.0,MISMATCH,% 0 vs count/Total 100.00; Male 134 + Female 134 = 268 vs Total 134
 LLOYDSENGG,2024-25,Wrk_Permanent,38.0,38.0,100.0,38.0,0.0,MISMATCH,% 0 vs count/Total 100.00; Male 38 + Female 38 = 76 vs Total 38
 LLOYDSENGG,2024-25,Wrk_Total,172.0,172.0,100.0,172.0,0.0,MISMATCH,% 0 vs count/Total 100.00; Male 172 + Female 172 = 344 vs Total 172
 LLOYDSENGG,2025-26,DAEmp_OtherThanPermanent,0.0,0.0,0.0,0.0,0.0,OK,
@@ -18378,7 +18378,7 @@ OBEROIRLTY,2025-26,DAWrk_OtherThanPermanent,0.0,0.0,0.0,0.0,0.0,OK,
 OBEROIRLTY,2025-26,DAWrk_Permanent,0.0,0.0,0.0,0.0,0.0,OK,
 OBEROIRLTY,2025-26,DAWrk_Total,0.0,0.0,0.0,0.0,0.0,OK,
 OBEROIRLTY,2025-26,Emp_OtherThanPermanent,12.0,5.0,41.67,7.0,58.34,OK,Permanent 1109 + Other 12 = 1121 vs Total 1548; Permanent 269 + Other 7 = 276 vs Total 368; Permanent 840 + Other 5 = 845 vs Total 1180
-OBEROIRLTY,2025-26,Emp_Permanent,1109.0,840.0,76.5,269.0,23.51,"MISMATCH,MISTAGGED",Permanent 1109 + Other 12 = 1121 vs Total 1548; Permanent 269 + Other 7 = 276 vs Total 368; Permanent 840 + Other 5 = 845 vs Total 1180
+OBEROIRLTY,2025-26,Emp_Permanent,1109.0,840.0,76.5,269.0,23.51,MISMATCH,Permanent 1109 + Other 12 = 1121 vs Total 1548; Permanent 269 + Other 7 = 276 vs Total 368; Permanent 840 + Other 5 = 845 vs Total 1180
 OBEROIRLTY,2025-26,Emp_Total,1548.0,1180.0,76.23,368.0,23.78,OK,Permanent 1109 + Other 12 = 1121 vs Total 1548; Permanent 269 + Other 7 = 276 vs Total 368; Permanent 840 + Other 5 = 845 vs Total 1180
 OBEROIRLTY,2025-26,Wrk_OtherThanPermanent,0.0,0.0,0.0,0.0,0.0,OK,
 OBEROIRLTY,2025-26,Wrk_Permanent,0.0,0.0,0.0,0.0,0.0,OK,
