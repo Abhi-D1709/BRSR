@@ -84,6 +84,7 @@ def load():
             d["fy"] = "2025-26"
         d["fy"] = d["fy"].fillna("2025-26")
     v["note"] = v["note"].fillna("")
+    v["check"] = v["check"].fillna("") if "check" in v else ""
     return v, s
 
 
@@ -299,13 +300,13 @@ elif page == "Company report":
                     html += "</tr>"
                 st.markdown(html + "</table>", unsafe_allow_html=True)
 
-            flagged = d[~d["status"].isin(OK)]
+            flagged = d[~d["status"].isin(OK) | (d["check"] != "")]
             if len(flagged):
                 with st.expander(f"Details of {len(flagged)} flagged value(s)"):
-                    st.dataframe(flagged[["row", "col", "status", "xbrl_raw", "xbrl_unit", "pdf_raw", "pdf_page", "note"]]
+                    st.dataframe(flagged[["row", "col", "status", "xbrl_raw", "xbrl_unit", "pdf_raw", "pdf_page", "note", "check"]]
                                  .rename(columns={"row": "Row", "col": "Column", "status": "Status", "xbrl_raw": "XBRL (as filed)",
                                                   "xbrl_unit": "XBRL unit", "pdf_raw": "PDF (as printed)",
-                                                  "pdf_page": "PDF page", "note": "Note"}),
+                                                  "pdf_page": "PDF page", "note": "Note", "check": "Arithmetic check"}),
                                  hide_index=True, width="stretch")
 
 elif page == "Discrepancies":
@@ -316,7 +317,8 @@ elif page == "Discrepancies":
                           format_func=lambda s: STATUS[s][0])
     secs = f2.multiselect("Section", list(SECTIONS), default=list(SECTIONS), format_func=SECTIONS.get)
     cos = f3.multiselect("Company", sorted(values["symbol"].unique()))
-    d = values[values["status"].isin(stat) & values["section"].isin(secs)]
+    arith = f1.checkbox("Also show values failing the arithmetic checks (totals / %)", value=True)
+    d = values[(values["status"].isin(stat) | (arith & (values["check"] != ""))) & values["section"].isin(secs)]
     if cos:
         d = d[d["symbol"].isin(cos)]
     st.markdown(f"**{len(d)}** values")
@@ -325,7 +327,7 @@ elif page == "Discrepancies":
         "Parameter": [ROWS.get(s, {}).get(r, r) for s, r in zip(d["section"], d["row"])],
         "Column": d["col"], "Status": d["status"].map(lambda s: STATUS[s][0]),
         "XBRL (as filed)": d["xbrl_raw"], "XBRL unit": d["xbrl_unit"], "PDF (as printed)": d["pdf_raw"],
-        "PDF page": d["pdf_page"], "Final value": d["final_value"], "Note": d["note"],
+        "PDF page": d["pdf_page"], "Final value": d["final_value"], "Note": d["note"], "Arithmetic check": d["check"],
     })
     st.dataframe(view, hide_index=True, width="stretch", height=600)
     st.download_button("Download as CSV", view.to_csv(index=False).encode(), f"brsr_discrepancies_fy{fy}.csv", "text/csv")
@@ -342,6 +344,7 @@ else:
         "column": d["col"], "final_value": d["final_value"], "status": d["status"], "source": d["status"].map(
             lambda s: "XBRL (verified)" if s in OK else "XBRL (unverified)" if s in ("PDF_NOT_FOUND", "XBRL_INCONSISTENT") else "PDF"),
         "xbrl_value": d["xbrl_value"], "pdf_value": d["pdf_value"], "pdf_page": d["pdf_page"], "note": d["note"],
+        "check": d["check"],
     })
     st.dataframe(clean.head(200), hide_index=True, width="stretch", height=420)
     c1, c2 = st.columns(2)

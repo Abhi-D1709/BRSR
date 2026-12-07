@@ -17,7 +17,7 @@ from brsr.sections import SECTIONS
 
 OK = ("MATCH", "NOT_REPORTED", "BASIS_DIFF")
 FIELDS = ["symbol", "section", "row", "col", "status", "confidence", "xbrl_raw", "xbrl_unit", "xbrl_value", "pdf_value", "final_value",
-          "pdf_raw", "pdf_page", "concept", "xbrl_context", "note"]
+          "pdf_raw", "pdf_page", "concept", "xbrl_context", "note", "check"]
 
 
 def load_overrides(path="config/overrides.json"):

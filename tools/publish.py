@@ -58,16 +58,19 @@ def main(dirs: list[str]) -> None:
     wide: dict = {}
     for r in rows:
         if r["section"] == "workforce":
-            w = wide.setdefault((r["symbol"], r["fy"], r["row"]), {"symbol": r["symbol"], "fy": r["fy"], "row": r["row"], "flags": set()})
+            w = wide.setdefault((r["symbol"], r["fy"], r["row"]), {"symbol": r["symbol"], "fy": r["fy"], "row": r["row"], "flags": set(), "checks": set()})
             w[r["col"]] = r["final_value"]
             if r["status"] not in ("MATCH", "NOT_REPORTED"):
                 w["flags"].add(r["status"])
+            for c in filter(None, (r.get("check") or "").split("; ")):
+                w["checks"].add(c)
     with open(os.path.join(OUT, "employees_workers.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["symbol", "fy", "row", *cols, "flags"])
+        w = csv.DictWriter(fh, fieldnames=["symbol", "fy", "row", *cols, "flags", "checks"])
         w.writeheader()
         for k in sorted(wide):
             x = wide[k]
             x["flags"] = ",".join(sorted(x["flags"])) or "OK"
+            x["checks"] = "; ".join(sorted(x["checks"]))
             w.writerow(x)
     srows = sorted(summary.values(), key=lambda r: (r["symbol"], r["fy"]))
     sfields = list(dict.fromkeys(k for r in srows for k in r))

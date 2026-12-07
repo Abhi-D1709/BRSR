@@ -77,6 +77,15 @@ def _pdf_fails(key, vals):
     return bool(res) and not any(res)
 
 
+def _fits(key, vals):
+    """None if no identity of key can be evaluated; else whether all evaluable ones hold. Counts are checked
+    against counts (row and column totals), percentages against count / Total."""
+    pct = key[1].endswith("Pct")
+    res = [test(vals) for cells, test in _identities(key) if all(vals.get(c) is not None for c in cells)
+           and pct == any(c[1].endswith("Pct") for c in cells)]
+    return all(res) if res else None
+
+
 def check_arithmetic(recs):
     """PDF is the source of truth, but a misread PDF row must not overwrite correct XBRL. If the PDF reading of a
     flagged cell breaks the table's own arithmetic while the XBRL figure satisfies it, keep XBRL (low confidence)."""
@@ -107,14 +116,56 @@ def check_arithmetic(recs):
         for k, r in by.items():
             if r["status"] not in FLAGGED or xv[k] is None:
                 continue
-            # PDF side: only the row's own arithmetic (a filing's columns may legitimately not add up)
-            if _holds(k, xv) and _pdf_fails(k, fv):
+            # (1) XBRL table consistent and the PDF reading breaks every count identity it is in, or
+            # (2) given the table's other final values, XBRL fits all identities and the PDF reading does not
+            pv = num(r["pdf_value"])
+            if (_holds(k, xv) and _pdf_fails(k, fv)) or \
+                    (pv is not None and _fits(k, {**fv, k: xv[k]}) is True and _fits(k, {**fv, k: pv}) is False):
                 r.update(status="MATCH", confidence="low", final_value=r["xbrl_value"],
                          note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) breaks the table's "
                          "totals/percentages, XBRL satisfies them: likely PDF misread, XBRL kept")
                 changed = True
         if not changed:
             break
+    _table_checks(by, num)
+
+
+def _table_checks(by, num):
+    """Record in r["check"] every arithmetic rule the final values break (the same checks a reviewer runs)."""
+    fv = {k: num(r["final_value"]) for k, r in by.items()}
+    g = lambda row, col: fv.get((row, col)) or 0.0
+    probs: dict = {k: [] for k in by}
+    for pre in ("Emp", "Wrk", "DAEmp", "DAWrk"):
+        for kind in ("Permanent", "OtherThanPermanent", "Total"):
+            row = f"{pre}_{kind}"
+            T, M, F = g(row, "Total"), g(row, "Male/Number"), g(row, "Female/Number")
+            if abs(T - M - F) > 0.5:
+                msg = f"Male {M:g} + Female {F:g} = {M + F:g} vs Total {T:g}" + (" (gap may be other gender)" if 0 < T - M - F <= max(1, 0.01 * T) else "")
+                for c in ("Total", "Male/Number", "Female/Number"):
+                    probs.get((row, c), []).append(msg)
+            for c, n in (("Male/Pct", M), ("Female/Pct", F)):
+                P = g(row, c)
+                if P > 100.5 or P < 0:
+                    probs.get((row, c), []).append(f"% {P:g} outside 0-100")
+                elif T > 0 and abs(P - 100 * n / T) > 1:
+                    probs.get((row, c), []).append(f"% {P:g} vs count/Total {100 * n / T:.2f}")
+                elif T == 0 and P > 0:
+                    probs.get((row, c), []).append(f"% {P:g} given but Total is 0")
+            for c in ("Total", "Male/Number", "Female/Number"):
+                x = g(row, c)
+                if x < 0 or x != int(x):
+                    probs.get((row, c), []).append(f"headcount {x:g} not a whole number >= 0")
+                if pre.startswith("DA") and x > g(pre[2:] + "_" + kind, c) + 0.5:
+                    probs.get((row, c), []).append(f"differently abled {x:g} > all {pre[2:].lower()} {g(pre[2:] + '_' + kind, c):g}")
+        for c in ("Total", "Male/Number", "Female/Number"):
+            P, O, T = g(f"{pre}_Permanent", c), g(f"{pre}_OtherThanPermanent", c), g(f"{pre}_Total", c)
+            if abs(T - P - O) > 0.5:
+                for kind in ("Permanent", "OtherThanPermanent", "Total"):
+                    probs.get((f"{pre}_{kind}", c), []).append(f"Permanent {P:g} + Other {O:g} = {P + O:g} vs Total {T:g}")
+    if g("Emp_Total", "Total") == 0:
+        probs.get(("Emp_Total", "Total"), []).append("no employees reported")
+    for k, r in by.items():
+        r["check"] = "; ".join(probs[k])
 
 
 SECTION = Section(

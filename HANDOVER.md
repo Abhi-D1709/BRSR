@@ -1,6 +1,11 @@
 # HANDOVER — status as of 2026-12-07
 
 ## Done
+- **Arithmetic pass (user's 2nd workbook, 896 flagged items)**: 591 of 620 errors were introduced by PDF misreads overriding
+  consistent XBRL. Added rule (2) in `check_arithmetic` (XBRL fits all identities given other final values, PDF does not ->
+  keep XBRL) and a `check` column (all of the user's per-row checks). Applied with `tools/recheck.py` (no PDF re-read).
+  Inconsistencies in final values: 650 -> 318; every Error-level item in the user's list is now resolved or in `check`.
+  Not covered: "Large change between years" (cross-FY).
 - **v4 re-run**: Calibri glyph-id decoding (`brsr/fontfix.py`, e.g. ACCELYA FY24-25 now read: permanent 1,241 vs XBRL 1,282),
   `XBRL_INCONSISTENT` status (PDF unreadable + XBRL totals don't add up), workforce rows end at Q21/Q22, `(cid:N)` tokens never
   parsed as numbers. Fixed a bug where PDF_NOT_FOUND notes were dropped. Non-Calibri glyph fonts (e.g. HLEGLAS) still unreadable.
