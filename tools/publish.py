@@ -1,52 +1,65 @@
 """Collect run outputs into results/ (the dashboard's data).
 
-  python tools/publish.py output/alla output/allb ...      # newest file per symbol wins
+  python tools/publish.py output/fy2025-26 output/fy2024-25      # FY taken from 'fyYYYY-YY' in the dir name
 
-Writes results/values.csv (every value, all companies) and results/summary.csv.
+Writes results/values.csv.gz (every value, all companies, all FYs) and results/summary.csv.
+Within one FY the newest file per symbol wins.
 """
 import csv
 import glob
+import gzip
 import os
+import re
 import sys
 
 OUT = "results"
 
 
+def fy_of(d: str) -> str:
+    m = re.search(r"fy(\d{4}-\d{2})", d)
+    return m.group(1) if m else ""
+
+
 def main(dirs: list[str]) -> None:
     os.makedirs(OUT, exist_ok=True)
-    per_symbol: dict[str, str] = {}
-    summary: dict[str, dict] = {}
+    per_symbol: dict[tuple, str] = {}
+    summary: dict[tuple, dict] = {}
     for d in dirs:
+        fy = fy_of(d)
         for p in glob.glob(os.path.join(d, "*.csv")):
             name = os.path.basename(p)[:-4]
             if name in ("summary", "review"):
                 continue
-            if name not in per_symbol or os.path.getmtime(p) > os.path.getmtime(per_symbol[name]):
-                per_symbol[name] = p
+            k = (fy, name)
+            if k not in per_symbol or os.path.getmtime(p) > os.path.getmtime(per_symbol[k]):
+                per_symbol[k] = p
         sp = os.path.join(d, "summary.csv")
         if os.path.exists(sp):
             for r in csv.DictReader(open(sp)):
-                old = summary.get(r["symbol"])
+                k = (fy, r["symbol"])
+                old = summary.get(k)
                 if old is None or old["result"] != "ok":      # an "ok" result beats a skip
-                    summary[r["symbol"]] = r
+                    summary[k] = {"fy": fy, **r}
 
     rows, fields = [], None
-    for sym in sorted(per_symbol):
-        with open(per_symbol[sym]) as fh:
+    for k in sorted(per_symbol, key=lambda k: (k[1], k[0])):
+        with open(per_symbol[k]) as fh:
             rd = csv.DictReader(fh)
-            fields = fields or rd.fieldnames
-            rows += list(rd)
-    with open(os.path.join(OUT, "values.csv"), "w", newline="") as fh:
+            fields = fields or ["fy", *rd.fieldnames]
+            rows += [{"fy": k[0], **r} for r in rd]
+    with gzip.open(os.path.join(OUT, "values.csv.gz"), "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-    srows = list(summary.values())
+    if os.path.exists(os.path.join(OUT, "values.csv")):
+        os.remove(os.path.join(OUT, "values.csv"))
+    srows = sorted(summary.values(), key=lambda r: (r["symbol"], r["fy"]))
     sfields = list(dict.fromkeys(k for r in srows for k in r))
     with open(os.path.join(OUT, "summary.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=sfields)
         w.writeheader()
         w.writerows(srows)
-    print(f"{len(per_symbol)} companies, {len(rows)} values -> {OUT}/")
+    print(f"{len(per_symbol)} company-years, {len(rows)} values -> {OUT}/")
 
 
 if __name__ == "__main__":

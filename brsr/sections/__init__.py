@@ -1,3 +1,3 @@
-from . import energy, ghg, remuneration, water
+from . import energy, ghg, remuneration, water, workforce
 
-SECTIONS = {m.SECTION.name: m.SECTION for m in (remuneration, energy, water, ghg)}
+SECTIONS = {m.SECTION.name: m.SECTION for m in (workforce, remuneration, energy, water, ghg)}

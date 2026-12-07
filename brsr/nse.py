@@ -30,10 +30,14 @@ def session() -> requests.Session:
 _BULK: dict[str, list[dict]] = {}
 
 
-def list_all(s: requests.Session | None = None) -> list[dict]:
-    """Every BRSR filing NSE lists (one request, ~1,300 records)."""
+def list_all(s: requests.Session | None = None, from_date: str | None = None, to_date: str | None = None) -> list[dict]:
+    """Every BRSR filing NSE lists. Without dates: latest FY only (~1,300 records). With a submission-date
+    range (dd-mm-yyyy), every FY filed in it (e.g. 01-04-2024..today -> FY 2023-24 to 2025-26)."""
     s = s or session()
-    r = s.get(LIST_API, params={"index": "equities"}, timeout=120)
+    params = {"index": "equities"}
+    if from_date:
+        params.update(from_date=from_date, to_date=to_date)
+    r = s.get(LIST_API, params=params, timeout=300)
     r.raise_for_status()
     d = r.json()
     return d.get("data", d) if isinstance(d, dict) else d

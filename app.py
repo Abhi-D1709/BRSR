@@ -11,12 +11,18 @@ st.set_page_config(page_title="BRSR Data Verification", page_icon="📊", layout
 
 # ----------------------------------------------------------------------------- labels
 SECTIONS = {
+    "workforce": "Employees & workers (Q20)",
     "remuneration": "Remuneration / Salary / Wages",
     "energy": "Energy consumption & intensity",
     "water": "Water withdrawal & consumption",
     "ghg": "GHG emissions (Scope 1 & 2)",
 }
 ROWS = {
+    "workforce": {f"{p}_{k}": f"{t} – {lab}" for p, t in (("Emp", "Employees"), ("Wrk", "Workers"),
+                                                        ("DAEmp", "Differently abled employees"),
+                                                        ("DAWrk", "Differently abled workers"))
+                  for k, lab in (("Permanent", "Permanent"), ("OtherThanPermanent", "Other than permanent"),
+                                 ("Total", "Total"))},
     "remuneration": {"BoD": "Board of Directors (BoD)", "KMP": "Key Managerial Personnel (KMP)",
                      "Employees": "Employees other than BoD and KMP", "Workers": "Workers",
                      "FemaleWagesPct": "Gross wages paid to females (% of total)"},
@@ -68,8 +74,14 @@ st.markdown("""
 # ----------------------------------------------------------------------------- data
 @st.cache_data
 def load():
-    v = pd.read_csv(os.path.join(DATA, "values.csv"), dtype={"xbrl_raw": str, "pdf_raw": str})
-    s = pd.read_csv(os.path.join(DATA, "summary.csv"))
+    vp = os.path.join(DATA, "values.csv.gz")
+    v = pd.read_csv(vp if os.path.exists(vp) else os.path.join(DATA, "values.csv"),
+                    dtype={"xbrl_raw": str, "pdf_raw": str, "fy": str})
+    s = pd.read_csv(os.path.join(DATA, "summary.csv"), dtype={"fy": str})
+    for d in (v, s):
+        if "fy" not in d:
+            d["fy"] = "2025-26"
+        d["fy"] = d["fy"].fillna("2025-26")
     v["note"] = v["note"].fillna("")
     return v, s
 
@@ -94,6 +106,10 @@ def fmt(val, section: str, row: str, col: str) -> str:
     val = float(val)
     if row == "FemaleWagesPct":
         return f"{val * 100:.2f}%" if abs(val) <= 1 else f"{val:.2f}%"
+    if section == "workforce":
+        if col.endswith("Pct"):
+            return f"{val:.0f}%" if val == int(val) else f"{val:.2f}%"
+        return indian(val)
     if section == "remuneration":
         return indian(val) if col.endswith("Number") else "₹ " + indian(val)
     if "Intensity" in row:
@@ -112,10 +128,13 @@ def kpi(col, label, value):
 
 
 values, summary = load()
+FYS = sorted(values["fy"].unique(), reverse=True)
+st.sidebar.title("BRSR Verification")
+fy = st.sidebar.selectbox("Financial year", FYS)
+values, summary = values[values["fy"] == fy], summary[summary["fy"] == fy]
 ok_cos = summary[summary["result"] == "ok"]
 
 # ----------------------------------------------------------------------------- sidebar
-st.sidebar.title("BRSR Verification")
 st.sidebar.caption("XBRL filings checked against the PDF report (the source of truth). "
                    "Where they differ, the PDF value is used.")
 page = st.sidebar.radio("View", ["Overview", "Company report", "Discrepancies", "Download data"])
@@ -124,7 +143,7 @@ st.sidebar.markdown("**Status legend**")
 st.sidebar.markdown("".join(f'<div style="margin:4px 0">{badge(k)}<div class="sub" style="margin:1px 0 6px 2px">{tip}</div></div>'
                              for k, (lab, col, tip) in STATUS.items()), unsafe_allow_html=True)
 st.sidebar.divider()
-st.sidebar.caption("Source: NSE BRSR filings, FY 2025-26")
+st.sidebar.caption(f"Source: NSE BRSR filings, FY {fy}")
 
 
 def company_table() -> pd.DataFrame:
@@ -200,7 +219,33 @@ elif page == "Company report":
             if d.empty:
                 st.info("No data.")
                 continue
-            if sec == "remuneration":
+            if sec == "workforce":
+                st.markdown("**Details as at the end of the financial year** — final values (PDF wins on conflict)")
+                cols = ["Total", "Male/Number", "Male/Pct", "Female/Number", "Female/Pct"]
+                for pre, title in (("Emp", "a. Employees (including differently abled)"),
+                                   ("Wrk", "b. Workers (including differently abled)"),
+                                   ("DAEmp", "c. Differently abled employees"), ("DAWrk", "d. Differently abled workers")):
+                    html = (f'<b>{title}</b><table class="brsr"><tr><th rowspan=2>Particulars</th><th rowspan=2>Total (A)</th>'
+                            '<th colspan=2>Male</th><th colspan=2>Female</th></tr>'
+                            '<tr><th>No. (B)</th><th>% (B/A)</th><th>No. (C)</th><th>% (C/A)</th></tr>')
+                    for k in ("Permanent", "OtherThanPermanent", "Total"):
+                        rk = f"{pre}_{k}"
+                        rr = d[d["row"] == rk].set_index("col")
+                        if rr.empty or (only_flags and rr["status"].isin(OK).all()):
+                            continue
+                        html += f"<tr><td>{ROWS[sec][rk].split(' – ')[1]}</td>"
+                        for c in cols:
+                            if c in rr.index:
+                                x = rr.loc[c]
+                                extra = ""
+                                if x["status"] not in OK:
+                                    extra = f'<br><span class="sub">XBRL: {fmt(x["xbrl_value"], sec, rk, c)}</span>'
+                                html += f'<td class="num">{fmt(x["final_value"], sec, rk, c)}<br>{badge(x["status"])}{extra}</td>'
+                            else:
+                                html += "<td>—</td>"
+                        html += "</tr>"
+                    st.markdown(html + "</table><br>", unsafe_allow_html=True)
+            elif sec == "remuneration":
                 st.markdown("**a. Median remuneration / wages** — final values (PDF wins on conflict)")
                 cols = ["Male/Number", "Male/Median", "Female/Number", "Female/Median"]
                 html = ('<table class="brsr"><tr><th rowspan=2>Category</th><th colspan=2>Male</th><th colspan=2>Female</th></tr>'
@@ -282,12 +327,13 @@ elif page == "Discrepancies":
         "PDF page": d["pdf_page"], "Final value": d["final_value"], "Note": d["note"],
     })
     st.dataframe(view, hide_index=True, width="stretch", height=600)
-    st.download_button("Download as CSV", view.to_csv(index=False).encode(), "brsr_discrepancies.csv", "text/csv")
+    st.download_button("Download as CSV", view.to_csv(index=False).encode(), f"brsr_discrepancies_fy{fy}.csv", "text/csv")
 
 else:
     st.title("Download verified data")
     st.caption("Final value = XBRL where it agrees with the PDF, otherwise the PDF value (in base units: "
-               "₹, GJ, kL, tCO₂e; intensities per ₹).")
+               "₹, GJ, kL, tCO₂e; intensities per ₹; percentages 0–100). The sidebar FY selects the year; "
+               "'all years' files hold every FY.")
     secs = st.multiselect("Sections", list(SECTIONS), default=list(SECTIONS), format_func=SECTIONS.get)
     d = values[values["section"].isin(secs)]
     clean = pd.DataFrame({
@@ -298,7 +344,16 @@ else:
     })
     st.dataframe(clean.head(200), hide_index=True, width="stretch", height=420)
     c1, c2 = st.columns(2)
-    c1.download_button("Download verified data (CSV)", clean.to_csv(index=False).encode(), "brsr_verified.csv", "text/csv")
+    clean.insert(0, "fy", fy)
+    c1.download_button("Download verified data (CSV)", clean.to_csv(index=False).encode(), f"brsr_verified_fy{fy}.csv", "text/csv")
+    if "workforce" in secs:
+        allv = load()[0]
+        w = allv[allv["section"] == "workforce"]
+        wide = w.pivot_table(index=["symbol", "fy", "row"], columns="col", values="final_value", aggfunc="first").reset_index()
+        wide["row"] = wide["row"].map(ROWS["workforce"])
+        wide = wide[["symbol", "fy", "row", "Total", "Male/Number", "Male/Pct", "Female/Number", "Female/Pct"]]
+        c1.download_button("Download employees & workers table (wide, all years)", wide.to_csv(index=False).encode(),
+                           "brsr_employees_workers_all_years.csv", "text/csv")
     if "remuneration" in secs:
         r = d[(d["section"] == "remuneration") & (d["row"] != "FemaleWagesPct")]
         wide = r.pivot_table(index=["symbol", "row"], columns="col", values="final_value", aggfunc="first").reset_index()

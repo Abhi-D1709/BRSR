@@ -43,7 +43,8 @@ def main() -> None:
     ap.add_argument("--out", default="output/full")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--downloads", type=int, default=6, help="parallel downloads (be polite to NSE)")
-    ap.add_argument("--fy", default=None)
+    ap.add_argument("--fy", default=None, help="e.g. 2024-25 (default: latest filing)")
+    ap.add_argument("--no-publish", action="store_true", help="don't refresh results/")
     a = ap.parse_args()
 
     from brsr import nse
@@ -117,7 +118,8 @@ def main() -> None:
         w.writerows(review)
     ok = sum(r["result"] == "ok" for r in srows)
     print(f"finished: {ok} verified, {len(srows) - ok} skipped/errors, {(time.time() - t0) / 60:.0f} min", flush=True)
-    os.system(f"{sys.executable} tools/publish.py {a.out}")
+    if not a.no_publish:
+        os.system(f"{sys.executable} tools/publish.py {a.out}")   # for several FYs: publish.py dir1 dir2
 
 
 if __name__ == "__main__":

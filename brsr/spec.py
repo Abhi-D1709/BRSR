@@ -27,6 +27,7 @@ class Row:
     exclude: str | None = None         # reject the label if the row's text block matches this
     note: str = ""
     before: str | None = None          # label must come before the first match of this regex (end of table)
+    after: str | None = None           # label must come after a match of this regex (start of sub-table)
 
     @property
     def rx(self):
@@ -47,7 +48,7 @@ class Section:
         rows = []
         for r in self.rows:
             o = ov.get("rows", {}).get(r.key)
-            kw = {k: v for k, v in (o or {}).items() if k in ("label", "occurrence", "note", "total_line", "exclude", "before")}
+            kw = {k: v for k, v in (o or {}).items() if k in ("label", "occurrence", "note", "total_line", "exclude", "before", "after")}
             if o:
                 kw["note"] = "[override] " + kw.get("note", "company-specific layout rule")
             rows.append(replace(r, **kw))

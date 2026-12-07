@@ -64,7 +64,7 @@ class Num:
     text: str
 
 
-_XREF = re.compile(r"(?i)\b(?:pages?|pg\.?|annexure|schedule|note|section)\s*[-–:#]?\s*[\w.]*\d+(?:\s*(?:to|-|–|&|and)\s*\d+)*")
+_XREF = re.compile(r"(?i)\b(?:pages?|pg\.?|annexure|schedule|note|section|gri)\s*[-–:#]?\s*[\w.]*\d+(?:\s*(?:to|-|–|&|and)\s*\d+)*")
 
 
 def numbers(text: str) -> list[Num]:
@@ -80,7 +80,7 @@ def numbers(text: str) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
-        if not t or _YEAR.match(t) or re.fullmatch(r"\d\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
+        if not t or _YEAR.match(t) or re.fullmatch(r"\d{1,2}\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
             continue
         p = units.parse_number(t)
         if p is None:
@@ -237,6 +237,7 @@ def find_windows(block: str, page: int, hint_pos: int, sec: Section) -> dict:
         block = "\n".join(lines[i:block_end])
         ok = [c for c in lst if not any(j in starts for j in range(i + 1, c[2] + 1))
               and not (c[0].before and re.search(c[0].before, "\n".join(lines[:i]), re.I))
+              and not (c[0].after and not re.search(c[0].after, "\n".join(lines[:i]), re.I))
               and not (c[0].exclude and re.search(c[0].exclude, block, re.I))]
         if ok:
             best = max(c[1].end() - c[1].start() for c in ok)
@@ -363,6 +364,7 @@ def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
             v, _ = conv(nums[ni], c)
             if v and ((nums[ni].dec > digits and abs(v / fac - raw) < unit * (1 + 1e-9))
                       or (abs(v - x) <= 1e-7 * abs(x) and abs(x) >= 1000)     # last-decimal noise on large values
+                      or (c.kind == "percent" and v == round(v) and abs(v - x) < 1 and ni == assigned.get(ci - 1, -9) + 1)   # PDF % rounded ("68.00")
                       or (c.kind.startswith(("intensity:", "physical:")) and ni == ci and _sig_close(v, x, fact))):
                 assigned[ci] = ni
                 rounded.add(ci)
