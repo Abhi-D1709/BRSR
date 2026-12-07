@@ -43,6 +43,7 @@ class Section:
     unit_kind: str | None = None       # header unit to detect: money | energy | water | ghg
     end: str = r"^\s*(?:\d{1,2}\.|Q\.?\s*\d{1,2})\s+[A-Z]"   # text marking the next question
     max_lines: int = 160
+    post: object = None                # optional callable(records) run after matching (e.g. table arithmetic checks)
 
     def with_overrides(self, ov: dict) -> "Section":
         rows = []

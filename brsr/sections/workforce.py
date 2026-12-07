@@ -37,12 +37,70 @@ _A1 = ("NumberOfEmployeesOrWorkersIncludingDifferentlyAbled", "PercentageOfEmplo
 _A2 = ("NumberOfDifferentlyAbledEmployeesOrWorkers", "PercentageOfDifferentlyAbledEmployeesOrWorkers",
        "DetailsOFDifferentlyAbledEmployeesAndWorkersAxis")
 
+FLAGGED = ("MISMATCH", "MISTAGGED", "SCALE_ERROR", "UNIT_MISMATCH")
+
+
+def _identities(key):
+    """Arithmetic identities of the table that involve cell key=(row, col); each is (cells, test(values))."""
+    row, col = key
+    pre, kind = row.split("_")
+    out = []
+    near = lambda a, b, tol: abs(a - b) <= tol
+    T, M, F = (row, "Total"), (row, "Male/Number"), (row, "Female/Number")
+    if col in ("Total", "Male/Number", "Female/Number"):
+        # Total >= Male + Female (an "Others" gender column may make up a small gap)
+        out.append(((T, M, F), lambda v: -1 <= v[T] - v[M] - v[F] <= max(1, 0.01 * v[T])))
+        rows = [f"{pre}_Permanent", f"{pre}_OtherThanPermanent", f"{pre}_Total"]
+        c = [(r, col) for r in rows]
+        out.append((tuple(c), lambda v, c=c: near(v[c[2]], v[c[0]] + v[c[1]], 0.5)))
+    for g in ("Male", "Female"):
+        P, N = (row, f"{g}/Pct"), (row, f"{g}/Number")
+        if key in (P, N, T):
+            out.append(((P, N, T), lambda v, P=P, N=N: near(v[P], 100 * v[N] / v[T], 1.01) if v[T] else v[P] == 0))
+    return out
+
+
+def _holds(key, vals, row_only=False):
+    """None if no identity can be evaluated, else whether all evaluable identities hold."""
+    res = [test(vals) for cells, test in _identities(key) if all(vals.get(c) is not None for c in cells)
+           and not (row_only and len({c[0] for c in cells}) > 1)]
+    return all(res) if res else None
+
+
+def check_arithmetic(recs):
+    """PDF is the source of truth, but a misread PDF row must not overwrite correct XBRL. If the PDF reading of a
+    flagged cell breaks the table's own arithmetic while the XBRL figure satisfies it, keep XBRL (low confidence)."""
+    def num(x):
+        try:
+            x = float(x)
+            return None if x != x else x
+        except (TypeError, ValueError):
+            return None
+    by = {(r["row"], r["col"]): r for r in recs}
+    xv = {k: num(r["xbrl_value"]) for k, r in by.items()}
+    for _ in range(3):
+        changed = False
+        fv = {k: num(r["final_value"]) for k, r in by.items()}
+        for k, r in by.items():
+            if r["status"] not in FLAGGED or xv[k] is None:
+                continue
+            # PDF side: only the row's own arithmetic (a filing's columns may legitimately not add up)
+            if _holds(k, xv) and _holds(k, fv, row_only=True) is False:
+                r.update(status="MATCH", confidence="low", final_value=r["xbrl_value"],
+                         note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) breaks the table's "
+                         "totals/percentages, XBRL satisfies them: likely PDF misread, XBRL kept")
+                changed = True
+        if not changed:
+            break
+
+
 SECTION = Section(
     name="workforce",
     title="Employees & workers incl. differently abled (Section A, Q20)",
     hint=EMP,
     end=r"participation\s*/\s*inclusion\s*/\s*representation\s+of\s+women",
     max_lines=140,
+    post=check_arithmetic,
     rows=tuple(
         _table("Emp", "Employees", *_A1, after=None, before=WRK + "|" + DEMP)
         + _table("Wrk", "Workers", *_A1, after=WRK, before=DEMP)

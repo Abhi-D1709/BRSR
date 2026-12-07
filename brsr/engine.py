@@ -67,7 +67,8 @@ class Num:
 _XREF = re.compile(r"(?i)\b(?:pages?|pg\.?|annexure|schedule|note|section|gri)\s*[-–:#]?\s*[\w.]*\d+(?:\s*(?:to|-|–|&|and)\s*\d+)*")
 
 
-def numbers(text: str) -> list[Num]:
+def numbers(text: str, keep_years: bool = False) -> list[Num]:
+    """keep_years: bare 4-digit tokens like 2040 are headcounts, not years (FY ranges are still dropped)."""
     text = _XREF.sub(" ", text)
     text = re.sub(r"(?<![\w,.])[`₹DHIJR](?=\d)", "", text)    # rupee glyph glued to a number: "D72,12,288"
     toks = _MARKERS.sub(" ", text).replace("%", " ").split()
@@ -80,7 +81,7 @@ def numbers(text: str) -> list[Num]:
     out = []
     for t in joined:
         t = t.strip("~,;:")
-        if not t or _YEAR.match(t) or re.fullmatch(r"\d{1,2}\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
+        if not t or (_YEAR.match(t) and not (keep_years and re.fullmatch(r"\d{4}", t))) or re.fullmatch(r"\d{1,2}\.|\d+(?:st|nd|rd|th)|\d{1,3}[A-Za-z]{3,}\S*", t, re.I):   # "1." numbering, "31st"
             continue
         p = units.parse_number(t)
         if p is None:
@@ -259,6 +260,10 @@ def find_windows(block: str, page: int, hint_pos: int, sec: Section) -> dict:
             inner = "\n".join(label_txt.split("\n")[:-1])        # numbers inside a wrapped label
             inner = re.sub(r"(?i)scope\s*[123]\b|\(\s*[A-F](?:\s*\+\s*[A-F])*\s*\)", " ", inner)
             tail = span[min(m.end(), len(span)):]
+            if row.before:                                       # the row can't run past the end of its table
+                cut = re.search(row.before, tail, re.I)
+                if cut:
+                    tail = tail[:cut.start()]
             if label_txt.endswith(")"):
                 tail = re.sub(r"^\d{1,3}(?=\s)", " ", tail)      # glued footnote "(E)72"
             if row.total_line and len(numbers(tail.split("\n")[0])) < len(row.cells):
@@ -327,7 +332,7 @@ def _close(v: float, x: float, tol: float, dec: int = 0) -> bool:
 
 
 def match_row(row: Row, win: Window, idx, per, sec: Section) -> list[dict]:
-    nums = numbers(win.text)
+    nums = numbers(win.text, keep_years=any(c.kind == "count" for c in row.cells))
     ctx = win.header.splitlines()[-1] + " " + win.text
     xv = [xbrl_value(idx, per, c) for c in row.cells]
     conv = lambda n, c: convert(n, c.kind, ctx, win.header, sec.unit_kind)
@@ -489,7 +494,7 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
     idx, per = index_facts(facts), periods(facts)
     blocks = section_text(page_texts(pdf_path), sec, pdf_path)
     wins_per_block = [find_windows(block, page, pos, sec) for block, page, pos in (blocks[:60] + blocks[-6:] if len(blocks) > 60 else blocks)]
-    best: list[dict] = []
+    per_row = []
     for row in sec.rows:
         results = []
         for wins in wins_per_block:
@@ -501,7 +506,25 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
         results.sort(key=lambda r: (-sum(x["status"] == "MATCH" for x in r),
                                     -sum(x["status"] in ("UNIT_MISMATCH", "SCALE_ERROR") for x in r),
                                     -sum(x["pdf_raw"] is not None for x in r)))
-        best += results[0] if results else _not_found(row, idx, per)
+        per_row.append((row, results))
+    # rows with no matching cell (e.g. XBRL all 0): prefer the page where the section's other rows matched,
+    # not a stray label hit elsewhere in the report
+    pages: dict = {}
+    for _, results in per_row:
+        if results:
+            n = sum(x["status"] == "MATCH" for x in results[0])
+            if n:
+                pages[results[0][0]["pdf_page"]] = pages.get(results[0][0]["pdf_page"], 0) + n
+    dom = max(pages, key=pages.get) if pages else None
+    best: list[dict] = []
+    for row, results in per_row:
+        if not results:
+            best += _not_found(row, idx, per)
+            continue
+        r0 = results[0]
+        if dom is not None and not any(x["status"] == "MATCH" for x in r0) and r0[0]["pdf_page"] != dom:
+            r0 = next((r for r in results if r[0]["pdf_page"] == dom), r0)
+        best += r0
     # tag shift: an XBRL value that equals the PDF value of a *different* row (same column)
     for r in best:
         if r["status"] in ("MISMATCH", "SCALE_ERROR") and r["xbrl_value"]:
@@ -515,6 +538,8 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
     for r in best:
         r["section"] = sec.name
         r["final_value"] = r["xbrl_value"] if r["status"] in ("MATCH", "PDF_NOT_FOUND", "NOT_REPORTED", "BASIS_DIFF") else r["pdf_value"]
+    if sec.post:
+        sec.post(best)
         if r["status"] == "PDF_NOT_FOUND":
             xref = any(_XREF.search(b) and re.search(r"(?i)\brefer", b) for b, _, _ in blocks[:60])
             r["note"] = (r["note"] + "; " if r["note"] else "") + (
