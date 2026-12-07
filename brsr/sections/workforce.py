@@ -91,6 +91,15 @@ def check_arithmetic(recs):
         if k[1].endswith("Pct") and r["status"] in FLAGGED and (num(r["pdf_value"]) or 0) > 100.5:
             r.update(status="PDF_NOT_FOUND", final_value=r["xbrl_value"], pdf_value=None,
                      note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) is not a percentage; using XBRL")
+    # PDF row unreadable: still check the XBRL figures against the table's arithmetic
+    for k, r in by.items():
+        if r["status"] == "PDF_NOT_FOUND" and not k[1].endswith("Pct") and xv[k] is not None:
+            ok = [test(xv) for cells, test in _identities(k) if all(xv.get(c) is not None for c in cells)
+                  and not any(c[1].endswith("Pct") for c in cells)]
+            if ok and not all(ok):
+                r.update(status="XBRL_INCONSISTENT", confidence="low",
+                         note=(r["note"] + "; " if r["note"] else "") + "PDF row not readable and the XBRL figures "
+                         "don't add up (Male + Female vs Total, or Permanent + Other vs Total): review")
     for _ in range(3):
         changed = False
         fv = {k: num(r["final_value"]) for k, r in by.items()}

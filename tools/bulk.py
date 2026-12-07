@@ -20,7 +20,7 @@ sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
 STATUSES = ("MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "MISTAGGED", "SCALE_ERROR", "UNIT_MISMATCH",
-            "PDF_NOT_FOUND", "XBRL_MISSING")
+            "PDF_NOT_FOUND", "XBRL_INCONSISTENT", "XBRL_MISSING")
 
 
 def _work(sym: str, xml: str, pdf: str, out: str) -> tuple[str, list[dict] | None, str]:

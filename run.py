@@ -80,7 +80,7 @@ def main():
         review.extend(r for r in rows if r["status"] not in OK or r["confidence"] != "high"
                       or (r["note"] or "").startswith("[override]"))
         rec = {"symbol": name, "result": "ok", "values": len(rows)}
-        for st in ("MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "MISTAGGED", "SCALE_ERROR", "UNIT_MISMATCH", "PDF_NOT_FOUND", "XBRL_MISSING"):
+        for st in ("MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "MISTAGGED", "SCALE_ERROR", "UNIT_MISMATCH", "PDF_NOT_FOUND", "XBRL_INCONSISTENT", "XBRL_MISSING"):
             rec[st] = sum(r["status"] == st for r in rows)
         summary.append(rec)
 
@@ -116,7 +116,7 @@ def main():
         w.writeheader()
         w.writerows(review)
     keys = ["symbol", "result", "values", "MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "MISTAGGED", "SCALE_ERROR", "UNIT_MISMATCH",
-            "PDF_NOT_FOUND", "XBRL_MISSING"]
+            "PDF_NOT_FOUND", "XBRL_INCONSISTENT", "XBRL_MISSING"]
     with open(os.path.join(a.out, "summary.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys)
         w.writeheader()

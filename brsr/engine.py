@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 import pdfplumber
 
-from . import units
+from . import fontfix, units
 from .spec import Cell, Row, Section
 from .xbrl import Fact
 
@@ -97,7 +97,7 @@ _GLUED_FN = re.compile(r"\b(?!scope)([A-Za-z][a-z]{3,})\d{1,3}(?=[\s,.;:)])", re
 
 
 def _clean(t: str) -> str:
-    return _GLUED_FN.sub(r"\1", t)
+    return _GLUED_FN.sub(r"\1", fontfix.decode(t))
 
 
 def _candidate_pages(pdf_path: str) -> set[int] | None:
@@ -538,14 +538,14 @@ def run_section(sec: Section, facts: list[Fact], pdf_path: str) -> list[dict]:
     for r in best:
         r["section"] = sec.name
         r["final_value"] = r["xbrl_value"] if r["status"] in ("MATCH", "PDF_NOT_FOUND", "NOT_REPORTED", "BASIS_DIFF") else r["pdf_value"]
-    if sec.post:
-        sec.post(best)
         if r["status"] == "PDF_NOT_FOUND":
             xref = any(_XREF.search(b) and re.search(r"(?i)\brefer", b) for b, _, _ in blocks[:60])
             r["note"] = (r["note"] + "; " if r["note"] else "") + (
                 "scanned/image PDF (no text layer): cannot verify; using XBRL" if is_scanned(pdf_path)
                 else "PDF cross-refers to another document (e.g. 'refer page N'); using XBRL" if xref
                 else "review manually; using XBRL")
+    if sec.post:
+        sec.post(best)
     return best
 
 
