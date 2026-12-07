@@ -12,6 +12,7 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = "results"
 
 
@@ -47,6 +48,19 @@ def main(dirs: list[str]) -> None:
             rd = csv.DictReader(fh)
             fields = fields or ["fy", *rd.fieldnames]
             rows += [{"fy": k[0], **r} for r in rd]
+    # employees & workers: arithmetic / plausibility checks on the final values (all FYs together)
+    from brsr.checks import findings
+    wf = [r for r in rows if r["section"] == "workforce"]
+    num = lambda x: float(x) if x not in (None, "") else None
+    found = findings({(r["fy"], r["symbol"], r["row"], r["col"]): num(r["final_value"]) for r in wf})
+    errs, revs = {}, {}
+    for f in found:
+        (errs if f["level"] == "Error" else revs).setdefault((f["fy"], f["symbol"], f["row"]), []).append(f"{f['type']}: {f['details']}")
+    for r in rows:
+        k = (r["fy"], r["symbol"], r["row"])
+        r["check"] = "; ".join(errs.get(k, [])) if r["section"] == "workforce" else ""
+        r["review"] = "; ".join(revs.get(k, [])) if r["section"] == "workforce" else ""
+    fields = list(dict.fromkeys([*fields, "check", "review"]))
     with gzip.open(os.path.join(OUT, "values.csv.gz"), "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
@@ -58,19 +72,22 @@ def main(dirs: list[str]) -> None:
     wide: dict = {}
     for r in rows:
         if r["section"] == "workforce":
-            w = wide.setdefault((r["symbol"], r["fy"], r["row"]), {"symbol": r["symbol"], "fy": r["fy"], "row": r["row"], "flags": set(), "checks": set()})
+            w = wide.setdefault((r["symbol"], r["fy"], r["row"]), {"symbol": r["symbol"], "fy": r["fy"], "row": r["row"], "flags": set(), "checks": set(), "review": set()})
             w[r["col"]] = r["final_value"]
             if r["status"] not in ("MATCH", "NOT_REPORTED"):
                 w["flags"].add(r["status"])
             for c in filter(None, (r.get("check") or "").split("; ")):
                 w["checks"].add(c)
+            for c in filter(None, (r.get("review") or "").split("; ")):
+                w["review"].add(c)
     with open(os.path.join(OUT, "employees_workers.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["symbol", "fy", "row", *cols, "flags", "checks"])
+        w = csv.DictWriter(fh, fieldnames=["symbol", "fy", "row", *cols, "flags", "checks", "review"])
         w.writeheader()
         for k in sorted(wide):
             x = wide[k]
             x["flags"] = ",".join(sorted(x["flags"])) or "OK"
             x["checks"] = "; ".join(sorted(x["checks"]))
+            x["review"] = "; ".join(sorted(x["review"]))
             w.writerow(x)
     srows = sorted(summary.values(), key=lambda r: (r["symbol"], r["fy"]))
     sfields = list(dict.fromkeys(k for r in srows for k in r))

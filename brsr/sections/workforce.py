@@ -136,45 +136,6 @@ def check_arithmetic(recs):
                 changed = True
         if not changed:
             break
-    _table_checks(by, num)
-
-
-def _table_checks(by, num):
-    """Record in r["check"] every arithmetic rule the final values break (the same checks a reviewer runs)."""
-    fv = {k: num(r["final_value"]) for k, r in by.items()}
-    g = lambda row, col: fv.get((row, col)) or 0.0
-    probs: dict = {k: [] for k in by}
-    for pre in ("Emp", "Wrk", "DAEmp", "DAWrk"):
-        for kind in ("Permanent", "OtherThanPermanent", "Total"):
-            row = f"{pre}_{kind}"
-            T, M, F = g(row, "Total"), g(row, "Male/Number"), g(row, "Female/Number")
-            if abs(T - M - F) > 0.5:
-                msg = f"Male {M:g} + Female {F:g} = {M + F:g} vs Total {T:g}" + (" (gap may be other gender)" if 0 < T - M - F <= max(1, 0.01 * T) else "")
-                for c in ("Total", "Male/Number", "Female/Number"):
-                    probs.get((row, c), []).append(msg)
-            for c, n in (("Male/Pct", M), ("Female/Pct", F)):
-                P = g(row, c)
-                if P > 100.5 or P < 0:
-                    probs.get((row, c), []).append(f"% {P:g} outside 0-100")
-                elif T > 0 and abs(P - 100 * n / T) > 1:
-                    probs.get((row, c), []).append(f"% {P:g} vs count/Total {100 * n / T:.2f}")
-                elif T == 0 and P > 0:
-                    probs.get((row, c), []).append(f"% {P:g} given but Total is 0")
-            for c in ("Total", "Male/Number", "Female/Number"):
-                x = g(row, c)
-                if x < 0 or x != int(x):
-                    probs.get((row, c), []).append(f"headcount {x:g} not a whole number >= 0")
-                if pre.startswith("DA") and x > g(pre[2:] + "_" + kind, c) + 0.5:
-                    probs.get((row, c), []).append(f"differently abled {x:g} > all {pre[2:].lower()} {g(pre[2:] + '_' + kind, c):g}")
-        for c in ("Total", "Male/Number", "Female/Number"):
-            P, O, T = g(f"{pre}_Permanent", c), g(f"{pre}_OtherThanPermanent", c), g(f"{pre}_Total", c)
-            if abs(T - P - O) > 0.5:
-                for kind in ("Permanent", "OtherThanPermanent", "Total"):
-                    probs.get((f"{pre}_{kind}", c), []).append(f"Permanent {P:g} + Other {O:g} = {P + O:g} vs Total {T:g}")
-    if g("Emp_Total", "Total") == 0:
-        probs.get(("Emp_Total", "Total"), []).append("no employees reported")
-    for k, r in by.items():
-        r["check"] = "; ".join(probs[k])
 
 
 SECTION = Section(

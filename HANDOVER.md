@@ -1,6 +1,9 @@
 # HANDOVER — status as of 2026-12-07
 
 ## Done
+- `brsr/checks.py`: all reviewer checks (Error + Review, incl. cross-year) used by publish (`check`/`review` columns on final
+  values) and by `tools/xbrl_excel.py` (results/BRSR_employees_workers_XBRL_only.xlsx = XBRL values only, all filers incl.
+  79 whose PDF is missing, with findings). Verdict "Doesn't add up" whenever a check fails (was hidden behind "corrected").
 - **Arithmetic pass (user's 2nd workbook, 896 flagged items)**: 591 of 620 errors were introduced by PDF misreads overriding
   consistent XBRL. Added rule (2) in `check_arithmetic` (XBRL fits all identities given other final values, PDF does not ->
   keep XBRL) and a `check` column (all of the user's per-row checks). Applied with `tools/recheck.py` (no PDF re-read).

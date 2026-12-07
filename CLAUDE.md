@@ -20,11 +20,13 @@ wrong units, shifted tags). Extract data from XBRL, verify every value against t
 | `brsr/spec.py` | declarative `Cell`, `Row` (label regex, exclude, occurrence, before, after, total_line), `Section`; `GAP` regex for wrapped labels |
 | `brsr/sections/*.py` | section specs: `workforce` (Sec A Q20), `remuneration`, `energy`, `water`, `ghg` (exact SEBI XBRL tag names) |
 | `brsr/fontfix.py` | decode `(cid:N)` Calibri glyph ids (fonts without ToUnicode); only if ~all ids are known Calibri glyphs |
+| `brsr/checks.py` | employees/workers arithmetic + plausibility checks (Error/Review, cross-year) on any value set |
 | `brsr/engine.py` | PDF text (pdftotext pre-filter → pdfplumber on candidate pages; 2-column split fallback), row windows, matching, statuses |
 | `brsr/nse.py` | NSE API: session/cookies, `list_all()` bulk listing, `use_listing()`, `download()` (.com/.in hosts, %PDF/%%EOF checks) |
 | `run.py` | CLI: `--symbol ...`, `--xbrl/--pdf/--name`, `--section`, `--dump KEYWORD`, `--listing`, `--skip-done`, `--out` |
 | `tools/bulk.py` | **full runs**: thread pool downloads + process pool parsing, resumable, writes summary/review, publishes `results/` |
 | `tools/listing.py` | NSE listing by submission-date range (all FYs) → `data/_listing.json` + `config/symbols_all_fy<..>.txt`; `config/shards/` = split lists for parallel sessions |
+| `tools/recheck.py` / `tools/xbrl_excel.py` | re-apply workforce post-pass to outputs / XBRL-only Excel with all findings |
 | `tools/publish.py` | merge `output/fyYYYY-YY*` dirs → `results/values.csv.gz`, `results/summary.csv` with `fy` column (dashboard data, committed) |
 | `tools/run_all.sh` | older batch runner (superseded by bulk.py) |
 | `app.py` + `.streamlit/config.toml` | Streamlit dashboard (Overview, Company report, Discrepancies, Download) |

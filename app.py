@@ -84,7 +84,8 @@ def load():
             d["fy"] = "2025-26"
         d["fy"] = d["fy"].fillna("2025-26")
     v["note"] = v["note"].fillna("")
-    v["check"] = v["check"].fillna("") if "check" in v else ""
+    for c in ("check", "review"):
+        v[c] = v[c].fillna("") if c in v else ""
     return v, s
 
 
@@ -138,7 +139,8 @@ def _num(x) -> str:
 
 def verdict(r) -> tuple[str, str]:
     """(verdict, what the error is) for one value row."""
-    st_, note, chk = r["status"], r.get("note") or "", r.get("check") or ""
+    st_, note = r["status"], r.get("note") or ""
+    chk = r.get("check") if isinstance(r.get("check"), str) else ""
     x, p = _num(r["xbrl_value"]), (r["pdf_raw"] if isinstance(r["pdf_raw"], str) else _num(r["pdf_value"]))
     if st_ in ("MATCH", "BASIS_DIFF", "NOT_REPORTED"):
         v, e = "Correct", ""
@@ -163,8 +165,11 @@ def verdict(r) -> tuple[str, str]:
         e = ("scanned PDF" if "scanned" in note else "PDF cross-refers elsewhere" if "cross-refers" in note
              else "PDF row could not be read") + "; XBRL value used unchecked"
     if chk:
-        v = "Doesn't add up" if v == "Correct" else v
-        e = (e + "; " if e else "") + "doesn't add up: " + chk
+        v = "Doesn't add up" + ("" if v == "Correct" else f" (also: {v.lower()})")
+        e = (e + "; " if e else "") + "doesn't add up – " + chk
+    rev = r.get("review") or ""
+    if rev:
+        e = (e + "; " if e else "") + "review – " + rev
     return v, e
 
 
@@ -374,7 +379,8 @@ elif page == "Discrepancies":
 else:
     st.title("Download verified data")
     st.caption("verdict: Correct (XBRL agrees with the PDF) · Wrong in XBRL – corrected from PDF · Not verified "
-               "(PDF unreadable, XBRL used) · Doesn't add up (totals / % inconsistent); 'error' says what is wrong. "
+               "(PDF unreadable, XBRL used) · Doesn't add up (final figures fail a total / % check, whatever their source); "
+               "'error' says what is wrong, incl. 'review –' items that may be genuine (other gender, big change between years…). "
                "Final value = XBRL where it agrees with the PDF, otherwise the PDF value (in base units: "
                "₹, GJ, kL, tCO₂e; intensities per ₹; percentages 0–100). The sidebar FY selects the year; "
                "'all years' files hold every FY.")
@@ -397,10 +403,10 @@ else:
         allv = load()[0]
         w = allv[allv["section"] == "workforce"]
         wide = w.pivot_table(index=["symbol", "fy", "row"], columns="col", values="final_value", aggfunc="first").reset_index()
-        rank = {"Correct": 0, "Doesn't add up": 1, "Not verified": 2, "Wrong in XBRL – corrected from PDF": 3}
+        rank = lambda v: 3 if v.startswith("Doesn't add up") else {"Correct": 0, "Not verified": 1}.get(v, 2)
         vw = w.assign(_v=[verdict(r) for r in w.to_dict("records")])
         agg = vw.groupby(["symbol", "fy", "row"])["_v"].apply(lambda s: pd.Series({
-            "verdict": max((v for v, _ in s), key=rank.get),
+            "verdict": max((v for v, _ in s), key=rank),
             "error": " | ".join(dict.fromkeys(e for _, e in s if e))})).unstack().reset_index()
         wide = wide.merge(agg, on=["symbol", "fy", "row"], how="left")
         wide["row"] = wide["row"].map(ROWS["workforce"])
