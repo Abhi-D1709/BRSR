@@ -173,6 +173,33 @@ def check_arithmetic(recs):
                 r.update(status="MATCH", confidence="low", final_value=r["xbrl_value"], note=(
                     r["note"] + "; " if r["note"] else "") + f"PDF row ({r['pdf_raw']}) breaks Permanent + Other than "
                     "permanent = Total while the XBRL row satisfies it: PDF error/misread, XBRL kept")
+    # the PDF's own row doesn't add up (AMRUTANJAN FY25 prints Permanent 631 = 494 + 31): no reading can be trusted,
+    # so don't show that row, or cells of its table where XBRL was kept against the PDF, as verified. Figures unchanged.
+    pv = {k: num(r["pdf_value"]) for k, r in by.items()}
+    for pre in {k[0].split("_")[0] for k in by}:
+        bad = []
+        for x in ("Permanent", "OtherThanPermanent", "Total"):
+            row = f"{pre}_{x}"
+            t, m, f = pv.get((row, "Total")), pv.get((row, "Male/Number")), pv.get((row, "Female/Number"))
+            if None not in (t, m, f) and t and abs(t - m - f) > max(1, 0.01 * t):
+                bad.append((row, f"{x}: {m:g} + {f:g} ≠ {t:g}"))
+        if not bad:
+            continue
+        def differs(k):
+            fvk = num(by[k]["final_value"])
+            return pv[k] is not None and fvk is not None and not (
+                abs(pv[k] - fvk) <= (1.01 if k[1].endswith("Pct") else 0.5))
+        # only where our final figures disagree with the PDF reading (if XBRL = PDF everywhere, nothing to review)
+        rows = {b[0] for b in bad if any(differs(k) for k in by if k[0] == b[0])}
+        why = "PDF table doesn't add up (" + "; ".join(b[1] for b in bad) + "; misprint or misread): review manually"
+        for k, r in by.items():
+            if not k[0].startswith(pre + "_") or k[0].split("_")[0] != pre:
+                continue
+            kept_xbrl = r["status"] == "MATCH" and differs(k)
+            if ((k[0] in rows and r["status"] in ("MATCH", "PDF_UNCONFIRMED")) or kept_xbrl) \
+                    and "PDF table doesn't add up" not in (r["note"] or ""):
+                r.update(status="PDF_UNCONFIRMED", confidence="low",
+                         note=(r["note"] + "; " if r["note"] else "") + why)
     # a row missed in the PDF lets its neighbour's numbers slide into another row (BBOX: the differently abled
     # Permanent row read as Other than permanent). Column Permanent + Other = Total holds in XBRL but not in the
     # final values, and one of its rows was not found in the PDF: keep XBRL for the flagged cells of that column

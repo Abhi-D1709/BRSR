@@ -651,7 +651,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,AMRUTANJAN,Emp_OtherThanPermanent,Previous FY,2023-24,0.0,MATCH,,,,Q20 not available
 2024-25,AMRUTANJAN,Emp_Permanent,Current FY,2024-25,525.0,MATCH,525.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,AMRUTANJAN,Emp_Permanent,Previous FY,2023-24,541.0,MATCH,,,,Q20 not available
-2024-25,AMRUTANJAN,Emp_Total,Current FY,2024-25,525.0,MISMATCH,784.0,MATCH,-259.0,Differs
+2024-25,AMRUTANJAN,Emp_Total,Current FY,2024-25,525.0,MISMATCH,784.0,PDF_UNCONFIRMED,-259.0,Differs
 2024-25,AMRUTANJAN,Emp_Total,Previous FY,2023-24,541.0,MATCH,,,,Q20 not available
 2024-25,AMRUTANJAN,Wrk_OtherThanPermanent,Current FY,2024-25,228.0,MATCH,228.0,MATCH,0.0,Match
 2024-25,AMRUTANJAN,Wrk_OtherThanPermanent,Previous FY,2023-24,264.0,MATCH,,,,Q20 not available
@@ -1179,7 +1179,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,AUROPHARMA,Emp_OtherThanPermanent,Previous FY,2023-24,0.0,MATCH,,,,Q20 not available
 2024-25,AUROPHARMA,Emp_Permanent,Current FY,2024-25,27707.0,MATCH,27707.0,MATCH,0.0,Match
 2024-25,AUROPHARMA,Emp_Permanent,Previous FY,2023-24,26015.0,MATCH,,,,Q20 not available
-2024-25,AUROPHARMA,Emp_Total,Current FY,2024-25,27707.0,MATCH,27707.0,MATCH,0.0,Match
+2024-25,AUROPHARMA,Emp_Total,Current FY,2024-25,27707.0,MATCH,27707.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,AUROPHARMA,Emp_Total,Previous FY,2023-24,26015.0,MATCH,,,,Q20 not available
 2024-25,AUROPHARMA,Wrk_OtherThanPermanent,Current FY,2024-25,13043.0,MATCH,13043.0,MATCH,0.0,Match
 2024-25,AUROPHARMA,Wrk_OtherThanPermanent,Previous FY,2023-24,11581.0,MATCH,,,,Q20 not available
@@ -1245,7 +1245,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,AVANTEL,Wrk_OtherThanPermanent,Previous FY,2023-24,26.0,PDF_NOT_FOUND,,,,Q20 not available
 2024-25,AVANTEL,Wrk_Permanent,Current FY,2024-25,0.0,NOT_REPORTED,0.0,MATCH,0.0,Match
 2024-25,AVANTEL,Wrk_Permanent,Previous FY,2023-24,1.0,PDF_NOT_FOUND,,,,Q20 not available
-2024-25,AVANTEL,Wrk_Total,Current FY,2024-25,69.0,PDF_NOT_FOUND,69.0,MATCH,0.0,Match
+2024-25,AVANTEL,Wrk_Total,Current FY,2024-25,69.0,PDF_NOT_FOUND,69.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,AVANTEL,Wrk_Total,Previous FY,2023-24,27.0,PDF_NOT_FOUND,,,,Q20 not available
 2024-25,AVANTIFEED,Emp_OtherThanPermanent,Current FY,2024-25,9.0,MATCH,9.0,MATCH,0.0,Match
 2024-25,AVANTIFEED,Emp_OtherThanPermanent,Previous FY,2023-24,12.0,MATCH,,,,Q20 not available
@@ -4439,7 +4439,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,GATEWAY,Wrk_Permanent,Previous FY,2023-24,310.0,MATCH,,,,Q20 not available
 2024-25,GATEWAY,Wrk_Total,Current FY,2024-25,2432.0,MATCH,2432.0,MATCH,0.0,Match
 2024-25,GATEWAY,Wrk_Total,Previous FY,2023-24,2500.0,MATCH,,,,Q20 not available
-2024-25,GENESYS,Emp_OtherThanPermanent,Current FY,2024-25,594.0,MATCH,594.0,MATCH,0.0,Match
+2024-25,GENESYS,Emp_OtherThanPermanent,Current FY,2024-25,594.0,MATCH,594.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,GENESYS,Emp_OtherThanPermanent,Previous FY,2023-24,358.0,MATCH,,,,Q20 not available
 2024-25,GENESYS,Emp_Permanent,Current FY,2024-25,916.0,MATCH,916.0,MATCH,0.0,Match
 2024-25,GENESYS,Emp_Permanent,Previous FY,2023-24,991.0,MATCH,,,,Q20 not available
@@ -5447,7 +5447,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,HESTERBIO,Wrk_Permanent,Previous FY,2023-24,73.0,MATCH,,,,Q20 not available
 2024-25,HESTERBIO,Wrk_Total,Current FY,2024-25,329.0,MATCH,329.0,MATCH,0.0,Match
 2024-25,HESTERBIO,Wrk_Total,Previous FY,2023-24,447.0,MATCH,,,,Q20 not available
-2024-25,HEUBACHIND,Emp_OtherThanPermanent,Current FY,2024-25,21.0,MISMATCH,18.0,MATCH,3.0,Differs
+2024-25,HEUBACHIND,Emp_OtherThanPermanent,Current FY,2024-25,21.0,MISMATCH,18.0,PDF_UNCONFIRMED,3.0,Differs
 2024-25,HEUBACHIND,Emp_OtherThanPermanent,Previous FY,2023-24,28.0,MATCH,,,,Q20 not available
 2024-25,HEUBACHIND,Emp_Permanent,Current FY,2024-25,225.0,MISMATCH,225.0,MISMATCH,0.0,Match
 2024-25,HEUBACHIND,Emp_Permanent,Previous FY,2023-24,235.0,MATCH,,,,Q20 not available
@@ -6099,7 +6099,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,INDIAMART,Emp_OtherThanPermanent,Previous FY,2023-24,0.0,MATCH,,,,Q20 not available
 2024-25,INDIAMART,Emp_Permanent,Current FY,2024-25,6102.0,MATCH,6102.0,XBRL_INCONSISTENT,0.0,Match
 2024-25,INDIAMART,Emp_Permanent,Previous FY,2023-24,5384.0,MISMATCH,,,,Q20 not available
-2024-25,INDIAMART,Emp_Total,Current FY,2024-25,6102.0,MATCH,5052.0,MATCH,1050.0,Differs
+2024-25,INDIAMART,Emp_Total,Current FY,2024-25,6102.0,MATCH,5052.0,PDF_UNCONFIRMED,1050.0,Differs
 2024-25,INDIAMART,Emp_Total,Previous FY,2023-24,5384.0,MISMATCH,,,,Q20 not available
 2024-25,INDIAMART,Wrk_OtherThanPermanent,Current FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
 2024-25,INDIAMART,Wrk_OtherThanPermanent,Previous FY,2023-24,0.0,MATCH,,,,Q20 not available
@@ -8163,7 +8163,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,MANINDS,Emp_OtherThanPermanent,Previous FY,2023-24,14.0,PDF_NOT_FOUND,,,,Q20 not available
 2024-25,MANINDS,Emp_Permanent,Current FY,2024-25,480.0,PDF_NOT_FOUND,480.0,MATCH,0.0,Match
 2024-25,MANINDS,Emp_Permanent,Previous FY,2023-24,434.0,PDF_NOT_FOUND,,,,Q20 not available
-2024-25,MANINDS,Emp_Total,Current FY,2024-25,576.0,PDF_NOT_FOUND,576.0,MATCH,0.0,Match
+2024-25,MANINDS,Emp_Total,Current FY,2024-25,576.0,PDF_NOT_FOUND,576.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,MANINDS,Emp_Total,Previous FY,2023-24,448.0,PDF_NOT_FOUND,,,,Q20 not available
 2024-25,MANINDS,Wrk_OtherThanPermanent,Current FY,2024-25,1141.0,PDF_NOT_FOUND,1141.0,MATCH,0.0,Match
 2024-25,MANINDS,Wrk_OtherThanPermanent,Previous FY,2023-24,4.0,PDF_NOT_FOUND,,,,Q20 not available
@@ -9577,7 +9577,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,ONMOBILE,Wrk_Total,Previous FY,2023-24,0.0,NOT_REPORTED,,,,Q20 not available
 2024-25,ONWARDTEC,Emp_OtherThanPermanent,Current FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
 2024-25,ONWARDTEC,Emp_OtherThanPermanent,Previous FY,2023-24,0.0,MATCH,,,,Q20 not available
-2024-25,ONWARDTEC,Emp_Permanent,Current FY,2024-25,2461.0,MATCH,2461.0,MATCH,0.0,Match
+2024-25,ONWARDTEC,Emp_Permanent,Current FY,2024-25,2461.0,MATCH,2461.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,ONWARDTEC,Emp_Permanent,Previous FY,2023-24,2400.0,MATCH,,,,Q20 not available
 2024-25,ONWARDTEC,Emp_Total,Current FY,2024-25,2461.0,MATCH,2461.0,MATCH,0.0,Match
 2024-25,ONWARDTEC,Emp_Total,Previous FY,2023-24,2400.0,MATCH,,,,Q20 not available
@@ -11403,7 +11403,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,SAMHI,Emp_OtherThanPermanent,Previous FY,2023-24,631.0,MATCH,,,,Q20 not available
 2024-25,SAMHI,Emp_Permanent,Current FY,2024-25,2700.0,MISMATCH,2709.0,PDF_UNCONFIRMED,-9.0,Differs
 2024-25,SAMHI,Emp_Permanent,Previous FY,2023-24,2607.0,MATCH,,,,Q20 not available
-2024-25,SAMHI,Emp_Total,Current FY,2024-25,3342.0,MATCH,3342.0,MATCH,0.0,Match
+2024-25,SAMHI,Emp_Total,Current FY,2024-25,3342.0,MATCH,3342.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,SAMHI,Emp_Total,Previous FY,2023-24,3238.0,MATCH,,,,Q20 not available
 2024-25,SAMHI,Wrk_OtherThanPermanent,Current FY,2024-25,0.0,MATCH,0.0,NOT_REPORTED,0.0,Match
 2024-25,SAMHI,Wrk_OtherThanPermanent,Previous FY,2023-24,0.0,NOT_REPORTED,,,,Q20 not available
@@ -13341,7 +13341,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,THERMAX,Wrk_OtherThanPermanent,Previous FY,2023-24,3159.0,MATCH,,,,Q20 not available
 2024-25,THERMAX,Wrk_Permanent,Current FY,2024-25,612.0,MATCH,612.0,MATCH,0.0,Match
 2024-25,THERMAX,Wrk_Permanent,Previous FY,2023-24,542.0,MATCH,,,,Q20 not available
-2024-25,THERMAX,Wrk_Total,Current FY,2024-25,3050.0,MATCH,3050.0,MATCH,0.0,Match
+2024-25,THERMAX,Wrk_Total,Current FY,2024-25,3050.0,MATCH,3050.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,THERMAX,Wrk_Total,Previous FY,2023-24,3701.0,MATCH,,,,Q20 not available
 2024-25,THOMASCOOK,Emp_OtherThanPermanent,Current FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
 2024-25,THOMASCOOK,Emp_OtherThanPermanent,Previous FY,2023-24,0.0,MATCH,,,,Q20 not available
@@ -13885,7 +13885,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2024-25,UNITDSPR,Wrk_Total,Previous FY,2023-24,4380.0,MATCH,,,,Q20 not available
 2024-25,UNITECH,Emp_OtherThanPermanent,Current FY,2024-25,83.0,MATCH,83.0,MATCH,0.0,Match
 2024-25,UNITECH,Emp_OtherThanPermanent,Previous FY,2023-24,69.0,MATCH,,,,Q20 not available
-2024-25,UNITECH,Emp_Permanent,Current FY,2024-25,123.0,MATCH,123.0,MATCH,0.0,Match
+2024-25,UNITECH,Emp_Permanent,Current FY,2024-25,123.0,MATCH,123.0,PDF_UNCONFIRMED,0.0,Match
 2024-25,UNITECH,Emp_Permanent,Previous FY,2023-24,138.0,MATCH,,,,Q20 not available
 2024-25,UNITECH,Emp_Total,Current FY,2024-25,206.0,MATCH,206.0,MATCH,0.0,Match
 2024-25,UNITECH,Emp_Total,Previous FY,2023-24,207.0,MATCH,,,,Q20 not available
@@ -15424,7 +15424,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,AMRUTANJAN,Emp_Permanent,Current FY,2025-26,583.0,MISMATCH,557.0,MATCH,26.0,Differs
 2025-26,AMRUTANJAN,Emp_Permanent,Previous FY,2024-25,525.0,MATCH,525.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,AMRUTANJAN,Emp_Total,Current FY,2025-26,583.0,MISMATCH,876.0,MATCH,-293.0,Differs
-2025-26,AMRUTANJAN,Emp_Total,Previous FY,2024-25,525.0,MATCH,784.0,MATCH,-259.0,Differs
+2025-26,AMRUTANJAN,Emp_Total,Previous FY,2024-25,525.0,MATCH,784.0,PDF_UNCONFIRMED,-259.0,Differs
 2025-26,AMRUTANJAN,Wrk_OtherThanPermanent,Current FY,2025-26,353.0,MISMATCH,280.0,MATCH,73.0,Differs
 2025-26,AMRUTANJAN,Wrk_OtherThanPermanent,Previous FY,2024-25,228.0,MATCH,228.0,MATCH,0.0,Match
 2025-26,AMRUTANJAN,Wrk_Permanent,Current FY,2025-26,104.0,MATCH,104.0,MATCH,0.0,Match
@@ -15964,7 +15964,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,AUROPHARMA,Emp_Permanent,Current FY,2025-26,29209.0,MATCH,29209.0,MATCH,0.0,Match
 2025-26,AUROPHARMA,Emp_Permanent,Previous FY,2024-25,27707.0,MATCH,27707.0,MATCH,0.0,Match
 2025-26,AUROPHARMA,Emp_Total,Current FY,2025-26,29209.0,MATCH,29209.0,MATCH,0.0,Match
-2025-26,AUROPHARMA,Emp_Total,Previous FY,2024-25,27707.0,MATCH,27707.0,MATCH,0.0,Match
+2025-26,AUROPHARMA,Emp_Total,Previous FY,2024-25,27707.0,MATCH,27707.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,AUROPHARMA,Wrk_OtherThanPermanent,Current FY,2025-26,17246.0,MATCH,17246.0,MATCH,0.0,Match
 2025-26,AUROPHARMA,Wrk_OtherThanPermanent,Previous FY,2024-25,13043.0,MATCH,13043.0,MATCH,0.0,Match
 2025-26,AUROPHARMA,Wrk_Permanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
@@ -16030,7 +16030,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,AVANTEL,Wrk_Permanent,Current FY,2025-26,32.0,PDF_NOT_FOUND,32.0,MATCH,0.0,Match
 2025-26,AVANTEL,Wrk_Permanent,Previous FY,2024-25,0.0,NOT_REPORTED,0.0,MATCH,0.0,Match
 2025-26,AVANTEL,Wrk_Total,Current FY,2025-26,256.0,PDF_NOT_FOUND,256.0,MATCH,0.0,Match
-2025-26,AVANTEL,Wrk_Total,Previous FY,2024-25,69.0,PDF_NOT_FOUND,69.0,MATCH,0.0,Match
+2025-26,AVANTEL,Wrk_Total,Previous FY,2024-25,69.0,PDF_NOT_FOUND,69.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,AVANTIFEED,Emp_OtherThanPermanent,Current FY,2025-26,9.0,MATCH,9.0,MATCH,0.0,Match
 2025-26,AVANTIFEED,Emp_OtherThanPermanent,Previous FY,2024-25,9.0,MATCH,9.0,MATCH,0.0,Match
 2025-26,AVANTIFEED,Emp_Permanent,Current FY,2025-26,773.0,MATCH,773.0,MATCH,0.0,Match
@@ -16709,7 +16709,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,BIGBLOC,Emp_Permanent,Previous FY,2024-25,120.0,MATCH,120.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,BIGBLOC,Emp_Total,Current FY,2025-26,64.0,MISTAGGED,143.0,MATCH,-79.0,Differs
 2025-26,BIGBLOC,Emp_Total,Previous FY,2024-25,56.0,MISTAGGED,120.0,MATCH,-64.0,Differs
-2025-26,BIGBLOC,Wrk_OtherThanPermanent,Current FY,2025-26,64.0,PDF_NOT_FOUND,64.0,MATCH,0.0,Match
+2025-26,BIGBLOC,Wrk_OtherThanPermanent,Current FY,2025-26,64.0,PDF_NOT_FOUND,64.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,BIGBLOC,Wrk_OtherThanPermanent,Previous FY,2024-25,56.0,PDF_NOT_FOUND,57.0,PDF_NOT_FOUND,-1.0,Differs
 2025-26,BIGBLOC,Wrk_Permanent,Current FY,2025-26,0.0,NOT_REPORTED,0.0,MATCH,0.0,Match
 2025-26,BIGBLOC,Wrk_Permanent,Previous FY,2024-25,0.0,NOT_REPORTED,0.0,NOT_REPORTED,0.0,Match
@@ -18655,7 +18655,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,ENTERO,Emp_Total,Previous FY,2024-25,4258.0,MATCH,4258.0,MATCH,0.0,Match
 2025-26,ENTERO,Wrk_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,ENTERO,Wrk_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,0.0,PDF_UNCONFIRMED,0.0,Match
-2025-26,ENTERO,Wrk_Permanent,Current FY,2025-26,27.0,MATCH,27.0,MATCH,0.0,Match
+2025-26,ENTERO,Wrk_Permanent,Current FY,2025-26,27.0,MATCH,27.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,ENTERO,Wrk_Permanent,Previous FY,2024-25,0.0,MATCH,0.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,ENTERO,Wrk_Total,Current FY,2025-26,27.0,MATCH,27.0,MATCH,0.0,Match
 2025-26,ENTERO,Wrk_Total,Previous FY,2024-25,0.0,MATCH,0.0,PDF_UNCONFIRMED,0.0,Match
@@ -19284,7 +19284,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,GATEWAY,Wrk_Total,Current FY,2025-26,2320.0,MATCH,2320.0,MATCH,0.0,Match
 2025-26,GATEWAY,Wrk_Total,Previous FY,2024-25,2432.0,MATCH,2432.0,MATCH,0.0,Match
 2025-26,GENESYS,Emp_OtherThanPermanent,Current FY,2025-26,399.0,MATCH,399.0,MATCH,0.0,Match
-2025-26,GENESYS,Emp_OtherThanPermanent,Previous FY,2024-25,594.0,MATCH,594.0,MATCH,0.0,Match
+2025-26,GENESYS,Emp_OtherThanPermanent,Previous FY,2024-25,594.0,MATCH,594.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,GENESYS,Emp_Permanent,Current FY,2025-26,802.0,MATCH,802.0,MATCH,0.0,Match
 2025-26,GENESYS,Emp_Permanent,Previous FY,2024-25,916.0,MATCH,916.0,MATCH,0.0,Match
 2025-26,GENESYS,Emp_Total,Current FY,2025-26,1201.0,MATCH,1201.0,MATCH,0.0,Match
@@ -20321,11 +20321,11 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,HIKAL,Emp_Permanent,Previous FY,2024-25,1948.0,MATCH,1948.0,MATCH,0.0,Match
 2025-26,HIKAL,Emp_Total,Current FY,2025-26,2077.0,MATCH,2077.0,MATCH,0.0,Match
 2025-26,HIKAL,Emp_Total,Previous FY,2024-25,1974.0,MATCH,1974.0,MATCH,0.0,Match
-2025-26,HIKAL,Wrk_OtherThanPermanent,Current FY,2025-26,948.0,MATCH,948.0,MATCH,0.0,Match
+2025-26,HIKAL,Wrk_OtherThanPermanent,Current FY,2025-26,948.0,MATCH,948.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,HIKAL,Wrk_OtherThanPermanent,Previous FY,2024-25,1507.0,MATCH,1507.0,MATCH,0.0,Match
-2025-26,HIKAL,Wrk_Permanent,Current FY,2025-26,108.0,MATCH,108.0,MATCH,0.0,Match
+2025-26,HIKAL,Wrk_Permanent,Current FY,2025-26,108.0,MATCH,108.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,HIKAL,Wrk_Permanent,Previous FY,2024-25,114.0,MATCH,114.0,MATCH,0.0,Match
-2025-26,HIKAL,Wrk_Total,Current FY,2025-26,1056.0,MATCH,1056.0,MATCH,0.0,Match
+2025-26,HIKAL,Wrk_Total,Current FY,2025-26,1056.0,MATCH,1056.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,HIKAL,Wrk_Total,Previous FY,2024-25,1621.0,MATCH,1621.0,MATCH,0.0,Match
 2025-26,HIMATSEIDE,Emp_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,HIMATSEIDE,Emp_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
@@ -20920,7 +20920,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,INDIAMART,Emp_Permanent,Current FY,2025-26,6222.0,MATCH,6222.0,MATCH,0.0,Match
 2025-26,INDIAMART,Emp_Permanent,Previous FY,2024-25,6102.0,MATCH,6102.0,XBRL_INCONSISTENT,0.0,Match
 2025-26,INDIAMART,Emp_Total,Current FY,2025-26,6222.0,MATCH,6222.0,MATCH,0.0,Match
-2025-26,INDIAMART,Emp_Total,Previous FY,2024-25,6102.0,MATCH,5052.0,MATCH,1050.0,Differs
+2025-26,INDIAMART,Emp_Total,Previous FY,2024-25,6102.0,MATCH,5052.0,PDF_UNCONFIRMED,1050.0,Differs
 2025-26,INDIAMART,Wrk_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,INDIAMART,Wrk_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,INDIAMART,Wrk_Permanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
@@ -22177,7 +22177,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,KIMS,Wrk_Total,Previous FY,2024-25,1224.0,MATCH,1224.0,PDF_NOT_FOUND,0.0,Match
 2025-26,KINGFA,Emp_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,KINGFA,Emp_OtherThanPermanent,Previous FY,2024-25,361.0,MATCH,361.0,MATCH,0.0,Match
-2025-26,KINGFA,Emp_Permanent,Current FY,2025-26,272.0,MATCH,272.0,MATCH,0.0,Match
+2025-26,KINGFA,Emp_Permanent,Current FY,2025-26,272.0,MATCH,272.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,KINGFA,Emp_Permanent,Previous FY,2024-25,285.0,MATCH,285.0,MATCH,0.0,Match
 2025-26,KINGFA,Emp_Total,Current FY,2025-26,272.0,MATCH,272.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,KINGFA,Emp_Total,Previous FY,2024-25,646.0,MATCH,646.0,MATCH,0.0,Match
@@ -22899,7 +22899,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,MAHLIFE,Emp_OtherThanPermanent,Previous FY,2024-25,208.0,MISMATCH,160.0,PDF_UNCONFIRMED,48.0,Differs
 2025-26,MAHLIFE,Emp_Permanent,Current FY,2025-26,764.0,MATCH,764.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,MAHLIFE,Emp_Permanent,Previous FY,2024-25,651.0,MISMATCH,699.0,PDF_UNCONFIRMED,-48.0,Differs
-2025-26,MAHLIFE,Emp_Total,Current FY,2025-26,921.0,MATCH,921.0,MATCH,0.0,Match
+2025-26,MAHLIFE,Emp_Total,Current FY,2025-26,921.0,MATCH,921.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,MAHLIFE,Emp_Total,Previous FY,2024-25,859.0,MATCH,859.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,MAHLIFE,Wrk_OtherThanPermanent,Current FY,2025-26,3562.0,MATCH,3562.0,PDF_NOT_FOUND,0.0,Match
 2025-26,MAHLIFE,Wrk_OtherThanPermanent,Previous FY,2024-25,3102.0,MATCH,3102.0,PDF_NOT_FOUND,0.0,Match
@@ -22996,7 +22996,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,MANINDS,Emp_Permanent,Current FY,2025-26,501.0,MATCH,501.0,MATCH,0.0,Match
 2025-26,MANINDS,Emp_Permanent,Previous FY,2024-25,480.0,PDF_NOT_FOUND,480.0,MATCH,0.0,Match
 2025-26,MANINDS,Emp_Total,Current FY,2025-26,632.0,PDF_NOT_FOUND,632.0,MATCH,0.0,Match
-2025-26,MANINDS,Emp_Total,Previous FY,2024-25,576.0,PDF_NOT_FOUND,576.0,MATCH,0.0,Match
+2025-26,MANINDS,Emp_Total,Previous FY,2024-25,576.0,PDF_NOT_FOUND,576.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,MANINDS,Wrk_OtherThanPermanent,Current FY,2025-26,1524.0,PDF_NOT_FOUND,1524.0,MATCH,0.0,Match
 2025-26,MANINDS,Wrk_OtherThanPermanent,Previous FY,2024-25,1141.0,PDF_NOT_FOUND,1141.0,MATCH,0.0,Match
 2025-26,MANINDS,Wrk_Permanent,Current FY,2025-26,0.0,MISMATCH,324.0,MATCH,-324.0,Differs
@@ -23503,7 +23503,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,MONTECARLO,Emp_Total,Previous FY,2024-25,1056.0,MATCH,1056.0,MATCH,0.0,Match
 2025-26,MONTECARLO,Wrk_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,MONTECARLO,Wrk_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
-2025-26,MONTECARLO,Wrk_Permanent,Current FY,2025-26,1241.0,MATCH,1241.0,MATCH,0.0,Match
+2025-26,MONTECARLO,Wrk_Permanent,Current FY,2025-26,1241.0,MATCH,1241.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,MONTECARLO,Wrk_Permanent,Previous FY,2024-25,1158.0,MATCH,1158.0,MATCH,0.0,Match
 2025-26,MONTECARLO,Wrk_Total,Current FY,2025-26,1241.0,MATCH,1241.0,MATCH,0.0,Match
 2025-26,MONTECARLO,Wrk_Total,Previous FY,2024-25,1158.0,MATCH,1158.0,MATCH,0.0,Match
@@ -24410,7 +24410,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,ONWARDTEC,Emp_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,ONWARDTEC,Emp_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,ONWARDTEC,Emp_Permanent,Current FY,2025-26,2359.0,MATCH,2359.0,MATCH,0.0,Match
-2025-26,ONWARDTEC,Emp_Permanent,Previous FY,2024-25,2461.0,MATCH,2461.0,MATCH,0.0,Match
+2025-26,ONWARDTEC,Emp_Permanent,Previous FY,2024-25,2461.0,MATCH,2461.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,ONWARDTEC,Emp_Total,Current FY,2025-26,2359.0,MATCH,2359.0,MATCH,0.0,Match
 2025-26,ONWARDTEC,Emp_Total,Previous FY,2024-25,2461.0,MATCH,2461.0,MATCH,0.0,Match
 2025-26,ONWARDTEC,Wrk_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,NOT_REPORTED,0.0,Match
@@ -26320,7 +26320,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,SAMHI,Emp_Permanent,Current FY,2025-26,2774.0,MATCH,2774.0,MATCH,0.0,Match
 2025-26,SAMHI,Emp_Permanent,Previous FY,2024-25,2799.0,MATCH,2709.0,PDF_UNCONFIRMED,90.0,Differs
 2025-26,SAMHI,Emp_Total,Current FY,2025-26,3480.0,MATCH,3480.0,MATCH,0.0,Match
-2025-26,SAMHI,Emp_Total,Previous FY,2024-25,3476.0,MATCH,3342.0,MATCH,134.0,Differs
+2025-26,SAMHI,Emp_Total,Previous FY,2024-25,3476.0,MATCH,3342.0,PDF_UNCONFIRMED,134.0,Differs
 2025-26,SAMHI,Wrk_OtherThanPermanent,Current FY,2025-26,0.0,NOT_REPORTED,0.0,NOT_REPORTED,0.0,Match
 2025-26,SAMHI,Wrk_OtherThanPermanent,Previous FY,2024-25,0.0,NOT_REPORTED,0.0,NOT_REPORTED,0.0,Match
 2025-26,SAMHI,Wrk_Permanent,Current FY,2025-26,0.0,NOT_REPORTED,0.0,NOT_REPORTED,0.0,Match
@@ -27377,7 +27377,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,SRHHYPOLTD,Emp_Permanent,Previous FY,2024-25,384.0,PDF_NOT_FOUND,384.0,PDF_NOT_FOUND,0.0,Match
 2025-26,SRHHYPOLTD,Emp_Total,Current FY,2025-26,408.0,PDF_NOT_FOUND,408.0,MATCH,0.0,Match
 2025-26,SRHHYPOLTD,Emp_Total,Previous FY,2024-25,424.0,PDF_NOT_FOUND,424.0,PDF_NOT_FOUND,0.0,Match
-2025-26,SRHHYPOLTD,Wrk_OtherThanPermanent,Current FY,2025-26,13.0,PDF_NOT_FOUND,13.0,MATCH,0.0,Match
+2025-26,SRHHYPOLTD,Wrk_OtherThanPermanent,Current FY,2025-26,13.0,PDF_NOT_FOUND,13.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,SRHHYPOLTD,Wrk_OtherThanPermanent,Previous FY,2024-25,10.0,PDF_NOT_FOUND,10.0,MATCH,0.0,Match
 2025-26,SRHHYPOLTD,Wrk_Permanent,Current FY,2025-26,27.0,PDF_NOT_FOUND,27.0,MATCH,0.0,Match
 2025-26,SRHHYPOLTD,Wrk_Permanent,Previous FY,2024-25,132.0,PDF_NOT_FOUND,132.0,MATCH,0.0,Match
@@ -28091,9 +28091,9 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,TATASTEEL,Wrk_Permanent,Previous FY,2024-25,42356.0,MATCH,29583.0,PDF_UNCONFIRMED,12773.0,Differs
 2025-26,TATASTEEL,Wrk_Total,Current FY,2025-26,187997.0,MATCH,187997.0,MATCH,0.0,Match
 2025-26,TATASTEEL,Wrk_Total,Previous FY,2024-25,197585.0,MATCH,164187.0,PDF_UNCONFIRMED,33398.0,Differs
-2025-26,TATATECH,Emp_OtherThanPermanent,Current FY,2025-26,843.0,PDF_NOT_FOUND,843.0,MATCH,0.0,Match
+2025-26,TATATECH,Emp_OtherThanPermanent,Current FY,2025-26,843.0,PDF_NOT_FOUND,843.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,TATATECH,Emp_OtherThanPermanent,Previous FY,2024-25,717.0,PDF_NOT_FOUND,717.0,MATCH,0.0,Match
-2025-26,TATATECH,Emp_Permanent,Current FY,2025-26,13437.0,PDF_NOT_FOUND,13437.0,MATCH,0.0,Match
+2025-26,TATATECH,Emp_Permanent,Current FY,2025-26,13437.0,PDF_NOT_FOUND,13437.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,TATATECH,Emp_Permanent,Previous FY,2024-25,11921.0,PDF_NOT_FOUND,11921.0,MATCH,0.0,Match
 2025-26,TATATECH,Emp_Total,Current FY,2025-26,14280.0,PDF_NOT_FOUND,14280.0,MATCH,0.0,Match
 2025-26,TATATECH,Emp_Total,Previous FY,2024-25,12638.0,PDF_NOT_FOUND,12638.0,MATCH,0.0,Match
@@ -28131,7 +28131,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,TCC,Emp_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,,,,Q20 not available
 2025-26,TCC,Emp_Permanent,Current FY,2025-26,530.0,MATCH,530.0,MATCH,0.0,Match
 2025-26,TCC,Emp_Permanent,Previous FY,2024-25,59.0,MATCH,,,,Q20 not available
-2025-26,TCC,Emp_Total,Current FY,2025-26,546.0,MATCH,546.0,MATCH,0.0,Match
+2025-26,TCC,Emp_Total,Current FY,2025-26,546.0,MATCH,546.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,TCC,Emp_Total,Previous FY,2024-25,59.0,MATCH,,,,Q20 not available
 2025-26,TCC,Wrk_OtherThanPermanent,Current FY,2025-26,525.0,MATCH,525.0,MATCH,0.0,Match
 2025-26,TCC,Wrk_OtherThanPermanent,Previous FY,2024-25,24.0,MATCH,,,,Q20 not available
@@ -28342,7 +28342,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,THERMAX,Wrk_Permanent,Current FY,2025-26,623.0,MATCH,623.0,MATCH,0.0,Match
 2025-26,THERMAX,Wrk_Permanent,Previous FY,2024-25,612.0,MATCH,612.0,MATCH,0.0,Match
 2025-26,THERMAX,Wrk_Total,Current FY,2025-26,4279.0,MATCH,4279.0,MATCH,0.0,Match
-2025-26,THERMAX,Wrk_Total,Previous FY,2024-25,3050.0,MATCH,3050.0,MATCH,0.0,Match
+2025-26,THERMAX,Wrk_Total,Previous FY,2024-25,3050.0,MATCH,3050.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,THOMASCOOK,Emp_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,THOMASCOOK,Emp_OtherThanPermanent,Previous FY,2024-25,0.0,MATCH,0.0,MATCH,0.0,Match
 2025-26,THOMASCOOK,Emp_Permanent,Current FY,2025-26,2483.0,MATCH,2483.0,MATCH,0.0,Match
@@ -28970,7 +28970,7 @@ fy,symbol,row,period,q20_fy,training_total,training_status,q20_total,q20_status,
 2025-26,UNITECH,Emp_OtherThanPermanent,Current FY,2025-26,101.0,MATCH,101.0,MATCH,0.0,Match
 2025-26,UNITECH,Emp_OtherThanPermanent,Previous FY,2024-25,83.0,MATCH,83.0,MATCH,0.0,Match
 2025-26,UNITECH,Emp_Permanent,Current FY,2025-26,110.0,MATCH,110.0,MATCH,0.0,Match
-2025-26,UNITECH,Emp_Permanent,Previous FY,2024-25,123.0,MATCH,123.0,MATCH,0.0,Match
+2025-26,UNITECH,Emp_Permanent,Previous FY,2024-25,123.0,MATCH,123.0,PDF_UNCONFIRMED,0.0,Match
 2025-26,UNITECH,Emp_Total,Current FY,2025-26,211.0,MATCH,211.0,MATCH,0.0,Match
 2025-26,UNITECH,Emp_Total,Previous FY,2024-25,206.0,MATCH,206.0,MATCH,0.0,Match
 2025-26,UNITECH,Wrk_OtherThanPermanent,Current FY,2025-26,0.0,MATCH,0.0,MATCH,0.0,Match
