@@ -23,7 +23,7 @@ STATUSES = ("MATCH", "NOT_REPORTED", "BASIS_DIFF", "MISMATCH", "MISTAGGED", "SCA
             "PDF_NOT_FOUND", "PDF_UNCONFIRMED", "XBRL_INCONSISTENT", "XBRL_MISSING")
 
 
-def _work(sym: str, xml: str, pdf: str, out: str) -> tuple[str, list[dict] | None, str]:
+def _work(sym: str, xml: str, pdf: str, out: str, sections: list[str] | None = None) -> tuple[str, list[dict] | None, str]:
     """Runs in a worker process: parse + verify one company, write <out>/<sym>.csv."""
     import contextlib
     import io
@@ -31,7 +31,7 @@ def _work(sym: str, xml: str, pdf: str, out: str) -> tuple[str, list[dict] | Non
     from brsr.sections import SECTIONS
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            rows = run.process(sym, xml, pdf, list(SECTIONS), run.load_overrides(), out)
+            rows = run.process(sym, xml, pdf, sections or list(SECTIONS), run.load_overrides(), out)
         return sym, rows, "ok"
     except Exception as e:  # noqa: BLE001
         return sym, None, f"error: {e!r}"
@@ -44,6 +44,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--downloads", type=int, default=6, help="parallel downloads (be polite to NSE)")
     ap.add_argument("--fy", default=None, help="e.g. 2024-25 (default: latest filing)")
+    ap.add_argument("--section", nargs="*", default=None, help="only these sections (default: all)")
     ap.add_argument("--no-publish", action="store_true", help="don't refresh results/")
     a = ap.parse_args()
 
@@ -68,6 +69,7 @@ def main() -> None:
           f"({a.downloads} download threads, {a.workers} parse processes)", flush=True)
 
     t0, done = time.time(), 0
+    src: dict[str, str] = {}
 
     def fetch(sym):
         return sym, nse.download(sym, a.fy, os.path.join("data", sym), nse.session())
@@ -78,12 +80,13 @@ def main() -> None:
         for f in cf.as_completed(dfuts):
             sym = dfuts[f]
             try:
-                _, (pdf, xml, _) = f.result()
+                _, (pdf, xml, rec) = f.result()
+                src[sym] = rec.get("pdf_source", "BRSR")
             except Exception as e:  # noqa: BLE001
                 summary[sym] = {"symbol": sym, "result": f"skipped: {e}"}
                 done += 1
                 continue
-            pfuts[pp.submit(_work, sym, xml, pdf, a.out)] = sym
+            pfuts[pp.submit(_work, sym, xml, pdf, a.out, a.section)] = sym
         for f in cf.as_completed(pfuts):
             sym, rows, res = f.result()
             summary[sym] = {"symbol": sym, "rows": rows} if rows is not None else {"symbol": sym, "result": res}
@@ -101,7 +104,7 @@ def main() -> None:
             continue
         if "rows" in r:
             rows = r["rows"]
-            rec = {"symbol": sym.upper(), "result": "ok", "values": len(rows)}
+            rec = {"symbol": sym.upper(), "result": "ok", "values": len(rows), "pdf_source": src.get(sym.upper(), "")}
             rec.update({st: sum(x["status"] == st for x in rows) for st in STATUSES})
             review += [x for x in rows if x["status"] not in run.OK or x["confidence"] != "high"
                        or (x.get("note") or "").startswith("[override]")]
@@ -109,7 +112,7 @@ def main() -> None:
             rec = {"symbol": sym.upper(), "result": r["result"]}
         srows.append(rec)
     with open(os.path.join(a.out, "summary.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["symbol", "result", "values", *STATUSES])
+        w = csv.DictWriter(fh, fieldnames=["symbol", "result", "values", "pdf_source", *STATUSES])
         w.writeheader()
         w.writerows(srows)
     with open(os.path.join(a.out, "review.csv"), "w", newline="") as fh:

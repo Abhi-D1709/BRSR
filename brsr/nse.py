@@ -118,12 +118,67 @@ def download(symbol: str, fy: str | None, outdir: str, s: requests.Session | Non
     for url in (pdf_url, xml_url):
         p = os.path.join(outdir, os.path.basename(url))
         if not os.path.exists(p) or os.path.getsize(p) == 0:
-            data = _get_archive(s, url)           # raises before any file is created
-            if p.endswith(".pdf") and not data.startswith(b"%PDF"):
-                raise ValueError(f"not a PDF: {url}")
-            if p.endswith(".pdf") and b"%%EOF" not in data[-2048:]:
-                raise ValueError(f"truncated PDF on NSE archive (no %%EOF): {url}")
+            try:
+                data = _get_archive(s, url)           # raises before any file is created
+                if p.endswith(".pdf"):
+                    _check_pdf(data, url)
+            except (FileNotFoundError, ValueError) as e:
+                if not p.endswith(".pdf"):
+                    raise
+                # BRSR PDF missing / broken on NSE: the annual report of the same FY usually contains the BRSR
+                ar = annual_report(symbol, rec, outdir, s)
+                if ar is None:
+                    raise ValueError(f"{e}; no usable annual report on NSE either") from e
+                rec = {**rec, "pdf_source": "annual report", "brsr_pdf_error": str(e)}
+                paths.append(ar)
+                continue
             with open(p, "wb") as fh:
                 fh.write(data)
         paths.append(p)
     return paths[0], paths[1], rec
+
+
+def _check_pdf(data: bytes, url: str) -> None:
+    if not data.startswith(b"%PDF"):
+        raise ValueError(f"not a PDF: {url}")
+    if b"%%EOF" not in data[-2048:]:
+        raise ValueError(f"truncated PDF on NSE archive (no %%EOF): {url}")
+
+
+def annual_report(symbol: str, rec: dict, outdir: str, s: requests.Session) -> str | None:
+    """Download the annual report (PDF, or the PDF inside a zip) for the filing's FY; None if not available.
+    Existing AR_*.pdf in outdir is reused."""
+    import glob
+    import io
+    import re
+    import zipfile
+    m = re.search(r"(20\d\d)", str(rec.get("fyFrom") or ""))
+    if not m:
+        return None
+    fy_from = m.group(1)
+    have = glob.glob(os.path.join(outdir, f"AR_*_{fy_from}_{int(fy_from) + 1}_*.pdf"))   # data/<SYM> holds all FYs
+    if have:
+        return have[0]
+    try:
+        lst = s.get(BASE + "/api/annual-reports", params={"index": "equities", "symbol": symbol}, timeout=60).json()
+    except (requests.RequestException, ValueError):
+        return None
+    cands = [d for d in lst.get("data", []) if d.get("fileName") and d.get("fromYr") == fy_from]
+    for d in cands[:2]:
+        url = d["fileName"]
+        try:
+            data = _get_archive(s, url)
+            if url.lower().endswith(".zip"):
+                z = zipfile.ZipFile(io.BytesIO(data))
+                pdfs = sorted((i for i in z.infolist() if i.filename.lower().endswith(".pdf")), key=lambda i: -i.file_size)
+                if not pdfs:
+                    continue
+                data = z.read(pdfs[0])
+            _check_pdf(data, url)
+        except (FileNotFoundError, ValueError, zipfile.BadZipFile, requests.RequestException):
+            continue
+        p = os.path.join(outdir, "AR_" + re.sub(r"\.zip$", ".pdf", os.path.basename(url), flags=re.I).removeprefix("AR_"))
+        with open(p, "wb") as fh:
+            fh.write(data)
+        return p
+    return None

@@ -23,7 +23,7 @@ def fy_of(d: str) -> str:
 
 def main(dirs: list[str]) -> None:
     os.makedirs(OUT, exist_ok=True)
-    per_symbol: dict[tuple, str] = {}
+    per_symbol: dict[tuple, list] = {}
     summary: dict[tuple, dict] = {}
     for d in dirs:
         fy = fy_of(d)
@@ -31,9 +31,7 @@ def main(dirs: list[str]) -> None:
             name = os.path.basename(p)[:-4]
             if name in ("summary", "review"):
                 continue
-            k = (fy, name)
-            if k not in per_symbol or os.path.getmtime(p) > os.path.getmtime(per_symbol[k]):
-                per_symbol[k] = p
+            per_symbol.setdefault((fy, name), []).append(p)
         sp = os.path.join(d, "summary.csv")
         if os.path.exists(sp):
             for r in csv.DictReader(open(sp)):
@@ -44,10 +42,27 @@ def main(dirs: list[str]) -> None:
 
     rows, fields = [], None
     for k in sorted(per_symbol, key=lambda k: (k[1], k[0])):
-        with open(per_symbol[k]) as fh:
-            rd = csv.DictReader(fh)
-            fields = fields or ["fy", *rd.fieldnames]
-            rows += [{"fy": k[0], **r} for r in rd]
+        # per section, the newest file holding it wins (a run of only some sections adds to / replaces those)
+        by_sec: dict[str, list] = {}
+        for p in sorted(per_symbol[k], key=os.path.getmtime):
+            with open(p) as fh:
+                rd = csv.DictReader(fh)
+                fields = fields or ["fy", *rd.fieldnames]
+                got: dict[str, list] = {}
+                for r in rd:
+                    got.setdefault(r["section"], []).append({"fy": k[0], **r})
+                by_sec.update(got)
+        rows += [r for rs in by_sec.values() for r in rs]
+    # summary counts from the merged values
+    cnt: dict[tuple, dict] = {}
+    for r in rows:
+        c = cnt.setdefault((r["fy"], r["symbol"]), {})
+        c[r["status"]] = c.get(r["status"], 0) + 1
+    for k, srow in summary.items():
+        if srow.get("result") == "ok" and k in cnt:
+            srow["values"] = sum(cnt[k].values())
+            for st in [f for f in srow if f not in ("fy", "symbol", "result", "values", "pdf_source")]:
+                srow[st] = cnt[k].get(st, 0)
     # employees & workers: arithmetic / plausibility checks on the final values (all FYs together)
     from brsr.checks import findings
     wf = [r for r in rows if r["section"] == "workforce"]
@@ -89,6 +104,14 @@ def main(dirs: list[str]) -> None:
             x["checks"] = "; ".join(sorted(x["checks"]))
             x["review"] = "; ".join(sorted(x["review"]))
             w.writerow(x)
+    # human rights training (P5 EI-1) Total column vs Q20 headcounts
+    from brsr.crosscheck import compare
+    cc = compare(rows)
+    if cc:
+        with open(os.path.join(OUT, "hrtraining_vs_q20.csv"), "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(cc[0]))
+            w.writeheader()
+            w.writerows(cc)
     srows = sorted(summary.values(), key=lambda r: (r["symbol"], r["fy"]))
     sfields = list(dict.fromkeys(k for r in srows for k in r))
     with open(os.path.join(OUT, "summary.csv"), "w", newline="") as fh:
