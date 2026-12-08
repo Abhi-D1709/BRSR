@@ -125,7 +125,10 @@ def positional(pdf, page):
             if wrapped and re.match(r"^\W*permanent\W*$", s, re.I):
                 wrapped = False
                 continue
-            wrapped = bool(re.match(r"^\W*other[\s-]+than\b(?![\s-]+permanent)", s, re.I))   # "Other than 295 ..\npermanent"
+            if wrapped and re.match(r"^[\d,.\-–—\s%]*(?:(?:na|nil)\b[\d,.\-–—\s%]*)*$", s, re.I) and numbers(s, keep_years=True):
+                pass                      # "Other than / <figures> / Permanent": figures between the two label lines
+            else:
+                wrapped = bool(re.match(r"^\W*other[\s-]+than\b(?![\s-]+permanent)", s, re.I))   # "Other than 295 ..\npermanent"
             key, lm = None, None
             for g in ("Male", "Female"):
                 lm = re.match(LABELS[g], s, re.I)
