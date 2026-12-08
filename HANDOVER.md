@@ -45,7 +45,7 @@ is flaky: a re-run often recovers a few — always retry `result != ok` symbols 
 - `results/minwage_vs_q20.csv` + dashboard page "Min wages vs Q20": Total vs Q20 Male/Female/Total (CY vs same FY,
   PY vs previous FY filing); "Not reported in min-wage table" when both XBRL and PDF are nil. Review only.
 - Run: 7 shards (this session + 6 sibling sessions) with `bulk.py --section minwage`, outputs on
-  `claude/v7mw-shard-*` branches (can be deleted, as can `claude/v6hr-shard-*`).
+  `claude/v8mw-shard-*` branches (final run after the wrapped-label fix, e.g. ACE; v6hr/v7mw/v8mw shard branches can be deleted).
 
 ## How the employees/workers table is decided (most important lesson)
 User's reviews showed the old line parser's PDF readings were the main error source: of 620 arithmetic errors in final
