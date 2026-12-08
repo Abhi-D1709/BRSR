@@ -148,6 +148,31 @@ def check_arithmetic(recs):
                 changed = True
         if not changed:
             break
+    # whole row replaced from the PDF (e.g. ABCAPITAL prints "-" in the Total row although Permanent + Other = 8,230):
+    # cell by cell the PDF row looks consistent (0 = 0 + 0), so test the row as a unit. If putting the row's XBRL
+    # figures back makes every Permanent + Other = Total column hold (and the row's Total = Male + Female), while the
+    # PDF row breaks a column, the PDF row is wrong: keep XBRL for the whole row
+    fv = {k: num(r["final_value"]) for k, r in by.items()}
+    for row in {k[0] for k, r in by.items() if r["status"] in FLAGGED}:
+        pre = row.split("_")[0]
+        flagged = [k for k, r in by.items() if k[0] == row and r["status"] in FLAGGED and xv[k] is not None]
+        withx = {**fv, **{k: xv[k] for k in flagged}}
+
+        def col_ok(vals, col):
+            c = [(f"{pre}_{x}", col) for x in ("Permanent", "OtherThanPermanent", "Total")]
+            if any(vals.get(k) is None for k in c):
+                return None
+            return abs(vals[c[2]] - vals[c[0]] - vals[c[1]]) <= 0.5
+        cols = [col_ok(withx, c) for c in ("Total", "Male/Number", "Female/Number")]
+        pdfc = [col_ok(fv, c) for c in ("Total", "Male/Number", "Female/Number")]
+        T, M, F = (row, "Total"), (row, "Male/Number"), (row, "Female/Number")
+        row_ok = None in (withx.get(T), withx.get(M), withx.get(F)) or -1 <= withx[T] - withx[M] - withx[F] <= max(1, 0.01 * withx[T])
+        if any(c is not None for c in cols) and all(c is not False for c in cols) and row_ok and False in pdfc:
+            for k in flagged:
+                r = by[k]
+                r.update(status="MATCH", confidence="low", final_value=r["xbrl_value"], note=(
+                    r["note"] + "; " if r["note"] else "") + f"PDF row ({r['pdf_raw']}) breaks Permanent + Other than "
+                    "permanent = Total while the XBRL row satisfies it: PDF error/misread, XBRL kept")
     # a row missed in the PDF lets its neighbour's numbers slide into another row (BBOX: the differently abled
     # Permanent row read as Other than permanent). Column Permanent + Other = Total holds in XBRL but not in the
     # final values, and one of its rows was not found in the PDF: keep XBRL for the flagged cells of that column
