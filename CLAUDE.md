@@ -21,8 +21,8 @@ wrong units, shifted tags). Extract data from XBRL, verify every value against t
 | `brsr/xbrl.py` | XBRL parser → `Fact` (concept, value, unit, dims, period) |
 | `brsr/units.py` | number parsing (Indian grouping, Nil/NA), lakh/crore/million scale, energy/water/GHG unit factors, `per_denominator`, XBRL unit factors |
 | `brsr/spec.py` | declarative `Cell`, `Row` (label regex, exclude, occurrence, before, after, total_line), `Section`; `GAP` regex for wrapped labels |
-| `brsr/sections/*.py` | section specs: `workforce` (Sec A Q20), `remuneration`, `energy`, `water`, `ghg`, `hrtraining` (P5 EI-1; own positional reader + arithmetic post-pass) (exact SEBI XBRL tag names) |
-| `brsr/crosscheck.py` | P5 EI-1 Total column vs Q20 headcounts (CY vs same FY, PY vs previous FY filing) → `results/hrtraining_vs_q20.csv` (review only, never corrects) |
+| `brsr/sections/*.py` | section specs: `workforce` (Sec A Q20), `remuneration`, `energy`, `water`, `ghg`, `minwage` (P5 EI-2 minimum wages; own positional reader + arithmetic post-pass) (exact SEBI XBRL tag names) |
+| `brsr/crosscheck.py` | P5 EI-2 Total column vs Q20 Male/Female/Total (CY vs same FY, PY vs previous FY filing) → `results/minwage_vs_q20.csv` (review only, never corrects) |
 | `brsr/fontfix.py` | decode `(cid:N)` Calibri glyph ids (fonts without ToUnicode); only if ~all ids are known Calibri glyphs |
 | `brsr/tablereaders.py` | Q20 table readers (tagged structure, Docling, XBRL-anchored coordinates) + consensus `reconcile` |
 | `brsr/checks.py` | employees/workers arithmetic + plausibility checks (Error/Review, cross-year) on any value set |
@@ -32,7 +32,7 @@ wrong units, shifted tags). Extract data from XBRL, verify every value against t
 | `tools/bulk.py` | **full runs**: thread pool downloads + process pool parsing, resumable, writes summary/review (+`pdf_source`); `--fy`, `--section`, `--no-publish` |
 | `tools/listing.py` | NSE listing by submission-date range (all FYs) → `data/_listing.json` + `config/symbols_all_fy<..>.txt`; `config/shards/` = split lists for parallel sessions |
 | `tools/recheck.py` / `tools/xbrl_excel.py` | re-apply workforce post-pass to outputs / XBRL-only Excel with all findings |
-| `tools/publish.py` | merge output dirs (FY from `fyYYYY-YY` in dir name; per company-year **and section** the newest file wins, so section-only runs add to full runs; summary counts recomputed) → `results/values.csv.gz`, `summary.csv`, `employees_workers.csv`, `hrtraining_vs_q20.csv`; runs `brsr/checks.py` → `check`/`review` columns |
+| `tools/publish.py` | merge output dirs (FY from `fyYYYY-YY` in dir name; per company-year **and section** the newest file wins, so section-only runs add to full runs; summary counts recomputed) → `results/values.csv.gz`, `summary.csv`, `employees_workers.csv`, `minwage_vs_q20.csv` (sections not registered in `brsr/sections` are dropped); runs `brsr/checks.py` → `check`/`review` columns |
 | `tools/run_all.sh` | older batch runner (superseded by bulk.py) |
 | `app.py` + `.streamlit/config.toml` | Streamlit dashboard (FY selector; Overview, Company report, Discrepancies, Download with `verdict`/`error`) |
 | `requirements.txt` / `requirements-pdf.txt` | dashboard deps / extraction extras (docling) |

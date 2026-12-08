@@ -24,20 +24,28 @@ Not verifiable (~70 + 7): PDF 404 / truncated on NSE (e.g. BEL, DLF, SUNPHARMA, 
 is flaky: a re-run often recovers a few — always retry `result != ok` symbols before publishing.
 
 ## v6 additions (2026-12-08)
-- New section `hrtraining` (P5 EI-1, human rights training): 36 values per filing (Permanent / Other / Total for
-  employees and workers × Total, Covered, % × CY, PY). Line parser + positional reader (rows have exactly 6 figures;
-  table abandoned if a label line has > 6 numbers, i.e. a 2-column page) + arithmetic post-pass (Perm + Other = Total,
-  Covered <= Total, % = Covered / Total; % rounding differences are MATCH).
-- `results/hrtraining_vs_q20.csv` + dashboard page "HR training vs Q20": training Total vs Q20 headcount (CY vs same
-  FY filing, PY vs previous FY filing). Review only. FY 2025-26 CY: 7,198 match / 368 differ; FY 2024-25 CY: 7,030 / 344.
-  Many differences are genuine (PDF prints Nil/NA in the training table, different cut-off or scope).
+- (P5 EI-1 training extraction was replaced: the user wanted P5 EI-2. hrtraining.py deleted; publish drops sections
+  that are no longer registered.)
 - Annual-report fallback (`nse.annual_report`) when the BRSR PDF is 404/truncated; both archive hosts tried for
   truncated PDFs; `.PDF` uppercase handled. Recovered 72 filings: verified now 1,261/1,263 (FY25-26) and
   1,229/1,229 (FY24-25). Not verifiable: HONASA (XBRL 404), BORORENEW (no PDF/XBRL link in NSE record).
 - Engine: pages pdfminer can't lay out fall back to pdftotext (VIJAYA).
-- Run: 7 shards (this session + 6 sibling sessions) with `bulk.py --section hrtraining`, outputs on
-  `claude/v6hr-shard-*` branches (can be deleted); failed filings re-run with all sections (`output/v6ar_*`, local only).
-  Earlier outputs were rebuilt from results/values.csv.gz for publishing (publish merges per section).
+- Earlier outputs are rebuilt from results/values.csv.gz for publishing (publish merges per section).
+
+## v7 (2026-12-08): minimum wages (P5 EI-2), section `minwage`
+- 120 values per filing: Employees/Workers × Permanent/Other than permanent × sub-total/Male/Female × CY/PY ×
+  Total, Equal to MW (No., %), More than MW (No., %). XBRL: NumberOf/PercentageOfEmployeesOrWorkersRelatedToMinimumWages
+  with MinimumWagesEmployeesAndWorkersAxis × GenderAxis × MinimumWagesAxis.
+- Post-pass (`minwage.reconcile` + `check_arithmetic`): positional reader (exactly 10 figures per row; headings take
+  effect at the next Male line; repeated header without "Workers" = workers table; wrapped "Other than / permanent").
+  Correct XBRL only when line parser + positional agree, or positional row adds up; a lone reading → PDF_UNCONFIRMED
+  unless the PDF value fits the arithmetic and XBRL doesn't. No sub-total line → PDF Male + Female (MATCH if XBRL
+  equals it; MISMATCH only if both rows were read twice and add up). PDF Male + Female ≠ sub-total → PDF_UNCONFIRMED,
+  "PDF table doesn't add up … review manually" (user's Option 2). Table printed per entity (MFSL) → no corrections.
+- `results/minwage_vs_q20.csv` + dashboard page "Min wages vs Q20": Total vs Q20 Male/Female/Total (CY vs same FY,
+  PY vs previous FY filing); "Not reported in min-wage table" when both XBRL and PDF are nil. Review only.
+- Run: 7 shards (this session + 6 sibling sessions) with `bulk.py --section minwage`, outputs on
+  `claude/v7mw-shard-*` branches (can be deleted, as can `claude/v6hr-shard-*`).
 
 ## How the employees/workers table is decided (most important lesson)
 User's reviews showed the old line parser's PDF readings were the main error source: of 620 arithmetic errors in final
