@@ -369,8 +369,11 @@ def reconcile(recs: list[dict], pdf: str) -> None:
             continue
         conf = [n for n, v in reads.items() if _eq(v, x, k[1]) and n != "parser"]
         if conf:
-            r.update(status="MATCH", final_value=x, pdf_value=x, confidence="high")
-            _note(r, "confirmed by " + "/".join(conf) + " reader")
+            if r["status"] != "MATCH" and r["pdf_raw"] is not None:
+                r["note"] = re.sub(r"diff=[^;]*;?\s*", "", r["note"] or "").strip("; ")
+                _note(r, f"line parser had read {r['pdf_raw']}")
+            r.update(status="MATCH", final_value=x, pdf_value=x, pdf_raw=f"{x:g}" if x is not None else None, confidence="high")
+            _note(r, "XBRL value confirmed by " + "/".join(conf) + " reader")
             continue
         agree = None
         for n, v in reads.items():
