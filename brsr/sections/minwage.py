@@ -200,18 +200,26 @@ def reconcile(recs, pdf):
             add = lambda n, r=r: (r["note"] + "; " if r["note"] else "") + n
             if xv is None:
                 continue
+            col_ok, tot = None, None
+            if sib[1] and sib[2] and not c.endswith("Pct"):      # sub-total: positional, else the line parser's
+                tr = by.get((f"{pre}_{grp}_All", c))
+                tot = (sib[0][0][i], sib[0][1][i]) if sib[0] else \
+                    (_num(tr["pdf_value"]), tr["pdf_raw"]) if tr and _num(tr["pdf_value"]) is not None else None
+                if tot:
+                    col_ok = -0.5 <= tot[0] - sib[1][0][i] - sib[2][0][i] <= max(1, 0.01 * tot[0])
             if _same(c, xv, pv):
                 if r["status"] not in ("MATCH", "NOT_REPORTED"):
                     r.update(status="MATCH", final_value=r["xbrl_value"], pdf_value=pv, pdf_raw=raws[i],
                              note=add("XBRL confirmed by positional reading of the row"))
+            elif col_ok is False and not c.endswith("Pct"):
+                r.update(status="PDF_UNCONFIRMED", final_value=r["xbrl_value"], pdf_value=pv, pdf_raw=raws[i],
+                         note=add(f"PDF table doesn't add up (Male {sib[1][1][i]} + Female {sib[2][1][i]} ≠ "
+                                  f"{tot[1]}; misprint or misread): review manually, XBRL kept"))
             elif lp is not None and _same(c, lp, pv):
                 if r["status"] not in FLAGGED:
                     r.update(status="MISMATCH", final_value=pv)
                 r["note"] = add("PDF value confirmed by positional reading")
             else:
-                col_ok = None
-                if all(sib) and not c.endswith("Pct"):
-                    col_ok = -0.5 <= sib[0][0][i] - sib[1][0][i] - sib[2][0][i] <= max(1, 0.01 * sib[0][0][i])
                 if _row_ok(vals) and col_ok is not False:
                     r.update(status="MISMATCH", confidence="medium", pdf_value=pv, pdf_raw=raws[i], final_value=pv,
                              note=add(f"positional reading {raws[i]} (row adds up"

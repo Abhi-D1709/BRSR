@@ -31,6 +31,8 @@ def compare(rows: list[dict]) -> list[dict]:
         qv, qs = q20.get((qfy, sym, grp, Q20_COL[g]), (None, ""))
         if mv is None or qv is None:
             res = "Q20 not available" if qv is None and mv is not None else "No minimum-wage figure"
+        elif ms == "NOT_REPORTED" and not mv and qv:
+            res = "Not reported in min-wage table"
         elif mv == qv:
             res = "Match"
         else:

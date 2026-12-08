@@ -16,7 +16,7 @@ SECTIONS = {
     "energy": "Energy consumption & intensity",
     "water": "Water withdrawal & consumption",
     "ghg": "GHG emissions (Scope 1 & 2)",
-    "hrtraining": "Human rights training (P5 Q1)",
+    "minwage": "Minimum wages paid (P5 Q2)",
 }
 ROWS = {
     "workforce": {f"{p}_{k}": f"{t} – {lab}" for p, t in (("Emp", "Employees"), ("Wrk", "Workers"),
@@ -41,9 +41,10 @@ ROWS = {
             "IntensityPerRupee": "Scope 1+2 intensity per ₹ of turnover",
             "IntensityPPP": "Scope 1+2 intensity per ₹ (PPP)", "IntensityPhysical": "Scope 1+2 intensity – physical output"},
 }
-ROWS["hrtraining"] = {f"{p}_{k}": f"{t} – {lab}" for p, t in (("Emp", "Employees"), ("Wrk", "Workers"))
-                      for k, lab in (("Permanent", "Permanent"), ("OtherThanPermanent", "Other than permanent"),
-                                     ("Total", "Total"))}
+ROWS["minwage"] = {f"{p}_{k}_{g}": f"{t} – {lab}" + ("" if g == "All" else f" – {g}")
+                   for p, t in (("Emp", "Employees"), ("Wrk", "Workers"))
+                   for k, lab in (("Permanent", "Permanent"), ("OtherThanPermanent", "Other than permanent"))
+                   for g in ("All", "Male", "Female")}
 UNITS = {"energy": "GJ", "water": "kL", "ghg": "tCO₂e"}
 
 STATUS = {  # label, colour, meaning
@@ -96,9 +97,9 @@ def load():
 
 @st.cache_data
 def crosscheck():
-    p = os.path.join(DATA, "hrtraining_vs_q20.csv")
+    p = os.path.join(DATA, "minwage_vs_q20.csv")
     return pd.read_csv(p, dtype={"fy": str, "q20_fy": str}) if os.path.exists(p) else pd.DataFrame(
-        columns=["fy", "symbol", "row", "period", "q20_fy", "training_total", "training_status", "q20_total",
+        columns=["fy", "symbol", "row", "period", "q20_fy", "minwage_total", "minwage_status", "q20_value",
                  "q20_status", "difference", "result"])
 
 
@@ -122,7 +123,7 @@ def fmt(val, section: str, row: str, col: str) -> str:
     val = float(val)
     if row == "FemaleWagesPct":
         return f"{val * 100:.2f}%" if abs(val) <= 1 else f"{val:.2f}%"
-    if section in ("workforce", "hrtraining"):
+    if section in ("workforce", "minwage"):
         if col.endswith("Pct"):
             return f"{val:.0f}%" if val == int(val) else f"{val:.2f}%"
         return indian(val)
@@ -198,7 +199,7 @@ ok_cos = summary[summary["result"] == "ok"]
 # ----------------------------------------------------------------------------- sidebar
 st.sidebar.caption("XBRL filings checked against the PDF report (the source of truth). "
                    "Where they differ, the PDF value is used.")
-page = st.sidebar.radio("View", ["Overview", "Company report", "Discrepancies", "HR training vs Q20", "Download data"])
+page = st.sidebar.radio("View", ["Overview", "Company report", "Discrepancies", "Min wages vs Q20", "Download data"])
 st.sidebar.divider()
 st.sidebar.markdown("**Status legend**")
 st.sidebar.markdown("".join(f'<div style="margin:4px 0">{badge(k)}<div class="sub" style="margin:1px 0 6px 2px">{tip}</div></div>'
@@ -306,13 +307,14 @@ elif page == "Company report":
                                 html += "<td>—</td>"
                         html += "</tr>"
                     st.markdown(html + "</table><br>", unsafe_allow_html=True)
-            elif sec == "hrtraining":
-                st.markdown("**Employees and workers provided training on human rights issues and policies** — "
+            elif sec == "minwage":
+                st.markdown("**Details of minimum wages paid to employees and workers** — "
                             "final values (PDF wins on conflict)")
-                cols = ["CY/Total", "CY/Covered", "CY/Pct", "PY/Total", "PY/Covered", "PY/Pct"]
-                html = ('<table class="brsr"><tr><th rowspan=2>Category</th><th colspan=3>Current FY</th>'
-                        '<th colspan=3>Previous FY</th></tr><tr><th>Total (A)</th><th>Covered (B)</th><th>% (B/A)</th>'
-                        '<th>Total (C)</th><th>Covered (D)</th><th>% (D/C)</th></tr>')
+                cols = [f"{p}/{c}" for p in ("CY", "PY") for c in ("Total", "EqualNo", "EqualPct", "MoreNo", "MorePct")]
+                html = ('<table class="brsr"><tr><th rowspan=3>Category</th><th colspan=5>Current FY</th>'
+                        '<th colspan=5>Previous FY</th></tr><tr>' + ('<th rowspan=2>Total</th><th colspan=2>Equal to '
+                        'minimum wage</th><th colspan=2>More than minimum wage</th>') * 2 + '</tr><tr>'
+                        + '<th>No.</th><th>%</th>' * 4 + '</tr>')
                 for rk, lab in ROWS[sec].items():
                     rr = d[d["row"] == rk].set_index("col")
                     if rr.empty or (only_flags and rr["status"].isin(OK).all()):
@@ -334,9 +336,9 @@ elif page == "Company report":
                 if len(cc):
                     st.markdown("**Total column vs Employees & workers (Q20)**")
                     st.dataframe(cc.assign(row=cc["row"].map(ROWS[sec]))[
-                        ["row", "period", "training_total", "q20_fy", "q20_total", "difference", "result"]].rename(columns={
-                            "row": "Row", "period": "Period", "training_total": "Training table Total",
-                            "q20_fy": "Q20 of FY", "q20_total": "Q20 Total", "difference": "Difference", "result": "Result"}),
+                        ["row", "period", "minwage_total", "q20_fy", "q20_value", "difference", "result"]].rename(columns={
+                            "row": "Row", "period": "Period", "minwage_total": "Min. wage table Total",
+                            "q20_fy": "Q20 of FY", "q20_value": "Q20 figure", "difference": "Difference", "result": "Result"}),
                         hide_index=True, width="stretch")
             elif sec == "remuneration":
                 st.markdown("**a. Median remuneration / wages** — final values (PDF wins on conflict)")
@@ -423,11 +425,11 @@ elif page == "Discrepancies":
     st.dataframe(view, hide_index=True, width="stretch", height=600)
     st.download_button("Download as CSV", view.to_csv(index=False).encode(), f"brsr_discrepancies_fy{fy}.csv", "text/csv")
 
-elif page == "HR training vs Q20":
-    st.title("Human rights training (P5 Q1) vs Employees & workers (Q20)")
-    st.caption("The training table's Total (A) should equal Q20's headcount for the same row and year; Total (C) is "
-               "compared with Q20 of the previous year's filing. Final values of both tables are compared. A difference "
-               "can be genuine (different cut-off, scope, staff on long leave), so it is a review item, not a correction.")
+elif page == "Min wages vs Q20":
+    st.title("Minimum wages paid (P5 Q2) vs Employees & workers (Q20)")
+    st.caption("The minimum-wage table's Total (A) should equal Q20's headcount for the same group and gender; Total (D) "
+               "is compared with Q20 of the previous year's filing. Final values of both tables are compared. A difference "
+               "can be genuine (different cut-off or scope), so it is a review item, not a correction.")
     cc = crosscheck()
     cc = cc[cc["fy"] == fy]
     if cc.empty:
@@ -446,15 +448,15 @@ elif page == "HR training vs Q20":
         d = cc[cc["result"].isin(res) & cc["period"].isin(per)]
         if cos:
             d = d[d["symbol"].isin(cos)]
-        view = d.assign(row=d["row"].map(ROWS["hrtraining"]))[
-            ["symbol", "row", "period", "training_total", "training_status", "q20_fy", "q20_total", "q20_status",
+        view = d.assign(row=d["row"].map(ROWS["minwage"]))[
+            ["symbol", "row", "period", "minwage_total", "minwage_status", "q20_fy", "q20_value", "q20_status",
              "difference", "result"]].rename(columns={
-                "symbol": "Company", "row": "Row", "period": "Period", "training_total": "Training table Total",
-                "training_status": "Training status", "q20_fy": "Q20 of FY", "q20_total": "Q20 Total",
+                "symbol": "Company", "row": "Row", "period": "Period", "minwage_total": "Min. wage table Total",
+                "minwage_status": "Min. wage status", "q20_fy": "Q20 of FY", "q20_value": "Q20 figure",
                 "q20_status": "Q20 status", "difference": "Difference", "result": "Result"})
         st.markdown(f"**{len(view)}** rows")
         st.dataframe(view, hide_index=True, width="stretch", height=600)
-        st.download_button("Download as CSV", view.to_csv(index=False).encode(), f"hrtraining_vs_q20_fy{fy}.csv", "text/csv")
+        st.download_button("Download as CSV", view.to_csv(index=False).encode(), f"minwage_vs_q20_fy{fy}.csv", "text/csv")
 
 else:
     st.title("Download verified data")
