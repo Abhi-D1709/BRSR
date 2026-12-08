@@ -23,6 +23,22 @@
 Not verifiable (~70 + 7): PDF 404 / truncated on NSE (e.g. BEL, DLF, SUNPHARMA, INDIGO, GRAPHITE FY24-25). NSE archive
 is flaky: a re-run often recovers a few — always retry `result != ok` symbols before publishing.
 
+## v6 additions (2026-12-08)
+- New section `hrtraining` (P5 EI-1, human rights training): 36 values per filing (Permanent / Other / Total for
+  employees and workers × Total, Covered, % × CY, PY). Line parser + positional reader (rows have exactly 6 figures;
+  table abandoned if a label line has > 6 numbers, i.e. a 2-column page) + arithmetic post-pass (Perm + Other = Total,
+  Covered <= Total, % = Covered / Total; % rounding differences are MATCH).
+- `results/hrtraining_vs_q20.csv` + dashboard page "HR training vs Q20": training Total vs Q20 headcount (CY vs same
+  FY filing, PY vs previous FY filing). Review only. FY 2025-26 CY: 7,198 match / 368 differ; FY 2024-25 CY: 7,030 / 344.
+  Many differences are genuine (PDF prints Nil/NA in the training table, different cut-off or scope).
+- Annual-report fallback (`nse.annual_report`) when the BRSR PDF is 404/truncated; both archive hosts tried for
+  truncated PDFs; `.PDF` uppercase handled. Recovered 72 filings: verified now 1,261/1,263 (FY25-26) and
+  1,229/1,229 (FY24-25). Not verifiable: HONASA (XBRL 404), BORORENEW (no PDF/XBRL link in NSE record).
+- Engine: pages pdfminer can't lay out fall back to pdftotext (VIJAYA).
+- Run: 7 shards (this session + 6 sibling sessions) with `bulk.py --section hrtraining`, outputs on
+  `claude/v6hr-shard-*` branches (can be deleted); failed filings re-run with all sections (`output/v6ar_*`, local only).
+  Earlier outputs were rebuilt from results/values.csv.gz for publishing (publish merges per section).
+
 ## How the employees/workers table is decided (most important lesson)
 User's reviews showed the old line parser's PDF readings were the main error source: of 620 arithmetic errors in final
 values, 591 were introduced by PDF misreads overriding correct XBRL. Untouched XBRL is ~99.8% right.
