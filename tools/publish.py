@@ -22,6 +22,9 @@ def fy_of(d: str) -> str:
 
 
 def main(dirs: list[str]) -> None:
+    global LIVE
+    from brsr.sections import SECTIONS
+    LIVE = set(SECTIONS)      # sections no longer extracted (e.g. old hrtraining) are dropped
     os.makedirs(OUT, exist_ok=True)
     per_symbol: dict[tuple, list] = {}
     summary: dict[tuple, dict] = {}
@@ -52,7 +55,7 @@ def main(dirs: list[str]) -> None:
                 for r in rd:
                     got.setdefault(r["section"], []).append({"fy": k[0], **r})
                 by_sec.update(got)
-        rows += [r for rs in by_sec.values() for r in rs]
+        rows += [r for sec, rs in by_sec.items() if sec in LIVE for r in rs]
     # summary counts from the merged values
     cnt: dict[tuple, dict] = {}
     for r in rows:
@@ -104,14 +107,16 @@ def main(dirs: list[str]) -> None:
             x["checks"] = "; ".join(sorted(x["checks"]))
             x["review"] = "; ".join(sorted(x["review"]))
             w.writerow(x)
-    # human rights training (P5 EI-1) Total column vs Q20 headcounts
+    # minimum wages (P5 EI-2) Total column vs Q20 headcounts
     from brsr.crosscheck import compare
     cc = compare(rows)
     if cc:
-        with open(os.path.join(OUT, "hrtraining_vs_q20.csv"), "w", newline="") as fh:
+        with open(os.path.join(OUT, "minwage_vs_q20.csv"), "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(cc[0]))
             w.writeheader()
             w.writerows(cc)
+    if os.path.exists(os.path.join(OUT, "hrtraining_vs_q20.csv")):
+        os.remove(os.path.join(OUT, "hrtraining_vs_q20.csv"))
     srows = sorted(summary.values(), key=lambda r: (r["symbol"], r["fy"]))
     sfields = list(dict.fromkeys(k for r in srows for k in r))
     with open(os.path.join(OUT, "summary.csv"), "w", newline="") as fh:
