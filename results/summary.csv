@@ -282,8 +282,8 @@ fy,symbol,result,values,MATCH,NOT_REPORTED,BASIS_DIFF,MISMATCH,MISTAGGED,SCALE_E
 2025-26,BATAINDIA,ok,132,117,3,0,8,2,1,0,1,0,0,0
 2024-25,BBL,ok,132,126,2,0,2,0,0,0,2,0,0,0
 2025-26,BBL,skipped: file missing on NSE archive (404 on .com and .in): https://nsearchives.nseindia.in/corporate/BRSR_503960_26062026151323.pdf,,,,,,,,,,,,
-2024-25,BBOX,ok,132,102,8,0,13,0,1,0,7,0,0,1
-2025-26,BBOX,ok,132,91,20,0,12,3,0,0,6,0,0,0
+2024-25,BBOX,ok,132,102,8,0,10,0,1,0,7,3,0,1
+2025-26,BBOX,ok,132,91,20,0,7,3,0,0,6,5,0,0
 2024-25,BBTC,ok,132,126,1,0,2,0,0,0,0,2,0,1
 2025-26,BBTC,skipped: file missing on NSE archive (404 on .com and .in): https://nsearchives.nseindia.in/corporate/BRSR_501425_18072026113544.pdf,,,,,,,,,,,,
 2024-25,BCLIND,ok,132,120,8,0,1,0,0,0,0,1,0,2
@@ -681,7 +681,7 @@ fy,symbol,result,values,MATCH,NOT_REPORTED,BASIS_DIFF,MISMATCH,MISTAGGED,SCALE_E
 2025-26,FACT,ok,132,124,0,0,2,0,0,0,6,0,0,0
 2024-25,FAIRCHEMOR,ok,132,91,33,0,3,0,1,2,2,0,0,0
 2025-26,FAIRCHEMOR,skipped: file missing on NSE archive (404 on .com and .in): https://nsearchives.nseindia.in/corporate/BRSR_543252_24062026135830.pdf,,,,,,,,,,,,
-2024-25,FAZE3Q,ok,132,106,5,0,7,0,0,0,9,5,0,0
+2024-25,FAZE3Q,ok,132,106,5,0,2,0,0,0,9,10,0,0
 2025-26,FAZE3Q,ok,132,96,9,0,9,0,1,0,7,10,0,0
 2024-25,FCL,ok,132,124,0,4,2,0,0,2,0,0,0,0
 2025-26,FCL,ok,132,122,0,3,4,0,0,3,0,0,0,0
@@ -2180,7 +2180,7 @@ fy,symbol,result,values,MATCH,NOT_REPORTED,BASIS_DIFF,MISMATCH,MISTAGGED,SCALE_E
 2024-25,SYRMA,ok,132,117,4,3,4,0,2,0,2,0,0,0
 2025-26,SYRMA,skipped: file missing on NSE archive (404 on .com and .in): https://nsearchives.nseindia.in/corporate/BRSR_543573_03082026161430.pdf,,,,,,,,,,,,
 2024-25,TAJGVK,ok,132,22,52,0,6,0,0,0,44,0,6,2
-2025-26,TAJGVK,ok,132,7,54,2,7,0,0,4,55,3,0,0
+2025-26,TAJGVK,ok,132,7,54,2,2,0,0,4,55,8,0,0
 2024-25,TANLA,ok,132,104,16,6,0,0,0,0,6,0,0,0
 2025-26,TANLA,ok,132,83,22,2,3,0,0,0,22,0,0,0
 2024-25,TARC,ok,132,116,12,0,0,2,0,0,2,0,0,0

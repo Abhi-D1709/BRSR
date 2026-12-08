@@ -148,6 +148,26 @@ def check_arithmetic(recs):
                 changed = True
         if not changed:
             break
+    # a row missed in the PDF lets its neighbour's numbers slide into another row (BBOX: the differently abled
+    # Permanent row read as Other than permanent). Column Permanent + Other = Total holds in XBRL but not in the
+    # final values, and one of its rows was not found in the PDF: keep XBRL for the flagged cells of that column
+    fv = {k: num(r["final_value"]) for k, r in by.items()}
+    bad = set()
+    for pre in {k[0].split("_")[0] for k in by}:
+        for col in ("Total", "Male/Number", "Female/Number"):
+            c = [(f"{pre}_{x}", col) for x in ("Permanent", "OtherThanPermanent", "Total")]
+            if not all(k in by for k in c) or any(xv[k] is None or fv[k] is None for k in c):
+                continue
+            ok = lambda v: abs(v[c[2]] - v[c[0]] - v[c[1]]) <= 0.5
+            if ok(xv) and not ok(fv) and any(by[k]["status"] == "PDF_NOT_FOUND" for k in c):
+                bad |= {k for k in c if by[k]["status"] in FLAGGED}
+    rows = {k[0] for k in bad}
+    for k, r in by.items():
+        if k in bad or (k[0] in rows and k[1].endswith("Pct") and r["status"] in FLAGGED):
+            r.update(status="PDF_UNCONFIRMED", confidence="low", final_value=r["xbrl_value"], note=(
+                r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) makes Permanent + Other than "
+                "permanent differ from Total while XBRL adds up, and a row of this table was not found in the PDF "
+                "(numbers likely read into the wrong row); XBRL kept")
 
 
 def _post(recs, pdf):
