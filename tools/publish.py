@@ -63,9 +63,6 @@ def main(dirs: list[str]) -> None:
             srow["values"] = sum(cnt[k].values())
             for st in [f for f in srow if f not in ("fy", "symbol", "result", "values", "pdf_source")]:
                 srow[st] = cnt[k].get(st, 0)
-    # human rights training: headcounts the PDF leaves 0/'-' are added from Q20 (marked Q20_FILLED, not from the PDF)
-    from brsr.crosscheck import fill_from_q20
-    print(f"{fill_from_q20(rows)} training-table cells filled from Q20")
     # employees & workers: arithmetic / plausibility checks on the final values (all FYs together)
     from brsr.checks import findings
     wf = [r for r in rows if r["section"] == "workforce"]
