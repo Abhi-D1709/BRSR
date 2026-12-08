@@ -131,10 +131,18 @@ def page_texts(pdf_path: str) -> list[str]:
     """Per-page text (pdfplumber). Pages the pre-filter rules out are left empty."""
     if pdf_path not in _PAGES:
         keep = _candidate_pages(pdf_path)
+        def one(p, i):
+            try:   # dedupe_chars: bold text is often drawn twice ("MMeeddiiaann")
+                return p.dedupe_chars().extract_text() or ""
+            except Exception:    # pdfminer chokes on some pages (e.g. iLovePDF output): poppler instead
+                import subprocess
+                try:
+                    return subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", "-f", str(i + 1), "-l", str(i + 1),
+                                           pdf_path, "-"], capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+                except Exception:
+                    return ""
         with pdfplumber.open(pdf_path) as pdf:
-            # dedupe_chars: bold text is often drawn twice ("MMeeddiiaann")
-            _PAGES[pdf_path] = [_clean(p.dedupe_chars().extract_text() or "") if keep is None or i in keep else ""
-                                for i, p in enumerate(pdf.pages)]
+            _PAGES[pdf_path] = [_clean(one(p, i)) if keep is None or i in keep else "" for i, p in enumerate(pdf.pages)]
     return _PAGES[pdf_path]
 
 
@@ -162,11 +170,14 @@ def split_page(pdf_path: str, i: int) -> str:
     where a table sits beside unrelated prose and its labels start mid-line."""
     key = (pdf_path, i)
     if key not in _SPLIT:
-        with pdfplumber.open(pdf_path) as pdf:
-            p = pdf.pages[i].dedupe_chars()
-            x0, y0, x1, y1 = p.bbox          # pages can have a non-zero origin (MediaBox offset)
-            xm = (x0 + x1) / 2
-            _SPLIT[key] = _clean("\n".join((p.crop(b).extract_text() or "") for b in ((x0, y0, xm, y1), (xm, y0, x1, y1))))
+        try:
+            with pdfplumber.open(pdf_path) as pdf:
+                p = pdf.pages[i].dedupe_chars()
+                x0, y0, x1, y1 = p.bbox          # pages can have a non-zero origin (MediaBox offset)
+                xm = (x0 + x1) / 2
+                _SPLIT[key] = _clean("\n".join((p.crop(b).extract_text() or "") for b in ((x0, y0, xm, y1), (xm, y0, x1, y1))))
+        except Exception:                        # pdfminer can't lay out this page
+            _SPLIT[key] = ""
     return _SPLIT[key]
 
 
