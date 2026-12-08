@@ -37,3 +37,57 @@ def compare(rows: list[dict]) -> list[dict]:
                     "q20_fy": qfy, "training_total": hv, "training_status": hs, "q20_total": qv, "q20_status": qs,
                     "difference": (hv - qv) if hv is not None and qv is not None else None, "result": res})
     return out
+
+
+FILLED = "Q20_FILLED"
+
+
+def fill_from_q20(rows: list[dict]) -> int:
+    """The training table's Total (A)/(C) is a headcount. Where the PDF prints 0 / '-' / Nil for it but Q20 (same
+    FY; previous FY filing for the PY column) has the headcount, use the Q20 figure; then recompute the Total row
+    (Permanent + Other, if it equalled that sum before) and the % (Covered / Total) of changed rows. Such cells get
+    status Q20_FILLED and a note: the value is added, not read from the PDF. Returns the number of cells changed."""
+    num = lambda x: float(x) if x not in (None, "") and x == x and str(x) != "nan" else None
+    q20 = {(r["fy"], r["symbol"], r["row"]): num(r["final_value"]) for r in rows
+           if r["section"] == "workforce" and r["col"] == "Total"}
+    hr: dict = {}
+    for r in rows:
+        if r["section"] == "hrtraining":
+            hr[(r["fy"], r["symbol"], r["row"], r["col"])] = r
+    n = 0
+
+    def mark(r, val, why):
+        nonlocal n
+        r.update(status=FILLED, confidence="low", final_value=round(val, 2),
+                 note=((r.get("note") or "") + "; " if r.get("note") else "") + why)
+        n += 1
+    for fy, sym in {(k[0], k[1]) for k in hr}:
+        for per in ("CY", "PY"):
+            qfy = fy if per == "CY" else _prev(fy)
+            for pre in ("Emp", "Wrk"):
+                cell = lambda x, c: hr.get((fy, sym, f"{pre}_{x}", f"{per}/{c}"))
+                P, O, T = (cell(x, "Total") for x in ("Permanent", "OtherThanPermanent", "Total"))
+                if not (P and O and T):
+                    continue
+                old = {id(c): num(c["final_value"]) for c in (P, O, T)}
+                changed = []
+                for x, c in (("Permanent", P), ("OtherThanPermanent", O)):
+                    q = q20.get((qfy, sym, f"{pre}_{x}"))
+                    if old[id(c)] == 0 and q:
+                        mark(c, q, f"added from Q20 headcount ({q:g}, FY {qfy}): the PDF shows 0/'-' here; not from the PDF")
+                        changed.append(x)
+                p, o, t = (num(c["final_value"]) for c in (P, O, T))
+                if changed and None not in (p, o, t) and old[id(T)] is not None and \
+                        abs(old[id(T)] - old[id(P)] - old[id(O)]) <= 0.5 and abs(t - p - o) > 0.5:
+                    mark(T, p + o, f"Total recomputed as Permanent + Other after adding Q20 headcount(s); PDF shows {old[id(T)]:g}")
+                    changed.append("Total")
+                elif t == 0 and (q := q20.get((qfy, sym, f"{pre}_Total"))) and not (p or o):
+                    mark(T, q, f"added from Q20 headcount ({q:g}, FY {qfy}): the PDF shows 0/'-' here; not from the PDF")
+                    changed.append("Total")
+                for x in changed:                     # % covered of the changed rows
+                    tot, cov, pct = (hr.get((fy, sym, f"{pre}_{x}", f"{per}/{c}")) for c in ("Total", "Covered", "Pct"))
+                    if tot and cov and pct and num(tot["final_value"]) and num(cov["final_value"]) is not None:
+                        v = 100 * num(cov["final_value"]) / num(tot["final_value"])
+                        if num(pct["final_value"]) is None or abs(v - num(pct["final_value"])) > 0.01:
+                            mark(pct, v, "% recomputed as Covered / Total after adding Q20 headcount; not from the PDF")
+    return n

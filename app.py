@@ -58,6 +58,7 @@ STATUS = {  # label, colour, meaning
     "PDF_UNCONFIRMED": ("PDF differs – unconfirmed", "#a16207", "A PDF reading differs from XBRL but no second independent reader confirms it; XBRL kept"),
     "XBRL_INCONSISTENT": ("XBRL doesn't add up", "#b45309", "PDF row unreadable and XBRL totals inconsistent; XBRL value used, review"),
     "XBRL_MISSING": ("XBRL missing", "#6b7280", "Not tagged in XBRL; PDF value used"),
+    "Q20_FILLED": ("Filled from Q20", "#0e7490", "PDF shows 0 / – for this headcount; value added from the Q20 table (not from the PDF)"),
 }
 OK = ("MATCH", "NOT_REPORTED", "BASIS_DIFF")
 ERRORS = ("MISMATCH", "SCALE_ERROR", "UNIT_MISMATCH", "MISTAGGED")
@@ -169,6 +170,8 @@ def verdict(r) -> tuple[str, str]:
         v, e = "Wrong in XBRL – corrected from PDF", f"XBRL has the PDF number ({x}) but tagged in the wrong unit"
     elif st_ == "MISTAGGED":
         v, e = "Wrong in XBRL – corrected from PDF", f"XBRL {x} belongs to another row (tag shifted); PDF {p}"
+    elif st_ == "Q20_FILLED":
+        v, e = "Added from Q20 (not in PDF)", note.split("; ")[-1] if note else "value added from the Q20 headcount"
     elif st_ == "XBRL_MISSING":
         v, e = "Wrong in XBRL – corrected from PDF", f"not tagged in XBRL; PDF value {p} used"
     elif st_ == "PDF_UNCONFIRMED":
