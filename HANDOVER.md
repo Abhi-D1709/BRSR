@@ -1,64 +1,73 @@
-# HANDOVER — status as of 2026-12-07
+# HANDOVER — status as of 2026-12-08
 
-## Done
-- **Table-reader trial (32 hard filings)**: tagged structure 99% accurate but only ~4/32 PDFs have real table tags;
-  Docling 75% coverage / 95% acc; XBRL-anchored coordinates 53% / 95%. Alone each was right only ~65-75% when overruling
-  XBRL; consensus (2 independent readings) 91% (misses only split-line layouts GOPAL/RAJRATAN). Implemented as
-  `brsr/tablereaders.reconcile` (workforce post-pass, Docling only for filings with unconfirmed cells), status PDF_UNCONFIRMED.
-- `brsr/checks.py`: all reviewer checks (Error + Review, incl. cross-year) used by publish (`check`/`review` columns on final
-  values) and by `tools/xbrl_excel.py` (results/BRSR_employees_workers_XBRL_only.xlsx = XBRL values only, all filers incl.
-  79 whose PDF is missing, with findings). Verdict "Doesn't add up" whenever a check fails (was hidden behind "corrected").
-- **Arithmetic pass (user's 2nd workbook, 896 flagged items)**: 591 of 620 errors were introduced by PDF misreads overriding
-  consistent XBRL. Added rule (2) in `check_arithmetic` (XBRL fits all identities given other final values, PDF does not ->
-  keep XBRL) and a `check` column (all of the user's per-row checks). Applied with `tools/recheck.py` (no PDF re-read).
-  Inconsistencies in final values: 650 -> 318; every Error-level item in the user's list is now resolved or in `check`.
-  Not covered: "Large change between years" (cross-FY).
-- **v4 re-run**: Calibri glyph-id decoding (`brsr/fontfix.py`, e.g. ACCELYA FY24-25 now read: permanent 1,241 vs XBRL 1,282),
-  `XBRL_INCONSISTENT` status (PDF unreadable + XBRL totals don't add up), workforce rows end at Q21/Q22, `(cid:N)` tokens never
-  parsed as numbers. Fixed a bug where PDF_NOT_FOUND notes were dropped. Non-Calibri glyph fonts (e.g. HLEGLAS) still unreadable.
-- **v2 re-run (both FYs)** after user's manual review workbook (765 corrections, kept separate — not merged into results):
-  fixes = 4-digit headcounts no longer dropped as years (except 2019-2027), row window cut at table end, unmatched rows
-  prefer the section's page, workforce arithmetic check (`brsr/sections/workforce.py: check_arithmetic`), % > 100 rejected.
-  Vs user's corrected cells: wrong 757 -> 278 (527 fixed, 48 newly wrong). Other sections: +73 verified, no losses in controls.
-  Remaining misses: shipping cos (shore + floating tables), scanned/garbled PDFs, PDFs whose own columns don't add up.
-- **2026-12-07: added `workforce` section (Section A Q20, 60 values) and ran FY 2025-26 + FY 2024-25** for all NSE filers
-  (7 parallel cloud shards, ~20 min). Results in `results/` (fy column); see README table. Employees/workers: 92–93% agree,
-  ~1,300 XBRL errors/yr corrected (e.g. PRECAM contract workers 829 in XBRL vs 0 in PDF). Known gap: 2-column pages where
-  the table is interleaved with Q21/Q22 (e.g. WESTLIFE) and bare 'N.A.' tables.
-- Pipeline verifies 4 BRSR sections (72 values/company): Remuneration (P5 EI-3), Energy (P6 EI-1), Water (P6 EI-3), GHG (P6 EI-7).
-- **Full NSE run, FY 2025-26** (`output/full`, published to `results/`, commit 3f74d97):
-  - 1,261 filers listed by NSE; **1,180 verified**, 81 not verifiable.
-  - 84,960 values; **85.6% agree** with PDF.
-  - XBRL errors corrected with PDF value: 5,258 (MISMATCH 3,223, SCALE_ERROR 811, UNIT_MISMATCH 729, MISTAGGED 495) in 915 companies.
-  - XBRL_MISSING (in PDF, not tagged in XBRL; PDF used): 1,021 — sparse XBRL filers (e.g. AXITA, BFINVEST, JSFB).
-  - PDF_NOT_FOUND (row unreadable; XBRL kept, manual review): 5,967.
-  - Companies ≥90% / 75–90% / <75% verified: 620 / 389 / 171 (62 below 50%).
-- Top-127 (Nifty 50 + next ~77) alone: 109 verified, 91.0% agree.
-- Streamlit dashboard (`app.py`) verified with full data (screenshots OK, no exceptions).
-- Deployment: user to deploy via share.streamlit.io (repo `Abhi-D1709/BRSR`, private, branch `main`, file `app.py`,
-  Python 3.12). Claude cannot log into the user's Streamlit account.
+## Current state (published on `main`, commit 7ccc1cc = "v5")
+- 5 BRSR sections, 132 values per company-year, **FY 2025-26 and FY 2024-25**, all NSE filers:
+  `workforce` (Section A Q20 employees/workers incl. differently abled, 60 values), `remuneration` (P5 EI-3),
+  `energy` (P6 EI-1), `water` (P6 EI-3), `ghg` (P6 EI-7).
+- `results/values.csv.gz` (every value, `fy` column, `check`/`review` columns for workforce), `results/summary.csv`,
+  `results/employees_workers.csv` (wide Q20 table + flags/checks/review),
+  `results/BRSR_employees_workers_XBRL_only.xlsx` (XBRL values only, no PDF, all 2,490 filings incl. 79 whose PDF is
+  missing on NSE, with every finding of `brsr/checks.py`; regenerate with `python tools/xbrl_excel.py`).
+- Dashboard `app.py`: FY selector; Download page has `verdict` (Correct / Wrong in XBRL – corrected from PDF /
+  Not verified / Doesn't add up) and `error` columns, also in the wide employees table.
 
-## Not verifiable (81) — reasons
-- 66: PDF 404 on NSE archive (e.g. HDFCBANK, SUNPHARMA, TITAN, BEL, HINDALCO, NESTLEIND, BANKBARODA, DLF, GODREJCP, INDIGO, PNB, OFSS, AUBANK, SUZLON …)
-- 12: truncated PDF on NSE (e.g. PFC, MAZDOCK)
-- 3: missing link / not a PDF / corrupt
-Full list: `results/summary.csv` rows with result != "ok". Could be filled from BSE only via manual download (`run.py --xbrl --pdf --name`).
+| | FY 2025-26 | FY 2024-25 |
+|---|---|---|
+| Filers on NSE / verified | 1,263 / 1,194 | 1,229 / 1,222 |
+| All sections agree with PDF | 90.0% | 88.7% |
+| Employees/workers agree | 95.1% | 94.0% |
+| Employees/workers corrected (consensus) | 144 in 24 cos | 166 in 27 cos |
+| PDF_UNCONFIRMED (XBRL kept) | 426 | 420 |
+| PDF_NOT_FOUND (XBRL kept) | 2,944 | 3,793 |
 
-## Confirmed real XBRL error examples (for demos)
-Kotak (median ₹6.46 lakh filed as crore, ×100; employees 43,842 vs 43,482), Tata Steel (Scope 1/2 in million t tagged MtCO2e),
-ITC (female wages % = 0), HCL/DMart/Tata Consumer/TMPV/TMCV (medians filed in rounded lakh), HUL/Eicher (per-crore intensity tagged per ₹),
-Asian Paints (PPP ×1e7–1e9), Torrent Pharma (million m³ tagged kl), Adani Ports (workers 833 vs 883).
+Not verifiable (~70 + 7): PDF 404 / truncated on NSE (e.g. BEL, DLF, SUNPHARMA, INDIGO, GRAPHITE FY24-25). NSE archive
+is flaky: a re-run often recovers a few — always retry `result != ok` symbols before publishing.
 
-## Known parser gaps (left in manual review)
-- Heavily wrapped / multi-column tables: BHEL, Bharat Forge, United Spirits, Max Healthcare, ICICI Lombard (BoD split in 3 rows).
-- Eternal: table numbers not extractable as text. Cummins: scanned PDF.
-- Wipro remuneration cross-references another page. HUL KMP row scrambled.
-- Physical-output intensity rows not labelled "physical output" (e.g. TechM "per employee headcount").
+## How the employees/workers table is decided (most important lesson)
+User's reviews showed the old line parser's PDF readings were the main error source: of 620 arithmetic errors in final
+values, 591 were introduced by PDF misreads overriding correct XBRL. Untouched XBRL is ~99.8% right.
+1. Line parser (`engine.py`) gives a first reading.
+2. `brsr/tablereaders.reconcile` (workforce post-pass): readers = tagged PDF structure (`pdfinfo -struct-text`),
+   XBRL-anchored word coordinates, Docling (IBM TableFormer; only for filings with unconfirmed cells), each filtered to
+   rows that add up. Verified if any reader finds the XBRL value; **corrected only if 2 independent readings agree**
+   (2 table readers, or 1 table reader + line parser); never when the PDF repeats the table by scope (shore/fleet,
+   standalone/consolidated); else `PDF_UNCONFIRMED` (XBRL kept, note lists readings).
+3. `workforce.check_arithmetic`: keeps XBRL when the PDF value breaks row/column totals or % while XBRL fits; % > 100
+   rejected; "tag shifted" for headcounts needs an exact match; `XBRL_INCONSISTENT` when PDF unreadable and XBRL doesn't add up.
+4. `tools/publish.py` runs `brsr/checks.py` on final values (all FYs): Error checks (M+F≠Total, Perm+Other≠Total,
+   % vs count/Total, % with Total 0, % outside 0-100, non-integer, DA > all staff, no employees) and Review checks
+   (other-gender gap, large change between years, female-share shift, same figures both years, Total=100,
+   Other repeats Permanent, Workers repeats Employees, DA > 10%).
+Trial on 32 hard filings: corrections right 91% (was 67%); remaining wrong ones are split-line layouts (GOPAL, RAJRATAN).
+
+## User's review workbooks (kept separate — never merge manual values into results)
+- Batch 5 (765 manual corrections), "all errors flagged", "errors and CSV markings": every automatic check in them is
+  covered by `check`/`review`. Not detectable automatically: hand PDF comparisons (CUPID, ZENSARTECH, AVANTEL,
+  AUTOAXLES, TATATECH misprint/scope), JCHAC first-CSV counts.
+- Scoring helpers lived in the session scratchpad (not in repo): target = workbook cells with status OK/Corrected/Verified;
+  for "Partly*" rows only cells in the correction log; "Not corrected*" rows excluded (they hold old misreads).
+
+## Known gaps
+- Q20: shore + fleet tables (GESHIP, SCI), split lines (GOPAL, RAJRATAN), PDFs that don't add up (TATATECH, CUPID),
+  scanned/garbled non-Calibri fonts (HLEGLAS, CUMMINSIND) → PDF_UNCONFIRMED / PDF_NOT_FOUND.
+- Other 4 sections still use only the line parser (no table readers / consensus yet). Heavily wrapped / multi-column
+  tables: BHEL, Bharat Forge, United Spirits, Max Healthcare, ICICI Lombard; Eternal (no text); Wipro cross-ref; HUL KMP.
+- Tagged-structure reader only works where PDFs have real table tags (~10% of filings, not 55% as first sampled).
 
 ## Suggested next steps
-1. Triage the 171 companies <75% (start with the 62 <50%): group PDF_NOT_FOUND by row/company, find common layout
-   patterns, add generic fixes; re-run controls; re-run full with `tools/bulk.py` (resumable — delete `output/full/<SYM>.csv`
-   for companies to redo, or use a new --out) then commit `results/`.
-2. Add more BRSR sections the same way (spec file in `brsr/sections/`, add to `SECTIONS`, labels in `app.py` ROWS/SECTIONS).
-3. BSE / the 81 gaps: only with user-downloaded files.
-4. Optional: previous-year columns for remuneration; CI test for controls.
+1. Extend table readers + consensus to remuneration/energy/water/ghg (same pattern: map reader tables to the section rows).
+2. Optional vision fallback (Claude reading the table page image, accepted only if it adds up) for scanned/garbled PDFs —
+   needs an Anthropic API key; user declined for now.
+3. Multi-table layouts: sum shore + fleet tables when the XBRL equals their sum.
+4. Housekeeping: delete leftover `claude/v2..v5-shard-*` branches on GitHub (Claude can't delete branches here).
+5. BSE / NSE-404 filings: only with user-downloaded files (`run.py --xbrl --pdf --name`).
+
+## Confirmed real XBRL error examples (for demos)
+Kotak (median ₹6.46 lakh filed as crore, ×100), Tata Steel (Scope 1/2 million t tagged MtCO2e), ITC (female wages % = 0),
+HCL/DMart/Tata Consumer/TMPV/TMCV (medians in rounded lakh), HUL/Eicher (per-crore intensity tagged per ₹),
+Asian Paints (PPP ×1e7–1e9), Torrent Pharma (million m³ tagged kl), PRECAM (829 contract workers in XBRL vs 0 in PDF),
+ACCELYA FY24-25 (permanent employees 1,282 in XBRL vs 1,241 in PDF).
+
+## Deployment
+User deploys via share.streamlit.io (repo `Abhi-D1709/BRSR`, private, branch `main`, `app.py`, Python 3.12).
+`requirements.txt` = dashboard; `requirements-pdf.txt` (docling) only for extraction runs.
