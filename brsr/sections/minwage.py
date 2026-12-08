@@ -189,6 +189,10 @@ def reconcile(recs, pdf):
                 r.update(status="PDF_UNCONFIRMED", final_value=r["xbrl_value"], note=(r["note"] + "; " if r["note"]
                          else "") + "the PDF prints this table more than once (per entity/scope); XBRL kept: review")
         return
+    # the positional row is the same PDF row as the line parser's if they agree on its Total (either year)
+    anchored = {row for row, (vals, _) in pos.items() for j, p in ((0, "CY"), (5, "PY"))
+                if (t := by.get((row, f"{p}/Total"))) and _num(t["pdf_value"]) is not None
+                and _same("Total", _num(t["pdf_value"]), vals[j])}
     for row, (vals, raws) in pos.items():
         pre, grp, g = row.split("_")
         sib = [pos.get(f"{pre}_{grp}_{x}") for x in ("All", "Male", "Female")]
@@ -220,7 +224,7 @@ def reconcile(recs, pdf):
                     r.update(status="MISMATCH", final_value=pv)
                 r["note"] = add("PDF value confirmed by positional reading")
             else:
-                if _row_ok(vals) and col_ok is not False:
+                if _row_ok(vals) and (col_ok or (col_ok is None and row in anchored)):
                     r.update(status="MISMATCH", confidence="medium", pdf_value=pv, pdf_raw=raws[i], final_value=pv,
                              note=add(f"positional reading {raws[i]} (row adds up"
                                       + (", Male + Female = sub-total" if col_ok else "")
