@@ -110,6 +110,18 @@ def check_arithmetic(recs):
         if k[1].endswith("Pct") and r["status"] in FLAGGED and (num(r["pdf_value"]) or 0) > 100.5:
             r.update(status="PDF_NOT_FOUND", final_value=r["xbrl_value"], pdf_value=None,
                      note=(r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) is not a percentage; using XBRL")
+    # differently-abled row whose PDF reading copies the regular Employees/Workers row (the reader picked up the
+    # same-named row of table 20(a), e.g. when 20(b) has no numbers): wrong table, keep XBRL
+    for row in {k[0] for k in by if k[0].startswith("DA")}:
+        pairs = [(num(by[(row, c)]["pdf_value"]), num(by[(row[2:], c)]["final_value"]))
+                 for c in ("Total", "Male/Number", "Female/Number") if (row, c) in by and (row[2:], c) in by]
+        pairs = [(p, q) for p, q in pairs if p is not None and q is not None]
+        if pairs and all(p == q for p, q in pairs) and any(p for p, _ in pairs):
+            for k, r in by.items():
+                if k[0] == row and r["status"] in FLAGGED:
+                    r.update(status="PDF_UNCONFIRMED", confidence="low", final_value=r["xbrl_value"], note=(
+                        r["note"] + "; " if r["note"] else "") + f"PDF read ({r['pdf_raw']}) repeats the "
+                        f"{row[2:]} row of the all-employees/workers table, not the differently abled table; XBRL kept")
     # PDF row unreadable: still check the XBRL figures against the table's arithmetic
     for k, r in by.items():
         if r["status"] in ("PDF_NOT_FOUND", "PDF_UNCONFIRMED") and not k[1].endswith("Pct") and xv[k] is not None:
