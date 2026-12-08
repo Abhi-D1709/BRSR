@@ -97,13 +97,18 @@ def pick(filings: list[dict], fy: str | None) -> dict:
 
 
 def _get_archive(s: requests.Session, url: str) -> bytes:
-    """Files live on either nsearchives.nseindia.com or .in; the listing's host is not reliable."""
+    """Files live on either nsearchives.nseindia.com or .in; the listing's host is not reliable. A PDF that is
+    truncated on one host is often complete on the other."""
     alts = [url, url.replace("nseindia.in/", "nseindia.com/"), url.replace("nseindia.com/", "nseindia.in/")]
-    last = None
+    found = None
     for u in dict.fromkeys(alts):
-        last = s.get(u, timeout=120)
+        last = s.get(u, timeout=180)
         if last.ok:
-            return last.content
+            if not url.lower().endswith(".pdf") or (last.content.startswith(b"%PDF") and b"%%EOF" in last.content[-2048:]):
+                return last.content
+            found = found or last.content
+    if found is not None:
+        return found                                   # caller reports it as truncated / not a PDF
     raise FileNotFoundError(f"file missing on NSE archive (404 on .com and .in): {url}")
 
 
@@ -120,10 +125,10 @@ def download(symbol: str, fy: str | None, outdir: str, s: requests.Session | Non
         if not os.path.exists(p) or os.path.getsize(p) == 0:
             try:
                 data = _get_archive(s, url)           # raises before any file is created
-                if p.endswith(".pdf"):
+                if p.lower().endswith(".pdf"):
                     _check_pdf(data, url)
             except (FileNotFoundError, ValueError) as e:
-                if not p.endswith(".pdf"):
+                if not p.lower().endswith(".pdf"):
                     raise
                 # BRSR PDF missing / broken on NSE: the annual report of the same FY usually contains the BRSR
                 ar = annual_report(symbol, rec, outdir, s)
