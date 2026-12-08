@@ -10,7 +10,7 @@ PCT = "PercentageOfEmployeesOrWorkersCoveredForProvidedTrainingOnHumanRightsIssu
 _NUM = r"^\W*(?:\d{1,2}\W*)?(?:[a-d]\s*[.)]\s*)?"
 LABELS = {"Permanent": _NUM + r"permanent\b", "OtherThanPermanent": r"other[\s-]+than(?:[\s-]+permanent|(?=[ \t]+[\d(]))",   # wrapped "Other than 295 ..\npermanent"
           "Total": _NUM + r"total\b"}
-WRK = r"(?im:^)\W*(?:[a-d]\s*[.)]\s*)?workers\W*(?:\(|:|(?m:$))"       # "Workers" sub-heading of the table
+WRK = r"(?im:^)\W*(?:[a-d]\s*[.)]\s*)?workers\s*\**\s*(?:\(\s*includ[^\n]*|:)?[ \t]*(?m:$)"   # "Workers" / "b. Workers*" heading line
 END = r"minimum\s+wages"
 
 
@@ -128,7 +128,7 @@ def positional(pdf, page):
         t = t[:e.start()] if e else t
         pre = "Wrk" if pg != page and any(k.startswith("Wrk") for k in out) else "Emp"
         for line in t.splitlines():
-            if re.search(WRK, line, re.I) and not re.search(r"\d", line):
+            if re.search(WRK, line, re.I):
                 pre = "Wrk"
                 continue
             for k, lab in LABELS.items():
