@@ -1,2 +1,0 @@
-# extra PDF table readers used by the extraction pipeline (not needed by the dashboard)
-docling

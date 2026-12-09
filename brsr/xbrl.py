@@ -1,83 +1,73 @@
-"""Generic XBRL instance parser -> flat list of facts with resolved contexts/units."""
+"""BRSR XBRL instance -> flat facts (concept, dims, period label, value, unit, decimals)."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import json
+from collections import Counter
+from datetime import date
+
 from lxml import etree
 
 XBRLI = "http://www.xbrl.org/2003/instance"
 XBRLDI = "http://xbrl.org/2006/xbrldi"
+SKIP_NS = ("http://www.xbrl.org/2003/linkbase",)
 
 
-@dataclass
-class Fact:
-    concept: str                 # local name, e.g. MedianRemuneration...
-    prefix: str                  # namespace prefix, e.g. in-capmkt
-    value: str
-    context_id: str
-    unit: str | None
-    decimals: str | None
-    period_start: str | None
-    period_end: str | None       # end date or instant
-    dims: dict = field(default_factory=dict)  # axis local name -> member local name / typed value
-
-    @property
-    def signature(self) -> str:
-        """Lower-cased concept + dimension members, used for pattern matching."""
-        return " ".join([self.concept, *self.dims.keys(), *self.dims.values()]).lower()
-
-    def as_float(self) -> float | None:
-        try:
-            return float(self.value.replace(",", "").strip())
-        except (ValueError, AttributeError):
-            return None
+def _local(q: str) -> str:
+    return q.split(":", 1)[-1]
 
 
-def _local(qname: str) -> str:
-    return qname.split(":", 1)[-1]
+def _year_back(d: str, k: int) -> str:
+    y, m, dd = map(int, d.split("-"))
+    try:
+        return date(y - k, m, dd).isoformat()
+    except ValueError:  # 29 Feb
+        return date(y - k, m, 28).isoformat()
 
 
-def parse(path: str) -> list[Fact]:
-    tree = etree.parse(path, etree.XMLParser(huge_tree=True, recover=True))
-    root = tree.getroot()
-
-    contexts = {}
-    for ctx in root.iter(f"{{{XBRLI}}}context"):
-        p = ctx.find(f"{{{XBRLI}}}period")
+def parse(data: bytes) -> list[dict]:
+    root = etree.fromstring(data, etree.XMLParser(huge_tree=True, recover=True))
+    ctx = {}
+    for c in root.iter(f"{{{XBRLI}}}context"):
+        p = c.find(f"{{{XBRLI}}}period")
         start = p.findtext(f"{{{XBRLI}}}startDate")
         end = p.findtext(f"{{{XBRLI}}}endDate") or p.findtext(f"{{{XBRLI}}}instant")
         dims = {}
-        for m in ctx.iter(f"{{{XBRLDI}}}explicitMember"):
+        for m in c.iter(f"{{{XBRLDI}}}explicitMember"):
             dims[_local(m.get("dimension"))] = _local((m.text or "").strip())
-        for m in ctx.iter(f"{{{XBRLDI}}}typedMember"):
+        for m in c.iter(f"{{{XBRLDI}}}typedMember"):
             dims[_local(m.get("dimension"))] = "".join(m.itertext()).strip()
-        contexts[ctx.get("id")] = (start, end, dims)
-
+        ctx[c.get("id")] = (start, (end or "").strip(), dims)
     units = {}
     for u in root.iter(f"{{{XBRLI}}}unit"):
-        measures = [_local((m.text or "").strip()) for m in u.iter(f"{{{XBRLI}}}measure")]
-        units[u.get("id")] = "/".join(measures)
+        units[u.get("id")] = "/".join(_local((m.text or "").strip()) for m in u.iter(f"{{{XBRLI}}}measure"))
 
     facts = []
     for el in root:
         if not isinstance(el.tag, str) or el.get("contextRef") is None:
             continue
-        ns, local = el.tag[1:].split("}", 1)
-        start, end, dims = contexts.get(el.get("contextRef"), (None, None, {}))
-        facts.append(Fact(
-            concept=local,
-            prefix=el.prefix or ns,
-            value=(el.text or "").strip(),
-            context_id=el.get("contextRef"),
-            unit=units.get(el.get("unitRef")),
-            decimals=el.get("decimals"),
-            period_start=start,
-            period_end=end,
-            dims=dims,
-        ))
+        start, end, dims = ctx.get(el.get("contextRef"), (None, "", {}))
+        val = (el.text or "").strip() if len(el) == 0 else etree.tostring(el, method="text", encoding="unicode").strip()
+        facts.append({
+            "concept": el.tag.split("}", 1)[-1],
+            "dims": json.dumps(dims, sort_keys=True) if dims else "",
+            "start": start, "end": end,
+            "value": val,
+            "unit": units.get(el.get("unitRef")),
+            "decimals": el.get("decimals"),
+        })
+    _label_periods(facts)
     return facts
 
 
-def current_period_end(facts: list[Fact]) -> str | None:
-    """Reporting-year end = latest period end present in the filing."""
-    ends = [f.period_end for f in facts if f.period_end]
-    return max(ends) if ends else None
+def _label_periods(facts: list[dict]) -> None:
+    """period = CY / PY / PPY relative to the reporting year's end date, else the end date itself."""
+    fy_end = next((f["value"] for f in facts if f["concept"] == "DateOfEndOfFinancialYear" and f["value"]), None)
+    if not fy_end:
+        ends = Counter(f["end"] for f in facts if f["start"])
+        fy_end = ends.most_common(1)[0][0] if ends else ""
+    names = {fy_end: "CY"}
+    if fy_end:
+        names[_year_back(fy_end, 1)] = "PY"
+        names[_year_back(fy_end, 2)] = "PPY"
+    for f in facts:
+        f["period"] = names.get(f["end"], f["end"])

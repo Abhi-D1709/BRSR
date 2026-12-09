@@ -1,7 +1,6 @@
+streamlit
+pandas
+pyarrow
 lxml
-pdfplumber
 requests
-reportlab   # tests only
-pytest      # tests only
-streamlit   # dashboard
-pandas      # dashboard
+openpyxl
