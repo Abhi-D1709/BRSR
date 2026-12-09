@@ -116,7 +116,8 @@ def positional(pdf, page):
         t = t[:e.start()] if e else t
         for line in t.splitlines():
             s = re.sub(r"\bN\s*/\s*A\b", "NA", line.strip(), flags=re.I)
-            if re.search(r"\bemployees\s*(?:&|and)\s*workers\W*$", s, re.I) and not re.search(r"paid|format", s, re.I):
+            if re.search(r"\bemployees\s*(?:&|and)\s*workers\W*$", s, re.I) and len(s) < 60 \
+                    and not re.search(r"paid|format|complaint|made by|number|turnover|differently|wellbeing", s, re.I):
                 out["_combined"] = True   # one category for employees and workers together: rows can't be mapped
             if re.search(WRK, s, re.I) and not re.match(r"^\W*(?:permanent|other)", s, re.I):
                 pend = ("Wrk", "Permanent")
@@ -165,7 +166,7 @@ def positional(pdf, page):
                     out["_repeat"] = True     # table printed again (per entity / scope): PDF can't overrule XBRL
                 else:
                     out[f"{pre}_{grp}_{key}"] = ([n.raw for n in ns], [n.text for n in ns])
-        if pg == page and len(out) >= 8:
+        if e or (pg == page and len(out) >= 8):     # table ended on this page
             break
     return out
 
