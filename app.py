@@ -124,37 +124,42 @@ def render(fy: str, symbol: str, group: str) -> None:
                 "Value": rest["value"], "Unit": rest["unit"]}), hide_index=True, use_container_width=True)
 
 
-# ---------- sidebar ----------
+# ---------- navigation (left) ----------
 if not fys():
     st.error("No data yet: run python tools/build.py")
     st.stop()
-fy = st.sidebar.selectbox("Financial year of the BRSR", fys(), format_func=lambda f: f"FY {f}")
+PAGES = {"cov": "Coverage", "A": "Section A · General disclosures", "B": "Section B · Management & process",
+         **{f"P{i}": f"P{i} · " + GROUP_TITLES[f"P{i}"].split(": ", 1)[1] for i in range(1, 10)},
+         "cmp": "Compare companies", "dl": "Download data"}
+st.sidebar.markdown("### BRSR XBRL explorer")
+page = st.sidebar.radio("View", list(PAGES), format_func=lambda k: (" " if k.startswith("P") else "") + PAGES[k],
+                        label_visibility="collapsed", index=1)
+st.sidebar.caption("P1–P9 = Section C principles")
+
+# ---------- FY + company (top) ----------
+c_fy, c_co, c_info = st.columns([1, 3, 2])
+fy = c_fy.selectbox("Financial year", fys(), format_func=lambda f: f"FY {f}")
 fl = filings(fy)
 ok = fl[fl["status"] == "ok"]
 basis = pd.read_csv(os.path.join(DATA, "universe.csv")).query("fy == @fy")["basis"].iloc[0]
-st.sidebar.caption(f"Top 1,000 NSE companies by **{basis}** (mandatory BRSR filers). "
-                   f"{len(ok)} XBRL filings found on NSE.")
-opts = ok.sort_values("rank")
-pick = st.sidebar.selectbox("Company", opts["symbol"].tolist(),
-                            format_func=lambda s: f"{int(opts.set_index('symbol').loc[s, 'rank'])}. "
-                                                  f"{opts.set_index('symbol').loc[s, 'company']} ({s})")
-row = opts.set_index("symbol").loc[pick]
-st.sidebar.markdown(
-    f"**Rank** {int(row['rank'])} · **Mcap** ₹{row['mcap_cr']:,.0f} cr  \n"
-    f"**Filed** {row['submitted']}" + (f" · revised {row['revised']}" if str(row["revised"]) not in ("-", "nan") else "") +
-    f"  \n[BRSR PDF]({row['pdf_url']}) · [XBRL]({row['xbrl_url']})")
-one = labelled(fy, (pick,), tuple(["A", "B"] + [f"P{i}" for i in range(1, 10)] + ["Other"]))
-st.sidebar.download_button(f"Download {pick} (all sections, CSV)", one.to_csv(index=False).encode(),
-                           f"BRSR_{pick}_FY{fy}.csv", "text/csv")
+opts = ok.sort_values("rank").set_index("symbol")
+pick = c_co.selectbox("Company (rank by market cap)", opts.index.tolist(),
+                      format_func=lambda s: f"{int(opts.loc[s, 'rank'])}. {opts.loc[s, 'company']} ({s})")
+row = opts.loc[pick]
+c_info.markdown(
+    f"<div style='padding-top:1.9rem'>Rank {int(row['rank'])} · ₹{row['mcap_cr']:,.0f} cr · filed {row['submitted']}"
+    + (f" (rev. {row['revised']})" if str(row["revised"]) not in ("-", "nan") else "")
+    + f" · <a href='{row['pdf_url']}'>PDF</a> · <a href='{row['xbrl_url']}'>XBRL</a></div>", unsafe_allow_html=True)
+st.caption(f"Top 1,000 NSE companies by {basis} · {len(ok)} XBRL filings found. Values exactly as filed in the XBRL "
+           "(not yet checked against the PDF); percentages shown ×100.")
+if page in GROUP_TITLES:
+    one = labelled(fy, (pick,), tuple(["A", "B"] + [f"P{i}" for i in range(1, 10)] + ["Other"]))
+    h1, h2 = st.columns([5, 1])
+    h1.subheader(GROUP_TITLES[page] if page.startswith("P") else PAGES[page])
+    h2.download_button(f"⬇ {pick} CSV", one.to_csv(index=False).encode(), f"BRSR_{pick}_FY{fy}.csv", "text/csv")
+    render(fy, pick, page)
 
-# ---------- tabs ----------
-st.title(f"{row['company']} — BRSR FY {fy}")
-st.caption("Values exactly as filed in the XBRL (not yet checked against the PDF). Layout follows SEBI's BRSR format "
-           "and XBRL taxonomy; percentages are shown ×100.")
-t_cov, t_a, t_b, t_c, t_cmp, t_dl = st.tabs(
-    ["Coverage", "Section A · General", "Section B · Management", "Section C · Principles", "Compare companies", "Download data"])
-
-with t_cov:
+if page == "cov":
     c1, c2, c3 = st.columns(3)
     c1.metric("Companies in top 1,000", len(fl))
     c2.metric("XBRL found & parsed", len(ok))
@@ -168,18 +173,7 @@ with t_cov:
                                 "pdf_url": st.column_config.LinkColumn("PDF", display_text="PDF"),
                                 "xbrl_url": st.column_config.LinkColumn("XBRL", display_text="XBRL")})
 
-with t_a:
-    render(fy, pick, "A")
-with t_b:
-    render(fy, pick, "B")
-with t_c:
-    ptabs = st.tabs([f"P{i}" for i in range(1, 10)])
-    for i, pt in enumerate(ptabs, 1):
-        with pt:
-            st.markdown(f"**{GROUP_TITLES[f'P{i}']}**")
-            render(fy, pick, f"P{i}")
-
-with t_cmp:
+if page == "cmp":
     st.caption("One disclosure across all companies.")
     c1, c2 = st.columns([1, 3])
     g = c1.selectbox("Section", list(GROUP_TITLES), format_func=lambda k: GROUP_TITLES[k], key="cmp_g")
@@ -203,7 +197,7 @@ with t_cmp:
     st.write(f"{len(out)} companies reported this value.")
     st.dataframe(out.sort_values("rank"), hide_index=True, use_container_width=True)
 
-with t_dl:
+if page == "dl":
     st.caption("Download values for many companies at once. Values are raw XBRL (percentages as fractions, amounts as filed).")
     c1, c2 = st.columns(2)
     d_fys = c1.multiselect("Financial years", fys(), default=[fy])
