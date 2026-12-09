@@ -116,6 +116,8 @@ def positional(pdf, page):
         t = t[:e.start()] if e else t
         for line in t.splitlines():
             s = re.sub(r"\bN\s*/\s*A\b", "NA", line.strip(), flags=re.I)
+            if re.search(r"\bemployees\s*(?:&|and)\s*workers\W*$", s, re.I) and not re.search(r"paid|format", s, re.I):
+                out["_combined"] = True   # one category for employees and workers together: rows can't be mapped
             if re.search(WRK, s, re.I) and not re.match(r"^\W*(?:permanent|other)", s, re.I):
                 pend = ("Wrk", "Permanent")
                 continue
@@ -138,6 +140,9 @@ def positional(pdf, page):
             if key is None:
                 for gr, lab in GROUP_LABEL.items():
                     lm = re.match(lab, s, re.I)
+                    if lm and 0 < len(numbers(s[lm.end():], keep_years=True)) != 10:
+                        lm = None                 # label with another table's figures (2-column page): not a heading
+                        break
                     if lm:
                         p2 = "Wrk" if re.search(r"\bworkers\b", s, re.I) else "Emp" if re.search(r"\bemployees\b", s, re.I) \
                             else (pend[0] if pend else pre)
@@ -186,11 +191,15 @@ def reconcile(recs, pdf):
     if not pdf or not pages:
         return
     pos = positional(pdf, max(set(pages), key=pages.count))
-    if pos.pop("_repeat", False):
+    why = ("the PDF prints this table more than once (per entity/scope)" if pos.pop("_repeat", False) else None)
+    if pos.pop("_combined", False):
+        why = "the PDF reports employees and workers together in one category, so its rows don't map to the XBRL rows"
+    if why:
+        combined = why.startswith("the PDF reports")
         for r in recs:
-            if r["status"] in FLAGGED:
+            if r["status"] in FLAGGED or (combined and r["status"] == "MATCH"):
                 r.update(status="PDF_UNCONFIRMED", final_value=r["xbrl_value"], note=(r["note"] + "; " if r["note"]
-                         else "") + "the PDF prints this table more than once (per entity/scope); XBRL kept: review")
+                         else "") + why + "; XBRL kept: review")
         return
     # the positional row is the same PDF row as the line parser's if they agree on its Total (either year)
     anchored = {row for row, (vals, _) in pos.items() for j, p in ((0, "CY"), (5, "PY"))
