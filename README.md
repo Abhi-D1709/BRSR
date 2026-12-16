@@ -26,6 +26,7 @@ streamlit run app.py
 | `brsr/nse.py` | NSE BRSR listing API + downloads |
 | `brsr/xbrl.py` | XBRL instance -> facts (concept, dims, CY/PY/PPY, value, unit) |
 | `brsr/taxonomy.py` | SEBI BRSR taxonomy -> `taxonomy/layout.json` (sections, question order, labels, types) |
+| `brsr/export.py` | low-memory downloads: parquet batches -> labelled CSVs streamed into a zip (long, or wide per section); Excel only for small selections |
 | `brsr/view.py` | lays out one company's facts per section/principle (questions + tables, as in the format) |
 | `app.py` | dashboard: Coverage, Section A, Section B, Section C (P1-P9), Compare companies, Download data |
 | `data/` | `universe.csv`, `nse_listing.csv`, `filings_fy*.csv` (status per company), `facts_fy*.parquet` |

@@ -28,4 +28,6 @@ Column axis per table: first of `view.COL_AXES` present (gender, principle, bene
 - FY2024-25 XBRLs use taxonomy 2025-05-31, FY2025-26 use 2026-02-28; the 2026 taxonomy covers ~all older elements.
 - XBRL percentages are fractions (0.6187); the dashboard shows x100. Text values may contain literal "\\n".
 - NSE archive URLs flip between nseindia.com and nseindia.in; `nse.get` tries both.
+- Exports must stream (`brsr/export.py`): a full FY is ~1.75M values; building it in memory (>3 GB) silently killed the app.
+  Facts parquet is sorted by symbol with 50k-row groups so per-company / per-concept filtered reads stay cheap.
 - Old PDF-verification code (pre-Dec-2026) is in git history (commit 99e9ba3) if verification is rebuilt.

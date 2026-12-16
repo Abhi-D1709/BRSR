@@ -113,7 +113,8 @@ def main() -> None:
             status.append({**r, "status": st, "facts": n})
         pd.DataFrame(status).to_csv(os.path.join(DATA, f"filings_fy{fy}.csv"), index=False)
         facts = pd.concat(frames, ignore_index=True)
-        facts.to_parquet(os.path.join(DATA, f"facts_fy{fy}.parquet"), compression="zstd", index=False)
+        facts = facts.sort_values("symbol", kind="stable")  # small row groups by company: cheap filtered reads
+        facts.to_parquet(os.path.join(DATA, f"facts_fy{fy}.parquet"), compression="zstd", index=False, row_group_size=50_000)
         s = pd.DataFrame(status)["status"].value_counts().to_dict()
         print(fy, s, len(facts), "facts")
 
