@@ -25,3 +25,16 @@ TRIDENT,ok,47,2,47,18,109,110.8,fast,,43
 IFCI,ok,39,2,32,13,120,110.2,fast,,31
 APTUS,ok,43,2,42,21,125,122.2,fast,,29
 CLEAN,ok,43,1,43,20,133,149.3,fast,,43
+TITAN,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500114_03072026141930.pdf: HTTP 404
+DEVYANI,scanned,46,,,0,0,0,fast,
+NIVABUPA,ok,60,2,53,13,112,81.8,fast,,27
+AAVAS,ok,57,2,56,22,152,124.2,fast,,43
+NUVOCO,ok,27,2,26,17,125,125.6,fast,,28
+JMFINANCIL,ok,62,2,58,18,109,114.7,fast,,36
+MAPMYINDIA,ok,25,2,25,12,113,114.6,fast,,29
+SAPPHIRE,ok,41,2,38,23,114,174.2,fast,,32
+RELINFRA,ok,33,2,32,19,112,114.2,fast,,33
+GNFC,ok,46,2,46,27,145,184.7,fast,,52
+TEXRAIL,ok,31,2,31,16,133,97.0,fast,,34
+HEG,ok,55,1,54,22,131,109.0,fast,,40
+TCI,ok,34,1,34,14,118,67.5,fast,,36
