@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+ADANIENT,ok,52,2,46,16,103,81.0,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/nishant_joshi_adani_com_18062025225251_AELIntimationforsubmissionofBRSR.pdf
+NESTLEIND,ok,75,1,75,22,150,93.5,fast,,53,brsr,https://nsearchives.nseindia.in/corporate/NESTLEIND1_27062025152549_Nestle_India_BRSR.pdf
+TRENT,ok,49,3,43,21,129,94.6,fast,,30,brsr,https://nsearchives.nseindia.in/corporate/TRENT_11062025215346_BRSR_FY_2024-25.pdf
+RECLTD,ok,54,2,54,21,131,114.6,fast,,57,brsr,https://nsearchives.nseindia.in/corporate/RECLTD_01082025234706_Signed_IntimationBRSR_010825.pdf
+HEROMOTOCO,ok,34,4,33,18,136,97.1,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/HEROMOTO_12072025142933_StxintimationBRSR.pdf
+INDHOTEL,ok,45,1,45,17,120,79.9,fast,,44,brsr,https://nsearchives.nseindia.in/corporate/rashna_master_tajhotels_com_13062025124150_BRSR202425.pdf
+NAUKRI,ok,42,2,38,19,106,94.7,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/NAUKRI2_01082025192257_IEIL_BRSR.pdf
+MUTHOOTFIN,ok,41,2,41,17,104,83.6,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/MUTHOOTFIN_08082025205313_BRSR__Annual_Report_merged_SD.pdf
+ASTRAL,ok,38,2,35,18,134,100.9,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/ASTRAL_02082025143233_BRSR.pdf
+SUNDARMFIN,ok,47,1,46,23,145,107.2,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/SUNDARMFIN_27062025200618_BRSR_PDF.pdf
+UNOMINDA,ok,70,3,70,30,123,110.8,fast,,48,brsr,https://nsearchives.nseindia.in/corporate/MINDAIND1_14072025151936_BRSR.pdf
+3MINDIA,ok,44,2,44,17,119,78.7,fast,,46,brsr,https://nsearchives.nseindia.in/corporate/3MINDIALTD_05082025104652_3MINDIABRSRPDF.pdf

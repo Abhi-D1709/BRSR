@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+LICI,ok,103,54,97,19,97,94.8,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/LIC_BOARD_30072025182416_Disclosure_BRSR.pdf
+ADANIGREEN,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/ADANIGREEN_17022026154919_BRSRFY202425.pdf
+JSWSTEEL,ok,18,2,18,15,156,145.7,fast,,44,brsr,https://nsearchives.nseindia.in/corporate/jessydenny_04072025105546_BRSR.pdf
+TATAPOWER,ok,53,3,44,24,139,121.8,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/VPTPCL_11062025203843_BRSR.pdf
+TATACONSUM,ok,60,1,2,2,12,7.4,fast,,9,brsr,https://nsearchives.nseindia.in/corporate/Sukhvinder_27062025163639_BRSR.pdf
+SHRIRAMFIN,ok,49,2,49,19,144,149.0,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/Mathew_24062025173114_NSEBSE24062025BRSR.pdf
+MOTHERSON,ok,35,2,35,23,183,160.4,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/MOTHERSON_06082025000629_BRSR.pdf
+SBICARD,ok,46,2,42,23,126,109.8,fast,,46,brsr,https://nsearchives.nseindia.in/corporate/SBICARDS_31072025204046_SEFilingBRSRJuly2025.pdf
+MRF,ok,36,3,33,19,105,94.2,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/MRF_14072025170908_BRSRFINAL.pdf
+THERMAX,ok,46,2,46,18,115,92.6,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/THERMAXNSE_05072025160145_SEIntimationBRSR2024-25.pdf
+AWL,ok,38,2,35,14,97,69.9,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/AWL_27062025182112_BRSR_FY25.pdf
+AIAENG,ok,66,3,66,23,119,98.6,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/AIAENG_21082025152230_SubmissionofBRSR.pdf
+LICHSGFIN,ok,51,2,51,17,108,62.6,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/LICHSGFIN_05082025194123_BRSR_FY2024_25.pdf
