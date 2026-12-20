@@ -3,6 +3,8 @@
 Downloads the BRSR **XBRL** filings of the companies that must file BRSR (top 1,000 NSE companies by market cap)
 and shows them in the SEBI BRSR format. PDF verification comes later.
 
+Developers / AI agents: start with `CLAUDE.md`, then `HANDOVER.md` and `ARCHITECTURE.md`.
+
 ## Who must file (per FY)
 | BRSR FY | Ranking used (NSE file) |
 |---|---|
