@@ -35,3 +35,15 @@ SAMMAANCAP,ok,44,1,44,8,91,66.6,fast,,24
 SHAKTIPUMP,ok,45,2,45,22,131,125.6,fast,,37
 MAXESTATES,ok,218,95,118,14,130,133.3,fast,,38
 MEDPLUS,ok,35,2,34,23,133,166.8,fast,,26
+AUBANK,scanned,0,,,0,0,0,fast,,
+GMDCLTD,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532181_05092026152213.pdf: HTTP 404,
+JKPAPER,scanned,0,,,0,0,0,fast,,
+VMART,ok,23,2,23,12,138,171.7,fast,,36
+ARVINDFASN,ok,33,2,32,18,121,112.2,fast,,32
+BLACKBUCK,ok,27,2,27,9,96,76.8,fast,,24
+PRIVISCL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_530117_10072026145532.pdf: HTTP 404,
+SHAREINDIA,ok,39,1,39,1,0,22.6,fast,,6
+ENTERO,ok,24,2,24,19,86,130.3,fast,,32
+KIRLOSIND,ok,43,2,39,19,122,119.6,fast,,33
+SKIPPER,ok,59,1,59,21,135,127.2,fast,,52
+YATHARTH,ok,34,3,33,16,117,125.5,fast,,31
