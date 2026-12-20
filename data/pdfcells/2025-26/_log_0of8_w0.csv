@@ -51,3 +51,12 @@ BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRS
 AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539177_05092026144410.pdf: HTTP 404,
 BEL,ok,218,92,113,15,150,157.9,fast,,48,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30214_BEL_2025_2026_A_16199415_05082026205636.pdf
 AIIL,ok,393,120,130,8,31,31.0,fast,,17,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_31505_AIIL_2025_2026_A_7513500_05092026144745.pdf
+BANKBARODA,no_brsr_section,484,,,0,0,0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29293_BANKBARODA_2025_2026_A_13264438_29052026181017.pdf
+ESABINDIA,ok,34,1,34,22,143,74.6,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/BRSR_500133_29072026193549.pdf
+VSTIND,ok,52,2,51,8,108,43.6,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/BRSR_509966_07072026154949.pdf
+EXICOM,ok,34,2,33,22,143,91.1,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/EXICOM_26082026213659_BRSR-signed.pdf
+BFUTILITIE,ok,233,83,106,14,89,62.5,fast,,26,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_32245_BFUTILITIE_2025_2026_A_5510372_04112026172734.pdf
+RPEL,ok,38,2,38,17,125,61.1,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/RPEL2009_05062026143856_BSE_notice_BRSR.pdf
+VINDHYATEL,ok,261,60,112,32,173,88.8,fast,,50,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29708_VINDHYATEL_2025_2026_A_6733878_10072026155841.pdf
+XPROINDIA,ok,25,2,25,15,121,58.2,fast,,27,brsr,https://nsearchives.nseindia.in/corporate/XPROINDIASKD_23062026160028_BRSR_2026_Signed.pdf
+PRECAM,ok,47,2,43,10,113,47.7,fast,,28,brsr,https://nsearchives.nseindia.in/corporate/BRSR_539636_08072026211531.pdf
