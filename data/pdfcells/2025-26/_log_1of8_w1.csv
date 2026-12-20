@@ -1,4 +1,4 @@
-symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
 TITAN,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500114_03072026141930.pdf: HTTP 404
 IRFC,ok,49,1,49,18,130,167.2,fast,,44
 GAIL,ok,64,2,61,17,149,123.6,fast,,64

@@ -1,4 +1,4 @@
-symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
 SUNPHARMA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_524715_06072026192034.pdf: HTTP 404
 WIPRO,ok,55,2,46,25,96,121.6,fast,,39
 VEDL,ok,31,29,31,3,4,8.9,fast,,10

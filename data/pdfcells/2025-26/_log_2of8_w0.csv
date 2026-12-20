@@ -1,4 +1,4 @@
-symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
 HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404
 M&M,ok,53,2,49,26,150,145.6,fast,,51
 ADANIPOWER,ok,34,9,33,19,139,159.4,fast,,41

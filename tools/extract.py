@@ -13,6 +13,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+# Fixed log schema: every _log_*.csv row is written with exactly these columns, so the header never depends on which row came first.
+LOG_COLS = ["symbol", "status", "pages_total", "page_start", "page_end", "pages_docling", "n_tables", "seconds", "mode",
+            "error", "parquet_kb"]
+
 
 def work(jobs, a, logf):
     from brsr import pdf
@@ -38,7 +42,7 @@ def work(jobs, a, logf):
         except Exception as e:
             log.update(status="error", error=f"{type(e).__name__}: {e}"[:200])
         print(log, flush=True)
-        pd.DataFrame([log]).to_csv(logf, mode="a", header=not logf.exists(), index=False)
+        pd.DataFrame([log]).reindex(columns=LOG_COLS).to_csv(logf, mode="a", header=not logf.exists(), index=False)
 
 
 def main():
