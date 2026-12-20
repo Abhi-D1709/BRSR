@@ -25,3 +25,8 @@ BLUEDART,ok,69,4,5,1,6,4.0,fast,,7
 CREDITACC,ok,19,3,4,2,25,50.6,fast,,12
 DCMSHRIRAM,ok,43,2,35,24,173,123.2,fast,,48
 NEULANDLAB,ok,47,2,43,17,95,68.7,fast,,33
+BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500049_07082026142426.pdf: HTTP 404
+AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539177_05092026144410.pdf: HTTP 404
+PGEL,ok,40,1,40,19,119,95.2,fast,,33
+RPOWER,ok,32,2,32,17,114,76.5,fast,,30
+PRAJIND,ok,38,2,38,17,128,80.3,fast,,36

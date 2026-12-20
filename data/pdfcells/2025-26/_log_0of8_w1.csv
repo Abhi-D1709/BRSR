@@ -23,3 +23,15 @@ CONCORDBIO,ok,32,2,32,17,99,88.7,fast,,30
 RRKABEL,ok,41,1,41,19,102,80.4,fast,,40
 JAIBALAJI,ok,33,1,33,15,93,80.8,fast,,32
 VENTIVE,ok,27,2,23,14,145,80.5,fast,,46
+BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404
+KAJARIACER,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500233_21082026132702.pdf: HTTP 404
+SAILIFE,ok,88,3,69,32,182,186.9,fast,,77
+ECLERX,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532927_17082026175656.pdf: HTTP 404
+MMTC,ok,26,2,26,0,31,29.0,fast,,43
+GENUSPOWER,ok,37,2,36,14,111,62.7,fast,,33
+USHAMART,ok,49,1,49,22,127,67.6,fast,,48
+INOXINDIA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_544046_01062026165152.pdf: HTTP 404
+PURVA,ok,61,1,60,19,131,61.4,fast,,40
+ROUTE,ok,36,1,36,17,113,54.5,fast,,27
+POWERMECH,ok,30,2,3,2,12,7.3,fast,,8
+BBOX,ok,66,2,65,22,123,65.1,fast,,34
