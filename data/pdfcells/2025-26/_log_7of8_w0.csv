@@ -51,3 +51,16 @@ AGI,ok,45,3,45,24,122,115.8,fast,,37
 INOXGREEN,ok,36,2,3,2,12,11.1,fast,,8
 ANUP,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542460_31072026212832.pdf: HTTP 404
 VRLLOG,ok,40,2,39,17,130,83.1,fast,,38
+INDIGO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539448_28072026151547.pdf: HTTP 404,
+SUZLON,scanned,0,,,0,0,0,fast,,
+TEGA,no_brsr_section,295,,,0,0,0,fast,,
+ANUP,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542460_31072026212832.pdf: HTTP 404,
+NOCIL,ok,73,3,71,31,128,116.4,fast,,47
+PARAS,ok,36,3,36,19,141,108.8,fast,,37
+BHAGCHEM,ok,31,2,31,16,117,85.3,fast,,27
+JTLIND,ok,43,2,43,17,131,99.0,fast,,33
+INDIAGLYCO,ok,29,2,29,17,136,104.6,fast,,39
+HGS,ok,31,1,31,10,55,53.4,fast,,17
+CARERATING,ok,41,2,40,18,124,58.0,fast,,28
+TIRUMALCHM,ok,43,1,43,20,140,83.4,fast,,38
+FLAIR,ok,34,2,34,17,135,66.8,fast,,30

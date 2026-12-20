@@ -47,3 +47,15 @@ GOCOLORS,ok,38,3,4,2,14,11.0,fast,,9
 TI,ok,28,1,28,1,0,11.1,fast,,6
 MTARTECH,ok,46,7,42,19,135,83.0,fast,,32
 VAIBHAVGBL,ok,26,2,26,12,89,44.6,fast,,27
+OFSS,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532466_25062026191115.pdf: HTTP 404,
+HFCL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500183_05092026164926.pdf: HTTP 404,
+BORORENEW,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/null: HTTP 404,
+ADVENZYMES,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_540025_08072026165524.pdf: HTTP 404,
+THYROCARE,ok,37,1,35,19,133,105.4,fast,,30
+SUNCLAY,ok,34,2,33,14,115,64.9,fast,,32
+PFOCUS,ok,26,2,26,14,92,62.8,fast,,24
+GOKULAGRO,ok,35,1,35,18,112,108.9,fast,,30
+POLYPLEX,ok,34,1,34,1,1,12.7,fast,,6
+BEPL,ok,43,2,43,24,129,124.2,fast,,31
+DPABHUSHAN,ok,38,2,37,8,87,49.2,fast,,24
+GEOJITFSL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532285_02072026184731.pdf: HTTP 404,
