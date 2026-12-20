@@ -11,3 +11,15 @@ THERMAX,ok,47,2,47,20,132,105.0,fast,,44
 PETRONET,ok,74,69,70,2,0,2.5,fast,,7
 LLOYDSME,ok,37,2,3,2,0,4.3,fast,,5
 BIOCON,ok,558,424,490,25,215,152.8,fast,,58
+BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404
+BLUESTARCO,ok,53,2,53,25,135,110.0,fast,,43
+KAYNES,ok,43,2,43,16,122,92.7,fast,,36
+BANDHANBNK,ok,46,1,46,25,136,121.0,fast,,41
+ZFCVINDIA,ok,45,2,42,20,135,111.6,fast,,41
+AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539177_05092026144410.pdf: HTTP 404
+KANSAINER,ok,40,2,39,19,125,93.9,fast,,37
+KAJARIACER,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500233_21082026132702.pdf: HTTP 404
+CONCORDBIO,ok,32,2,32,17,99,88.7,fast,,30
+RRKABEL,ok,41,1,41,19,102,80.4,fast,,40
+JAIBALAJI,ok,33,1,33,15,93,80.8,fast,,32
+VENTIVE,ok,27,2,23,14,145,80.5,fast,,46

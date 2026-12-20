@@ -12,3 +12,16 @@ POWERINDIA,ok,60,2,54,24,138,109.1,fast,,45
 SJVN,ok,36,2,33,20,141,100.9,fast,,39
 FORTIS,ok,54,1,54,23,139,77.5,fast,,48
 LTF,ok,38,2,38,14,137,90.3,fast,,49
+BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500049_07082026142426.pdf: HTTP 404
+INDUSINDBK,ok,41,1,41,22,130,125.6,fast,,37
+M&MFIN,ok,55,2,55,23,147,110.5,fast,,40
+GODIGIT,ok,123,63,84,15,135,109.2,fast,,35
+POONAWALLA,ok,51,2,47,20,126,85.4,fast,,40
+SUMICHEM,ok,37,1,32,19,134,87.8,fast,,30
+RATNAMANI,ok,50,50,50,0,1,1.1,fast,,6
+ATUL,ok,35,1,35,17,99,73.2,fast,,26
+ASTERDM,ok,38,4,5,2,14,10.1,fast,,10
+BLUEDART,ok,69,4,5,1,6,4.0,fast,,7
+CREDITACC,ok,19,3,4,2,25,50.6,fast,,12
+DCMSHRIRAM,ok,43,2,35,24,173,123.2,fast,,48
+NEULANDLAB,ok,47,2,43,17,95,68.7,fast,,33
