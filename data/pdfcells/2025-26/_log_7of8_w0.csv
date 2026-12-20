@@ -12,3 +12,16 @@ LTTS,ok,437,225,265,17,124,95.6,fast,,36
 COROMANDEL,ok,20,2,20,16,160,146.1,fast,,42
 ACC,ok,67,2,67,17,136,88.5,fast,,43
 TATATECH,ok,25,2,23,21,143,122.5,fast,,36
+INDIGO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539448_28072026151547.pdf: HTTP 404
+SUZLON,scanned,0,,,0,0,0,fast,
+NLCINDIA,ok,23,2,21,14,130,139.0,fast,,45
+STARHEALTH,ok,51,2,50,19,107,85.5,fast,,33
+HINDCOPPER,ok,58,3,49,12,123,62.6,fast,,41
+JYOTICNC,ok,43,2,33,19,112,82.3,fast,,31
+KEC,ok,28,2,26,16,139,103.5,fast,,42
+FSL,ok,55,2,55,21,140,123.2,fast,,52
+KPIL,ok,30,2,27,13,142,123.4,fast,,44
+HFCL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500183_05092026164926.pdf: HTTP 404
+SONATSOFTW,ok,42,1,42,20,129,96.9,fast,,31
+RKFORGE,ok,45,3,40,18,112,59.1,fast,,44
+TTML,ok,42,2,35,21,128,71.2,fast,,33
