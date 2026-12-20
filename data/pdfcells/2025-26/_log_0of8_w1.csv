@@ -49,3 +49,15 @@ UEL,ok,31,2,31,14,127,48.1,fast,,25
 HCG,ok,36,3,35,17,117,74.9,fast,,31
 NPST,ok,47,2,46,13,101,54.7,fast,,26
 KSCL,ok,37,2,37,9,107,48.2,fast,,27
+BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404,
+KAJARIACER,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500233_21082026132702.pdf: HTTP 404,
+INOXINDIA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_544046_01062026165152.pdf: HTTP 404,
+MAHLIFE,ok,509,297,342,21,111,72.8,fast,,43
+TIIL,ok,80,1,80,24,139,74.8,fast,,42
+LLOYDSENT,ok,32,2,32,17,107,73.6,fast,,21
+EIEL,ok,50,3,49,20,124,62.8,fast,,30
+BHARATRAS,ok,36,1,36,10,107,37.6,fast,,29
+PITTIENG,ok,24,2,24,16,104,56.3,fast,,28
+JAYNECOIND,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_522285_20082026113347.pdf: HTTP 404,
+SUNFLAG,ok,28,1,28,17,125,55.2,fast,,44
+KRN,ok,31,1,31,20,103,94.5,fast,,16
