@@ -11,3 +11,15 @@ IREDA,ok,58,1,58,1,105,43.0,fast,,78
 UBL,ok,37,6,36,20,140,88.4,fast,,40
 COFORGE,ok,34,2,33,10,134,112.5,fast,,48
 HONAUT,ok,37,2,34,16,110,67.1,fast,,32
+HINDALCO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500440_15072026131758.pdf: HTTP 404
+GVT&D,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_522275_14082026123221.pdf: HTTP 404
+AJANTPHARM,ok,140,41,42,2,26,28.3,fast,,12
+ABFRL,ok,17,2,12,10,48,46.6,fast,,19
+MSUMI,ok,50,2,50,20,134,100.2,fast,,36
+TIMKEN,ok,32,2,31,14,133,75.8,fast,,38
+HATSUN,ok,29,27,28,2,2,2.7,fast,,7
+TRITURBINE,ok,45,2,41,17,111,80.0,fast,,33
+FINCABLES,ok,56,2,53,26,140,109.6,fast,,37
+SCHNEIDER,ok,73,3,73,9,80,47.9,fast,,27
+FINPIPE,ok,48,2,43,24,148,120.6,fast,,41
+BBTC,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_501425_18072026113544.pdf: HTTP 404
