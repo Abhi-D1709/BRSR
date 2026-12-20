@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+ICICIBANK,ok,459,410,457,21,117,152.7,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/ICICI2022_05082025202810_NSEBSEAnnualReport05082025.pdf
+TATAMOTORS,ok,61,58,59,1,2,4.2,fast,,7,brsr,https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_19062025141650_NSEBSELETTERBRSR.pdf
+JIOFIN,ok,45,3,40,12,109,132.0,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/JIOFIN_05082025132019_BRSR.pdf
+HDFCLIFE,ok,42,2,41,22,101,116.9,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/PRASAD_07072025171031_BRSR.pdf
+IOB,ok,82,2,74,13,84,104.8,fast,,53,brsr,https://nsearchives.nseindia.in/corporate/IOB_19062025130224_BRSR2425.pdf
+BAJAJHLDNG,ok,24,2,23,13,66,67.4,fast,,22,brsr,https://nsearchives.nseindia.in/corporate/BAJAJHLDNG_14072025221705_Signed_BRSR_Final.pdf
+MCDOWELL-N,ok,55,1,55,18,129,119.3,fast,,48,brsr,https://nsearchives.nseindia.in/corporate/MCDOWELL_06082025142128_SEIntimationBRSR_F.pdf
+BERGEPAINT,ok,54,2,49,27,157,165.5,fast,,45,brsr,https://nsearchives.nseindia.in/corporate/PAINTBERGE_21072025200428_BRSRfinalletter210725.pdf
+LTTS,ok,38,1,37,17,128,143.1,fast,,39,brsr,https://nsearchives.nseindia.in/corporate/LTTS_23052025220125_BRSR_Extract.pdf
+CENTRALBK,ok,37,2,32,8,83,80.1,fast,,25,brsr,https://nsearchives.nseindia.in/corporate/CENTRALBK_07072025191101_Final_SE_BRSR.pdf
+BALKRISIND,ok,43,2,36,19,131,176.0,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/BALKRISIND_04072025192357_BRSRnewfsigned.pdf
+MAZDOCK,ok,64,3,52,27,143,133.6,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/MAZDOCK_28082025231227_SE_Disclosure_BRSR.pdf
+HONAUT,ok,34,2,30,15,116,126.9,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/HONAUT_12062025180132_SEBRSR2425.pdf

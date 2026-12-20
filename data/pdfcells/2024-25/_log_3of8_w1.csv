@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+BAJFINANCE,ok,62,2,62,11,115,112.0,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/BAJFINANCE_02072025000329_SE_BRSR_Upload.pdf
+COALINDIA,ok,57,2,45,22,151,154.8,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/COALINDIA_04082025110405_BRSR2425.pdf
+GRASIM,ok,49,1,49,25,132,168.8,fast,,49,brsr,https://nsearchives.nseindia.in/corporate/GRASIM_21072025201038_SEIntimationBRSR.pdf
+AMBUJACEM,ok,48,2,44,16,102,109.4,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/AMBUJACEM_13062025164719_BRSR.pdf
+ATGL,ok,29,2,22,14,138,138.3,fast,,39,brsr,https://nsearchives.nseindia.in/corporate/ATGL2024_22062025171836_ATGL_BRSR_2024-25.pdf
+IDBI,ok,661,271,325,25,136,168.3,fast,,47,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_26606_IDBI_2024_2025_A_25062025133458.pdf
+SRF,ok,43,2,43,21,102,124.3,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/ekta_maheshwari_18062025092419_CombinedBRSRF.pdf
+AUROPHARMA,ok,41,2,40,21,154,170.0,fast,,40,brsr,https://nsearchives.nseindia.in/corporate/AUROPHARMA_14082025154837_LtrToSEsBRSR1482025.pdf
+LINDEINDIA,ok,42,1,42,18,106,108.8,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/LINDEINDIA1_12082025174254_Linde_India_BRSR_FY_2024-25.pdf
+SJVN,ok,37,2,36,27,98,269.7,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/SJVN_01092025180248_brsr.pdf
+KPITTECH,ok,61,2,57,21,124,98.4,fast,,39,brsr,https://nsearchives.nseindia.in/corporate/KPITTECH_11072025105357_KPITBRSR2425_Signed.pdf
+DALBHARAT,ok,38,2,33,27,155,139.7,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/DALBHARAT_25062025175835_Finalbrsr2025signed.pdf
