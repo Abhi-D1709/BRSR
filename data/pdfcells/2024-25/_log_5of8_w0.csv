@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+SBIN,ok,152,96,134,24,168,178.7,fast,,55,brsr,https://nsearchives.nseindia.in/corporate/SBIN_26062025191305_mergedDSC.pdf
+AXISBANK,ok,48,2,47,25,151,121.3,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/AXISBANK1_27062025105124_SEBRSRSignedFinal.pdf
+DLF,ok,61,1,56,11,117,78.3,fast,,48,brsr,https://nsearchives.nseindia.in/corporate/DLF_13072025094510_BRSR_Report.pdf
+PFC,ok,256,59,76,14,149,122.5,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/PFC2023_07082025165802_Intimation06082025_SIGNED.pdf
+EICHERMOT,ok,40,2,35,23,132,109.8,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/EICHERMOT_28072025190434_EMLIR25BRSRFinal28072025Signed.pdf
+APOLLOHOSP,ok,48,2,41,19,118,91.5,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/APOLLOHOSP_07082025190409_brsr_2025.pdf
+MAXHEALTH,ok,33,3,31,17,144,124.8,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/MAXHEALTH_05072025101359_SE_Intimation_BRSR.pdf
+TORNTPOWER,ok,49,1,49,16,89,60.3,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/TORNTPOWER_10072025192825_BRSR.pdf
+TATACOMM,ok,71,2,51,26,139,81.5,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/TATACOMM_16062025223319_18197B.pdf
+POLICYBZR,ok,48,5,43,18,84,48.6,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/POLICYBZR_09092025204636_SubmissionofrevisedBRSR09092025.pdf
+MAHABANK,ok,59,3,59,17,66,62.2,fast,,45,brsr,https://nsearchives.nseindia.in/corporate/MAHABANK_08062025202100_LettertoSE_BRSR_202425.pdf
+GUJGASLTD,ok,54,2,54,30,143,96.8,fast,,64,brsr,https://nsearchives.nseindia.in/corporate/GUJGASLTD_31082025112812_1483SECBRSR2425.pdf
+FLUOROCHEM,ok,46,2,46,19,136,81.4,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/FLUOROCHEM_04092025184026_BRSR.pdf

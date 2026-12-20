@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+MARUTI,ok,43,2,38,22,136,115.5,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/MARUTIASHISH_05082025211748_STXintimation_BRSR_2025.pdf
+BAJAJ-AUTO,ok,45,3,37,22,117,112.7,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_12072025203722_BRSR_2025.pdf
+BEL,ok,41,2,37,18,127,90.6,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/BEL_06082025173321_Letter_BRSR_Signed.pdf
+CIPLA,ok,22,2,22,18,62,62.1,fast,,24,brsr,https://nsearchives.nseindia.in/corporate/CIPLA_19062025212416_BRSRFY25SEIntimation_signed.pdf
+CHOLAFIN,ok,40,2,39,5,91,38.3,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/lakshmits_09072025215619_SE_Intimation_BRSR_FY2025.pdf
+JINDALSTEL,ok,35,2,28,14,132,112.9,fast,,54,brsr,https://nsearchives.nseindia.in/corporate/JINDALSTEL_08082025223801_3b261af5-9c65-4d86-9ea8-96bd540b0525.pdf
+COLPAL,ok,42,1,42,2,87,33.7,fast,,55,brsr,https://nsearchives.nseindia.in/corporate/CPIL_26062025171902_SE_Intimation_-_BRSR_2025__1_.pdf
+BANKINDIA,ok,62,2,49,17,80,105.7,fast,,45,brsr,https://nsearchives.nseindia.in/corporate/BANKINDIA2_11062025175035_BRSR24-25.pdf
+CONCOR,ok,65,1,64,17,105,85.5,fast,,55,brsr,https://nsearchives.nseindia.in/corporate/CONCOR_02092025123057_BRSR-2024-25.pdf
+ACC,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/ACC_1_13062025170440_ACC_BRSR_2025.pdf
+PSB,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/PSB_14072025155202_bsense14072025brsr.pdf
+MEDANTA,ok,44,2,42,19,124,94.7,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/MEDANTA21_25082025190325_GHLBRSRINTIMATION25AUG2025FINALSIGNED.pdf
