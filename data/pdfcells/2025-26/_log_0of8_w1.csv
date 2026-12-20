@@ -37,3 +37,15 @@ POWERMECH,ok,30,2,3,2,12,7.3,fast,,8
 BBOX,ok,66,2,65,22,123,65.1,fast,,34
 BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404
 KAJARIACER,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500233_21082026132702.pdf: HTTP 404
+BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404
+KAJARIACER,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500233_21082026132702.pdf: HTTP 404
+JSWHL,ok,25,2,23,5,97,53.5,fast,,25
+LEMONTREE,ok,54,2,54,22,135,73.8,fast,,39
+MAHSEAMLES,ok,24,2,24,15,97,48.9,fast,,24
+MOIL,ok,53,3,52,19,125,71.6,fast,,33
+HCC,ok,33,2,32,13,115,47.1,fast,,27
+SHARDAMOTR,ok,40,2,40,19,134,80.7,fast,,36
+UEL,ok,31,2,31,14,127,48.1,fast,,25
+HCG,ok,36,3,35,17,117,74.9,fast,,31
+NPST,ok,47,2,46,13,101,54.7,fast,,26
+KSCL,ok,37,2,37,9,107,48.2,fast,,27
