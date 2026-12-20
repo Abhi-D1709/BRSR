@@ -47,3 +47,15 @@ IXIGO,ok,31,2,3,2,14,10.0,fast,,9
 SHARDACROP,ok,35,1,35,19,83,99.2,fast,,21
 OPTIEMUS,ok,43,2,42,17,141,100.8,fast,,29
 GANECOS,ok,41,2,41,15,99,79.7,fast,,31
+FLUOROCHEM,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542812_27082026183120.pdf: HTTP 404,
+GRAPHITE,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_509488_08072026163416.pdf: HTTP 404,
+HARSHA,ok,104,3,103,19,137,114.0,fast,,44
+UFLEX,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500148_04072026191936.pdf: HTTP 404,
+FEDFINA,ok,42,2,41,8,121,72.4,fast,,31
+GUFICBIO,ok,39,3,38,16,109,94.1,fast,,37
+VSTTILLERS,ok,34,2,34,17,116,106.5,fast,,31
+MUTHOOTMF,ok,39,2,38,23,137,130.0,fast,,31
+HATHWAY,ok,51,3,48,15,119,81.6,fast,,30
+NAVNETEDUL,ok,188,67,90,16,152,133.5,fast,,44
+DCAL,ok,31,2,31,19,117,118.6,fast,,36
+GENESYS,ok,27,2,27,13,102,75.0,fast,,28
