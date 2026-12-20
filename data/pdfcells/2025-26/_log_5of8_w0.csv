@@ -25,3 +25,16 @@ WELCORP,ok,25,2,23,18,122,117.7,fast,,41
 KARURVYSYA,ok,75,6,7,2,4,7.6,fast,,8
 ZENSARTECH,ok,60,2,49,21,148,115.6,fast,,44
 MGL,ok,55,2,49,23,120,125.3,fast,,41
+SUNPHARMA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_524715_06072026192034.pdf: HTTP 404
+ACMESOLAR,ok,49,2,45,25,148,174.8,fast,,27
+GRAVITA,ok,35,2,31,12,96,75.6,fast,,35
+OLECTRA,ok,31,2,30,18,105,99.5,fast,,34
+VOLTAMP,ok,43,4,43,8,87,62.6,fast,,31
+GMDCLTD,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532181_05092026152213.pdf: HTTP 404
+HAPPYFORGE,ok,37,2,37,19,136,135.8,fast,,38
+RCF,ok,81,2,75,14,118,88.8,fast,,46
+PNGJL,ok,28,2,28,15,111,109.9,fast,,27
+KNRCON,ok,32,2,32,17,112,96.0,fast,,28
+SENCO,ok,53,3,51,26,130,116.1,fast,,43
+EQUITASBNK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_543243_10082026153630.pdf: HTTP 404
+GMRP&UI,ok,37,2,37,16,121,106.0,fast,,35
