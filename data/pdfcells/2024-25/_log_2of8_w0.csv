@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+HDFCBANK,ok,56,1,56,3,2,39.9,fast,,7,brsr,https://nsearchives.nseindia.in/corporate/HDFCBANK_14072025080813_BRSR.pdf
+ONGC,ok,55,2,52,27,157,180.0,fast,,56,brsr,https://nsearchives.nseindia.in/corporate/ONGC_07082025211320_coverbrsrsigned.pdf
+IOC,ok,58,3,52,24,143,168.6,fast,,49,brsr,https://nsearchives.nseindia.in/corporate/IOC_07082025163501_66_AGM_24_25_Cover_letter_and_BRSR_SEs.pdf
+BANKBARODA,ok,187,106,179,21,144,128.2,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/BANKBARODA_29052025215012_SEBRSR2025.pdf
+ADANIENSOL,ok,60,1,60,20,122,125.8,fast,,48,brsr,https://nsearchives.nseindia.in/corporate/ADANITRANS_08072025191234_BRSR.pdf
+MANKIND,ok,60,3,60,16,121,110.0,fast,,46,brsr,https://nsearchives.nseindia.in/corporate/MANKIND4_15072025190737_BRSR_SD.pdf
+CGPOWER,ok,49,3,49,22,115,124.5,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/CGPOWER_03072025103749_Disclosure_BRSR_2024_25.pdf
+HINDPETRO,ok,72,2,63,27,144,142.9,fast,,63,brsr,https://nsearchives.nseindia.in/corporate/HINDPETRO1_28072025211142_BRSR.pdf
+PIIND,ok,57,2,55,24,153,135.2,fast,,52,brsr,https://nsearchives.nseindia.in/corporate/PIIND_21072025195914_BRSR_2025_signed.pdf
+BHARATFORG,ok,24,2,24,13,113,113.9,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/ANILSHINDE_15072025144157_SEIntimation_BRSR_Combined.pdf
+MPHASIS,ok,53,3,47,17,109,106.8,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/MPHASIS_01072025191435_SubmissionofBRSR2025.pdf
+AUBANK,ok,364,199,242,16,102,95.1,fast,,30,brsr,https://nsearchives.nseindia.in/corporate/AUBANK_16072025204305_Annual_Report_Disclosure.pdf
+UPL,ok,42,2,42,19,114,81.2,fast,,40,brsr,https://nsearchives.nseindia.in/corporate/UPL_03072025175450_BRSRintimation.pdf

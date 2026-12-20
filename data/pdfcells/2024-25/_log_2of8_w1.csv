@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+LT,ok,58,1,51,24,112,136.7,fast,,52,brsr,https://nsearchives.nseindia.in/corporate/PAM_26052025132508_BRSRFinal.pdf
+ASIANPAINT,ok,52,2,43,20,121,124.7,fast,,48,brsr,https://nsearchives.nseindia.in/corporate/ASIANPAINT_24062025100951_BRSRIntimation03062025signed.pdf
+PIDILITIND,ok,44,1,44,20,128,128.1,fast,,49,brsr,https://nsearchives.nseindia.in/corporate/Nisha_11072025162512_BRSR2024-2025.pdf
+TECHM,ok,43,2,38,18,100,100.0,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/Apekshakhemka_23062025234552_StockExchangeIntimationBRSR_S.pdf
+ZYDUSLIFE,ok,44,1,44,14,114,90.4,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/Cadilahc_16072025162913_SubmissionofBRSR_2024_25.pdf
+ICICIPRULI,ok,50,1,49,28,119,123.8,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/ICICIPRULI_20062025125244_BRSR_FY2025.pdf
+OFSS,ok,25,2,23,13,74,92.5,fast,,26,brsr,https://nsearchives.nseindia.in/corporate/OFSS_27062025192716_OFSSLettertoSEBRSR2025.pdf
+GODREJPROP,ok,23,2,22,13,138,169.9,fast,,51,brsr,https://nsearchives.nseindia.in/corporate/GODREJPROP_04072025183109_SEIntimationBRSR.pdf
+SUZLON,ok,64,1,64,23,127,125.4,fast,,51,brsr,https://nsearchives.nseindia.in/corporate/SUZLON1_29082025214547_Business_Responsibility_and_Sustainability_Report.pdf
+PATANJALI,ok,33,2,31,24,109,129.7,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/RUCHI_04092025185848_LetterBRSR.pdf
+SONACOMS,ok,45,2,45,15,140,106.7,fast,,44,brsr,https://nsearchives.nseindia.in/corporate/SONACOMS_01072025142955_BRSR.pdf
+VOLTAS,ok,49,2,49,23,142,133.1,fast,,39,brsr,https://nsearchives.nseindia.in/corporate/VOLTAS_RB_18062025170206_SE_Intimation_BRSR_signed.pdf
