@@ -23,3 +23,15 @@ FINCABLES,ok,56,2,53,26,140,109.6,fast,,37
 SCHNEIDER,ok,73,3,73,9,80,47.9,fast,,27
 FINPIPE,ok,48,2,43,24,148,120.6,fast,,41
 BBTC,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_501425_18072026113544.pdf: HTTP 404
+HINDALCO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500440_15072026131758.pdf: HTTP 404
+GVT&D,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_522275_14082026123221.pdf: HTTP 404
+BBTC,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_501425_18072026113544.pdf: HTTP 404
+MANAPPURAM,ok,49,1,46,18,104,103.1,fast,,48
+NSLNISP,ok,56,2,56,18,122,89.7,fast,,38
+NAVA,ok,70,2,55,22,117,95.6,fast,,35
+LTFOODS,ok,60,3,56,22,141,148.2,fast,,37
+RHIM,ok,44,2,42,22,119,101.6,fast,,35
+CANFINHOME,ok,55,2,52,17,116,76.0,fast,,38
+PRUDENT,ok,33,2,32,18,77,66.1,fast,,25
+DBREALTY,ok,41,2,41,19,126,95.1,fast,,32
+VIJAYA,ok,30,2,30,18,116,85.4,fast,,26
