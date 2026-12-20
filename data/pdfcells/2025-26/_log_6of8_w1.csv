@@ -23,3 +23,15 @@ RELAXO,ok,35,2,35,21,113,117.3,fast,,32
 TECHNOE,ok,23,1,23,15,131,129.0,fast,,39
 BSOFT,ok,178,56,83,17,155,140.1,fast,,50
 WELSPUNLIV,ok,39,1,39,3,1,28.6,fast,,7
+FLUOROCHEM,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542812_27082026183120.pdf: HTTP 404
+RITES,ok,37,1,37,22,71,140.9,fast,,30
+RAILTEL,ok,42,1,42,17,115,82.2,fast,,36
+ZYDUSWELL,ok,42,2,38,17,117,85.1,fast,,37
+TARIL,ok,67,2,63,16,127,78.7,fast,,37
+J&KBANK,ok,43,2,37,19,142,89.4,fast,,35
+METROPOLIS,ok,39,2,38,24,147,122.4,fast,,37
+RTNINDIA,ok,13,2,13,5,89,61.1,fast,,24
+FORCEMOT,ok,38,2,33,17,127,106.1,fast,,34
+IIFLCAPS,ok,53,2,53,23,136,97.7,fast,,40
+MASTEK,ok,33,2,33,15,92,59.4,fast,,32
+SYRMA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_543573_03082026161430.pdf: HTTP 404
