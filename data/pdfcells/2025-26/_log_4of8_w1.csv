@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+TATAMOTORS,ok,69,2,58,30,147,148.0,fast,,49
+NESTLEIND,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500790_05062026165313.pdf: HTTP 404
+HINDALCO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500440_15072026131758.pdf: HTTP 404
+PNB,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532461_27052026201816.pdf: HTTP 404
+HEROMOTOCO,ok,43,4,41,13,109,80.4,fast,,37
+CANBK,ok,120,2,105,32,212,129.6,fast,,71
+PERSISTENT,ok,41,2,37,13,127,91.1,fast,,55
+BHARATFORG,ok,24,2,24,13,111,89.0,fast,,37
+IREDA,ok,58,1,58,1,105,43.0,fast,,78
+UBL,ok,37,6,36,20,140,88.4,fast,,40
+COFORGE,ok,34,2,33,10,134,112.5,fast,,48
+HONAUT,ok,37,2,34,16,110,67.1,fast,,32
