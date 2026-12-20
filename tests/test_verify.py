@@ -56,6 +56,19 @@ def test_percent_and_period_preference():
     assert len(r) == 2 and (r.status == "MATCH").all()
 
 
+def test_two_readers_duplicating_cells_do_not_trigger_equal_cells_rule():
+    rows = []
+    for reader in ("pymupdf", "docling"):
+        for k, label in enumerate(["Item alpha", "Item beta", "Item gamma"]):
+            rows.append(dict(symbol="X", page=5, source="table", table=0, row=k, col=1, text="2,50,000",
+                             row_label=label, col_header="FY 2025-26", reader=reader))
+    cs = pd.DataFrame(rows)
+    assert len(cs) == 6
+    r = run(facts(("PaidUpCapital", 250000, "INR", "CY")), cs)
+    assert r.iloc[0].status == "MATCH"
+    assert "equal cells" not in r.iloc[0].note
+
+
 def test_facts_never_mutated():
     fs = facts(("NetWorth", 87332, "INR", "CY"))
     before = fs.copy()

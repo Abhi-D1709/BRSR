@@ -140,6 +140,12 @@ def _score(cells: Cells, idx: np.ndarray, fw: set[str], period: str, cur: re.Pat
     return best, best_s
 
 
+def _distinct_locations(cells: Cells, idx: np.ndarray) -> int:
+    """Count printed locations, not cells: two readers of the same PDF cell give duplicate rows."""
+    d = cells.df.iloc[idx]
+    return len(set(zip(d["page"], d["row_label"].str.strip().str.lower(), d["text"])))
+
+
 def _near(cells: Cells, target: float, tol_extra: float = 0.0) -> np.ndarray:
     return np.nonzero(np.abs(cells.true - target) <= cells.tol + tol_extra)[0]
 
@@ -167,7 +173,7 @@ def verify_fact(cells: Cells, x: float, concept: str, dims: str, period: str, un
         if len(idx):
             i, sc = _score(cells, idx, fw, period, cur, prev)
             r = cells.df.loc[i]
-            n_hits = len(idx)
+            n_hits = _distinct_locations(cells, idx)
             st, nt = "MATCH", note
             if r["scale"] != 1.0 and nt != "per crore":
                 nt = (nt + "; " if nt else "") + f"unit: {_unit_name(r['scale'])}"
