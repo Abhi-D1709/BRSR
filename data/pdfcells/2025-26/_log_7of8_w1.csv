@@ -59,3 +59,13 @@ POLYPLEX,ok,34,1,34,1,1,12.7,fast,,6
 BEPL,ok,43,2,43,24,129,124.2,fast,,31
 DPABHUSHAN,ok,38,2,37,8,87,49.2,fast,,24
 GEOJITFSL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532285_02072026184731.pdf: HTTP 404,
+OFSS,no_brsr_section,197,,,0,0,0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29452_OFSS_2025_2026_A_4381822_25062026191736.pdf
+HFCL,ok,406,150,210,16,130,104.5,fast,,44,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_31506_HFCL_2025_2026_A_8195941_05092026150029.pdf
+BORORENEW,ok,319,18,88,54,165,192.7,fast,,41,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30072_BORORENEW_2025_2026_A_14536348_30072026152935.pdf
+ADVENZYMES,ok,150,58,78,16,147,118.9,fast,,41,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29655_ADVENZYMES_2025_2026_A_17554597_08072026162711.pdf
+MARATHON,ok,20,2,20,10,131,109.5,fast,,28,brsr,https://nsearchives.nseindia.in/corporate/BRSR_503101_05092026180222.pdf
+TASTYBITE,ok,41,2,3,2,12,7.9,fast,,8,brsr,https://nsearchives.nseindia.in/corporate/TASTYBITE_23072026160435_BRSR_2025-26_intimationfinal.pdf
+GEPIL,ok,47,8,46,11,118,62.4,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/GEPIL_18072026175640_Covering_flaten_BRSR.pdf
+DAMCAPITAL,ok,34,2,34,13,113,71.7,fast,,25,brsr,https://nsearchives.nseindia.in/corporate/DAMCAPITAL_13082026194659_Intimation_of_BRSR_Signed.pdf
+CONFIPET,ok,39,2,39,10,85,37.3,fast,,25,brsr,https://nsearchives.nseindia.in/corporate/CONFIPET_08092026202917_CPIL-BRSR-2025-26.pdf
+BFINVEST,ok,25,2,25,14,95,60.7,fast,,25,brsr,https://nsearchives.nseindia.in/corporate/BFINVEST_07072026115840_BFIL_BRSR_disclosure_2026.pdf
