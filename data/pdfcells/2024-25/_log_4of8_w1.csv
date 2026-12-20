@@ -59,3 +59,5 @@ UDS,ok,34,3,34,16,109,89.9,fast,,33,brsr,https://nsearchives.nseindia.in/corpora
 GTLINFRA,ok,21,1,21,4,63,45.1,fast,,25,brsr,https://nsearchives.nseindia.in/corporate/GTLINFRA1_08092025190448_BRSR.pdf
 MAYURUNIQ,ok,33,2,33,15,103,80.9,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/MAYURUNIQ_18082025202642_Letter_for_BRSR_Sd.pdf
 DREDGECORP,ok,44,2,43,27,143,142.8,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/DREDGECORP_02092025185627_brsr.pdf
+RAYMOND,no_brsr_section,353,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/RAYMOND_13072025135610_RLSEintimationsigned.pdf
+XPROINDIA,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/XPROINDIASKD_30062025174523_BRSR_30062025.pdf
