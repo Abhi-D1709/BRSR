@@ -47,3 +47,15 @@ EMUDHRA,ok,36,2,36,13,82,37.9,fast,,23
 SURYAROSNI,ok,55,3,54,16,124,49.6,fast,,50
 RALLIS,ok,47,2,38,21,131,75.5,fast,,38
 GAEL,ok,42,2,42,13,111,56.0,fast,,32
+HINDALCO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500440_15072026131758.pdf: HTTP 404,
+GVT&D,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_522275_14082026123221.pdf: HTTP 404,
+BBTC,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_501425_18072026113544.pdf: HTTP 404,
+ACI,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_543657_22052026143312.pdf: HTTP 404,
+PTC,ok,27,2,27,15,131,92.4,fast,,30
+PAISALO,ok,19,2,19,9,117,84.6,fast,,32
+NEOGEN,ok,55,2,55,26,141,113.5,fast,,41
+PATELENG,ok,49,2,48,20,129,104.4,fast,,43
+STYRENIX,ok,44,3,43,18,107,78.0,fast,,33
+BANARISUG,ok,43,2,42,0,9,24.1,fast,,6
+VENUSPIPES,ok,60,3,57,21,112,84.2,fast,,41
+DCBBANK,ok,48,2,48,14,99,87.0,fast,,41

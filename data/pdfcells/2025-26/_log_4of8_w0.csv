@@ -51,3 +51,16 @@ GREENLAM,ok,34,2,34,13,113,65.5,fast,,31
 ORIENTCEM,ok,27,2,27,13,141,113.9,fast,,42
 PILANIINVS,ok,24,2,24,11,71,44.5,fast,,19
 ALLCARGO,scanned,44,,,0,0,0,fast,
+NESTLEIND,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500790_05062026165313.pdf: HTTP 404,
+PNB,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532461_27052026201816.pdf: HTTP 404,
+GILLETTE,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_507815_08082026165904.pdf: HTTP 404,
+RAYMONDLSL,no_brsr_section,378,,,0,0,0,fast,,
+ALLCARGO,scanned,44,,,0,0,0,fast,,
+BANCOINDIA,ok,31,2,31,16,108,77.1,fast,,29
+HEIDELBERG,ok,32,2,32,19,102,86.5,fast,,30
+REFEX,ok,51,2,51,15,88,68.6,fast,,42
+AARTIDRUGS,ok,40,2,40,22,129,110.2,fast,,35
+EMSLIMITED,ok,44,2,44,20,130,109.0,fast,,30
+MEDIASSIST,ok,176,71,88,11,130,86.1,fast,,31
+KKCL,ok,33,1,32,16,118,83.6,fast,,34
+SEPC,ok,32,2,32,15,119,73.1,fast,,29
