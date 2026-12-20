@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+MARUTI,ok,47,2,47,21,135,115.9,fast,,50
+ASIANPAINT,ok,52,2,44,20,121,94.8,fast,,43
+INDIGO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539448_28072026151547.pdf: HTTP 404
+LODHA,ok,33,2,33,16,107,82.4,fast,,40
+IOB,ok,80,1,80,8,129,70.3,fast,,63
+OFSS,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532466_25062026191115.pdf: HTTP 404
+OIL,ok,98,3,85,40,174,157.4,fast,,63
+PRESTIGE,ok,25,2,10,9,49,66.6,fast,,23
+LINDEINDIA,ok,47,2,47,23,109,93.2,fast,,35
+LTTS,ok,437,225,265,17,124,95.6,fast,,36
+COROMANDEL,ok,20,2,20,16,160,146.1,fast,,42
+ACC,ok,67,2,67,17,136,88.5,fast,,43
+TATATECH,ok,25,2,23,21,143,122.5,fast,,36

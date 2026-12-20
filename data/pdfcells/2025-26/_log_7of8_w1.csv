@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+POWERGRID,ok,47,1,47,18,119,116.2,fast,,41
+IOC,ok,66,3,65,7,103,70.3,fast,,44
+RECLTD,ok,57,2,57,21,139,102.4,fast,,57
+BAJAJHFL,ok,46,2,46,23,128,124.0,fast,,37
+BOSCHLTD,ok,41,2,41,24,128,123.2,fast,,49
+SUZLON,scanned,0,,,0,0,0,fast,
+TORNTPOWER,ok,63,1,63,28,140,121.8,fast,,48
+ASHOKLEY,ok,41,2,40,18,141,105.1,fast,,45
+UCOBANK,ok,66,3,63,14,96,63.9,fast,,61
+IDFCFIRSTB,ok,59,3,52,21,141,85.8,fast,,34
+MOTILALOFS,ok,93,1,93,19,141,89.4,fast,,49
+MAHABANK,ok,64,2,56,15,66,78.4,fast,,53
