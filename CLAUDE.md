@@ -16,7 +16,9 @@ whole (large); query them with pandas / `json`.
 - Don't put the user's private data in external requests.
 - Keep the user's manual review workbooks separate: never merge hand-corrected values into `data/`.
 - PDF verification (later): PDF is the source of truth, but correct an XBRL value only on confirmed PDF evidence.
-- No OCR, no vision/LLM extraction (user declined).
+- PDF extraction: Docling (layout + TableFormer models) or similar local tools allowed (user approved Dec 2026).
+  No LLM extraction of values. Prefer the PDF text layer; OCR only for scanned pages.
+- Agents: Opus orchestrates/reviews only; delegate implementation to Sonnet/Haiku subagents (parallel where possible).
 
 ## Commands
 ```
