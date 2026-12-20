@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+BHARTIARTL,ok,16,2,16,10,110,115.3,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/BHARTIARTL_16072025232215_BAL_STX_BRSR_FY24-25.pdf
+NTPC,ok,25,2,24,19,145,129.3,fast,,51,brsr,https://nsearchives.nseindia.in/corporate/NTPC2_07082025183536_BRSR_Stock_Exchange_07082025_signed.pdf
+HAL,ok,46,2,43,23,131,126.0,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/HAL_30072025115044_BRSR.pdf
+BPCL,ok,59,2,54,9,109,68.7,fast,,72,brsr,https://nsearchives.nseindia.in/corporate/BPCL22_31072025204824_stexbrsr31725s.pdf
+LODHA,ok,35,2,35,16,101,82.4,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/LODHA_10072025162241_Lodha_BRSR_FY_2025.pdf
+DIVISLAB,ok,35,2,35,17,107,88.6,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/DIVISLAB_14072025185732_BRSR2024-25_Divislabs_Submission.pdf
+HDFCAMC,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/DEEPTI_18062025103242_NSEBSE_18_BRSR.pdf
+YESBANK,ok,529,296,503,26,325,206.6,fast,,149,brsr,https://nsearchives.nseindia.in/corporate/YESBANK_26072025195720_SE_Intimation_Integrated_Annual_Report-2024-25_signed.pdf
+GICRE,ok,45,7,44,23,57,119.8,fast,,27,brsr,https://nsearchives.nseindia.in/corporate/GICRE_01092025231521_AGM4BRSR.pdf
+JSWINFRA,ok,30,2,30,17,128,107.3,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/GAZAL786_23062025142536_SEBRSR_Report.pdf
+DIXON,ok,50,1,50,4,1,25.9,fast,,8,brsr,https://nsearchives.nseindia.in/corporate/DIXON_01092025235419_Binder1.pdf
+HUDCO,ok,53,2,47,17,133,105.4,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/HUDCO_23082025174047_SEDISCLOSURE_BRSR.pdf
+BSE,ok,56,2,56,20,135,177.6,fast,,53,brsr,https://nsearchives.nseindia.in/corporate/BSE1_24072025105146_NSEIntimationBRSR.pdf

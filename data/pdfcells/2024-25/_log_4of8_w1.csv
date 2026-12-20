@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+HCLTECH,ok,69,4,23,10,44,73.5,fast,,20,brsr,https://nsearchives.nseindia.in/corporate/HCLTECH_02082025204043_BRSR_2024-25.pdf
+BAJAJFINSV,ok,65,2,65,22,131,134.1,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/walimbelk_03072025161506_BRSRIntimationSD.pdf
+SBILIFE,ok,51,3,42,26,136,152.1,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/SBILIFE_07082025192458_SE07082025BRSR_signed.pdf
+INDUSINDBK,ok,45,3,4,2,16,12.6,fast,,9,brsr,https://nsearchives.nseindia.in/corporate/INDUSINDBK3_08082025132913_SEIntimationforBRSRmergedsigned.pdf
+VEDL,ok,53,2,53,31,146,134.4,fast,,60,brsr,https://nsearchives.nseindia.in/corporate/VEDL_19062025105048_VEDLSEIntimationBRSRwithAssurancesigned.pdf
+JSWENERGY,ok,48,2,46,22,153,112.7,fast,,46,brsr,https://nsearchives.nseindia.in/corporate/RITESHJSWEL_19062025113051_LetterBRSRfiled.pdf
+IRCTC,ok,45,1,45,21,135,124.3,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/IRCTC_07082025191209_SEintimationforBRSR.pdf
+UCOBANK,ok,55,1,53,18,102,69.8,fast,,57,brsr,https://nsearchives.nseindia.in/corporate/UCOBANK_27052025143212_BRSR202425.pdf
+SUPREMEIND,ok,46,1,46,25,120,117.5,fast,,59,brsr,https://nsearchives.nseindia.in/corporate/SUPREMEIND_13062025115535_BRSR2025.pdf
+PRESTIGE,ok,57,2,55,25,143,124.6,fast,,40,brsr,https://nsearchives.nseindia.in/corporate/PRESTIGE_19082025162354_Intimation_BRSR.pdf
+FACT,ok,48,1,42,22,158,106.6,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/FACT_26092025165802_BRSR---2024-25_2523.pdf
+POONAWALLA,ok,23,2,23,17,147,114.3,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/TUSHARPOONAWALLA_08072025003016_PFL_BRSR.pdf
