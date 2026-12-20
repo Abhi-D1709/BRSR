@@ -11,3 +11,15 @@ UNOMINDA,ok,81,2,3,2,6,10.2,fast,,7
 ASTRAL,ok,38,1,35,17,123,106.9,fast,,38
 VMM,ok,39,2,38,18,121,98.6,fast,,31
 FLUOROCHEM,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542812_27082026183120.pdf: HTTP 404
+FLUOROCHEM,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542812_27082026183120.pdf: HTTP 404
+LICHSGFIN,ok,50,1,50,5,6,41.9,fast,,8
+FIRSTCRY,ok,46,2,46,16,115,106.8,fast,,35
+NBCC,ok,52,3,44,21,129,121.9,fast,,45
+CROMPTON,no_brsr_section,341,,,0,0,0,fast,
+NATCOPHARM,ok,65,1,65,26,154,135.6,fast,,61
+ANANTRAJ,ok,41,2,35,17,126,102.6,fast,,27
+KIMS,ok,43,4,42,21,126,133.4,fast,,33
+RELAXO,ok,35,2,35,21,113,117.3,fast,,32
+TECHNOE,ok,23,1,23,15,131,129.0,fast,,39
+BSOFT,ok,178,56,83,17,155,140.1,fast,,50
+WELSPUNLIV,ok,39,1,39,3,1,28.6,fast,,7
