@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error
+TITAN,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500114_03072026141930.pdf: HTTP 404
+IRFC,ok,49,1,49,18,130,167.2,fast,,44
+GAIL,ok,64,2,61,17,149,123.6,fast,,64
+BAJAJHLDNG,ok,28,2,25,13,67,75.6,fast,,22
+INDUSTOWER,ok,22,1,22,15,112,152.3,fast,,40
+UNIONBANK,ok,103,52,101,16,121,121.7,fast,,44
+AUROPHARMA,ok,44,2,43,23,161,164.2,fast,,38
+JSWINFRA,ok,35,2,34,17,134,119.9,fast,,32
+BALKRISIND,ok,61,1,61,32,145,161.1,fast,,68
+BANKINDIA,ok,61,2,60,17,86,113.1,fast,,48
+BDL,ok,44,5,44,16,110,103.8,fast,,39
+UPL,ok,22,2,22,14,142,109.8,fast,,37

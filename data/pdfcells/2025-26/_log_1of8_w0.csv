@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+ONGC,ok,76,3,71,18,136,138.7,fast,,64
+ADANIGREEN,ok,34,1,28,4,105,75.5,fast,,42
+PFC,scanned,0,,,0,0,0,fast,
+CIPLA,ok,31,2,31,23,103,108.0,fast,,31
+TATACONSUM,ok,69,2,3,2,11,11.1,fast,,8
+ICICIGI,ok,65,3,52,27,147,158.3,fast,,50
+ATGL,ok,46,2,45,19,129,113.1,fast,,36
+SRF,ok,40,2,40,19,100,97.4,fast,,30
+BERGEPAINT,ok,60,3,55,24,149,121.5,fast,,44
+SAIL,ok,51,1,50,26,150,145.9,fast,,55
+COCHINSHIP,ok,40,2,40,19,115,124.0,fast,,36
+PAYTM,ok,69,2,69,21,150,120.9,fast,,54
+360ONE,ok,52,7,52,14,122,92.5,fast,,46
