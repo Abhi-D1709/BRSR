@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+HAL,ok,40,2,40,23,118,119.7,fast,,36
+BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500049_07082026142426.pdf: HTTP 404
+DIVISLAB,ok,35,2,35,19,110,92.2,fast,,34
+SWIGGY,ok,41,2,41,17,138,131.2,fast,,58
+POLYCAB,ok,63,2,61,28,102,97.7,fast,,50
+BHEL,ok,48,2,42,1,79,23.0,fast,,39
+GMRAIRPORT,ok,45,10,44,20,133,93.9,fast,,38
+ALKEM,ok,41,1,41,23,152,131.7,fast,,45
+THERMAX,ok,47,2,47,20,132,105.0,fast,,44
+PETRONET,ok,74,69,70,2,0,2.5,fast,,7
+LLOYDSME,ok,37,2,3,2,0,4.3,fast,,5
+BIOCON,ok,558,424,490,25,215,152.8,fast,,58

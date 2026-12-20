@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+AXISBANK,ok,47,2,46,26,135,127.8,fast,,44
+BAJAJFINSV,ok,69,2,69,24,126,113.2,fast,,46
+SBILIFE,ok,57,3,47,28,126,109.8,fast,,34
+BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404
+ZYDUSLIFE,ok,47,1,47,20,131,106.1,fast,,38
+INDUSINDBK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532187_05082026213358.pdf: HTTP 404
+COLPAL,ok,43,2,43,15,125,76.2,fast,,40
+IRCTC,ok,58,1,58,24,148,132.4,fast,,39
+PATANJALI,ok,40,2,35,16,115,92.7,fast,,37
+POWERINDIA,ok,60,2,54,24,138,109.1,fast,,45
+SJVN,ok,36,2,33,20,141,100.9,fast,,39
+FORTIS,ok,54,1,54,23,139,77.5,fast,,48
+LTF,ok,38,2,38,14,137,90.3,fast,,49
