@@ -15,6 +15,15 @@
   BRSR-format tables (CY and PY side by side), per-company CSV, bulk download (streamed zip; fixed an out-of-memory crash).
 - Everything is on `main`.
 
+## Stage 2 status (PDF verification)
+- Built: `tools/extract.py` → `data/pdfcells/`, `tools/verify.py` → `data/verified_fy*.parquet`, dashboard badges +
+  Verification page (ARCHITECTURE.md § Stage 2).
+- Extraction is running in 8 parallel cloud sessions (`--shard i/8`), both FYs. Only 9 FY2025-26 filings were done when the
+  UI was built (RELIANCE, TCS, INFY, ITC, BHARTIARTL, ICICIBANK, LICI, SBIN, HINDUNILVR); others show "not yet verified".
+  After extraction: merge `data/pdfcells/`, run `python tools/verify.py --fy 2025-26` (and 2024-25), commit parquet.
+- Open: (a) AMBIGUOUS ≈ 70% of facts, mostly small integers; confirming them needs row/column-position matching.
+  (b) NOT_FOUND is mostly values the PDF doesn't print. (c) HDFCBANK FY2025-26 PDF returns 404 (status NO_PDF).
+
 ## Known gaps / open issues
 1. **Missing filings** (43 / 54): no BRSR XBRL on NSE — likely BSE-only, late, or renamed. Listed on the Coverage page.
    BSE can't be scripted (bot protection); user must download manually if needed.
@@ -29,8 +38,7 @@
 8. Deployment target not confirmed (earlier versions ran on Streamlit Cloud; keep memory < ~1 GB).
 
 ## Next steps (suggested order)
-1. Stage 2: XBRL-vs-PDF verification (see ARCHITECTURE.md § Extending); start with numeric BRSR Core items
-   (employees, energy, water, GHG, waste), show status badges in the dashboard.
+1. Stage 2: finish extraction for all companies, regenerate `verified_fy*.parquet` (see Stage 2 status).
 2. Model the continuing-applicability rule (needs FY2023-24 ranking + prior lists).
 3. Small pytest suite: `xbrl.parse` on a fixture, `view.blocks` table shapes (Q20, Section B), export memory/row counts.
 4. Retry the 404 downloads; add FY2026-27 when filings start (mid-2027).

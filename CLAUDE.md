@@ -1,7 +1,7 @@
 # CLAUDE.md — start here
 
 BRSR XBRL explorer: downloads the BRSR **XBRL** filings of India's top 1,000 NSE-listed companies (by market cap)
-and shows them in SEBI's BRSR format in a Streamlit dashboard. Stage 2 (not started): verify XBRL against the PDF.
+and shows them in SEBI's BRSR format in a Streamlit dashboard. Stage 2 (in progress): verify XBRL against the PDF.
 
 **Read next, only as needed:** `HANDOVER.md` (status, open issues, next steps) → `ARCHITECTURE.md` (how it works,
 data schemas, where to change what). `README.md` = user-facing quick start. Don't read `data/` or `taxonomy/layout.json`
@@ -27,6 +27,8 @@ python -m brsr.universe          # data/universe.csv (top 1,000 per FY, from NSE
 python tools/build.py            # listing -> XBRL download (cached in data/xbrl/) -> data/facts_fy*.parquet, filings_fy*.csv
 python tools/build.py --fy 2025-26 --limit 20     # quick partial run
 python -m brsr.taxonomy          # rebuild taxonomy/layout.json from taxonomy/Taxonomy_BRSR_*.zip
+python tools/extract.py --fy 2025-26 [--shard i/8] [--symbols A,B] [--limit N]   # PDF -> data/pdfcells/{fy}/ (needs requirements-extract.txt)
+python tools/verify.py --fy 2025-26 [--symbols A,B]     # XBRL vs pdfcells -> data/verified_fy*.parquet
 streamlit run app.py
 ```
 No test suite yet. Verify changes by rendering a few companies (INFY, RELIANCE, TCS) and loading each app page
@@ -42,4 +44,5 @@ No test suite yet. Verify changes by rendering a few companies (INFY, RELIANCE, 
   killed the app. Never load a whole FY into a cached DataFrame in `app.py`.
 - Facts parquet is sorted by symbol with 50k-row groups → `pd.read_parquet(filters=...)` per company/concept is cheap.
 - NSE archive URLs flip between `nseindia.com` and `nseindia.in`; `nse.get` tries both.
+- **The app must never import docling, torch or PyMuPDF** (extraction deps live in `requirements-extract.txt`; app reads only `verified_fy*.parquet`).
 - Old PDF-verification code (pre Dec 2026) lives in git history at commit `99e9ba3` — reuse ideas from there for stage 2.

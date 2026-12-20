@@ -19,6 +19,8 @@ st.markdown("""<style>
   padding: 4px 6px; border: 1px solid #d5dbe3; font-weight: 600; min-width: 70px}
 .brsr-wrap td {padding: 3px 6px; border: 1px solid #e3e6ea; vertical-align: top; white-space: pre-wrap}
 .brsr-wrap td:first-child {font-weight: 500; min-width: 220px}
+.vb {font-size: 0.75rem; margin-left: 4px; cursor: help; font-weight: 700}
+.vb-ok {color: #1a7f37} .vb-err {color: #d97706} .vb-nf {color: #8a94a3}
 .brsr-wrap tr:nth-child(even) td {background: #fafbfc}
 </style>""", unsafe_allow_html=True)
 
@@ -39,10 +41,19 @@ def company_facts(fy: str, symbol: str) -> pd.DataFrame:
     return pd.read_parquet(os.path.join(DATA, f"facts_fy{fy}.parquet"), filters=[("symbol", "==", symbol)])
 
 
+@st.cache_data(max_entries=40)
+def company_verified(fy: str, symbol: str) -> pd.DataFrame:
+    """PDF-check rows of one company (empty if not yet verified)."""
+    p = os.path.join(DATA, f"verified_fy{fy}.parquet")
+    if not os.path.exists(p):
+        return pd.DataFrame()
+    return pd.read_parquet(p, filters=[("symbol", "==", symbol)])
+
+
 @st.cache_data(max_entries=200)
-def company_blocks(fy: str, symbol: str, group: str):
+def company_blocks(fy: str, symbol: str, group: str, check: bool = True):
     f = company_facts(fy, symbol)
-    bl, co = view.blocks(f, fy, group)
+    bl, co = view.blocks(f, fy, group, company_verified(fy, symbol) if check else None)
     return bl, co.used
 
 
@@ -70,13 +81,25 @@ def company_csv(fy: str, symbol: str) -> bytes:
     return export.long_frame(fy, (symbol,)).to_csv(index=False).encode("utf-8-sig")
 
 
+@st.cache_data
+def verification_counts(fy: str) -> pd.DataFrame:
+    """Status counts per company (reads only symbol+status columns)."""
+    v = pd.read_parquet(os.path.join(DATA, f"verified_fy{fy}.parquet"), columns=["symbol", "status"])
+    t = pd.crosstab(v["symbol"], v["status"])
+    t.loc["ALL"] = t.sum()
+    return t.sort_index()
+
+
 # ---------- rendering ----------
 def html_table(df: pd.DataFrame) -> str:
-    return '<div class="brsr-wrap">' + df.to_html(index=False, na_rep="", escape=True, border=0) + "</div>"
+    html = df.to_html(index=False, na_rep="", escape=True, border=0)
+    return '<div class="brsr-wrap">' + view.badges_html(html) + "</div>"
 
 
-def render(fy: str, symbol: str, group: str) -> None:
-    bl, used = company_blocks(fy, symbol, group)
+def render(fy: str, symbol: str, group: str, check: bool) -> None:
+    bl, used = company_blocks(fy, symbol, group, check)
+    if check and company_verified(fy, symbol).empty:
+        st.caption("PDF check: not yet verified for this company.")
     if not bl:
         st.info("No XBRL values for this part of the report.")
     for b in bl:
@@ -109,11 +132,12 @@ if not fys():
     st.stop()
 PAGES = {"cov": "Coverage", "A": "Section A · General disclosures", "B": "Section B · Management & process",
          **{f"P{i}": f"P{i} · " + GROUP_TITLES[f"P{i}"].split(": ", 1)[1] for i in range(1, 10)},
-         "cmp": "Compare companies", "dl": "Download data"}
+         "ver": "Verification", "cmp": "Compare companies", "dl": "Download data"}
 st.sidebar.markdown("### BRSR XBRL explorer")
 page = st.sidebar.radio("View", list(PAGES), format_func=lambda k: (" " if k.startswith("P") else "") + PAGES[k],
                         label_visibility="collapsed", index=1)
 st.sidebar.caption("P1–P9 = Section C principles")
+show_check = st.sidebar.checkbox("Show PDF check", value=True, help="✓ matches PDF · ⚠ scale error · ? not found in PDF")
 
 # ---------- FY + company (top) ----------
 c_fy, c_co, c_info = st.columns([1, 3, 2])
@@ -130,12 +154,12 @@ c_info.markdown(
     + (f" (rev. {row['revised']})" if str(row["revised"]) not in ("-", "nan") else "")
     + f" · <a href='{row['pdf_url']}'>PDF</a> · <a href='{row['xbrl_url']}'>XBRL</a></div>", unsafe_allow_html=True)
 st.caption(f"Top 1,000 NSE companies by {basis} · {len(ok)} XBRL filings found. Values exactly as filed in the XBRL "
-           "(not yet checked against the PDF); percentages shown ×100.")
+           "(PDF check badges where available: see Verification); percentages shown ×100.")
 if page in GROUP_TITLES:
     h1, h2 = st.columns([5, 1])
     h1.subheader(GROUP_TITLES[page] if page.startswith("P") else PAGES[page])
     h2.download_button(f"⬇ {pick} CSV", company_csv(fy, pick), f"BRSR_{pick}_FY{fy}.csv", "text/csv")
-    render(fy, pick, page)
+    render(fy, pick, page, show_check)
 
 if page == "cov":
     c1, c2, c3 = st.columns(3)
@@ -150,6 +174,40 @@ if page == "cov":
                  column_config={"mcap_cr": st.column_config.NumberColumn("Mcap (₹ cr)", format="%.0f"),
                                 "pdf_url": st.column_config.LinkColumn("PDF", display_text="PDF"),
                                 "xbrl_url": st.column_config.LinkColumn("XBRL", display_text="XBRL")})
+
+if page == "ver":
+    vp = os.path.join(DATA, f"verified_fy{fy}.parquet")
+    if not os.path.exists(vp):
+        st.info(f"No verification results for FY {fy} yet.")
+        st.stop()
+    st.caption("XBRL values checked against the filing's PDF. MATCH = same value in PDF · SCALE_ERROR = PDF differs by a unit "
+               "factor (crore/lakh/million) · NOT_FOUND = value not printed/located · AMBIGUOUS = several PDF candidates (not confirmed) · "
+               "NO_PDF = PDF unavailable.")
+    st.markdown("**Status counts**")
+    st.dataframe(verification_counts(fy), use_container_width=True)
+    v = company_verified(fy, pick)
+    st.markdown(f"**{pick} · issues**")
+    if v.empty:
+        st.info("Not yet verified for this company.")
+    else:
+        sc = v["status"].value_counts()
+        st.caption(" · ".join(f"{k} {n}" for k, n in sc.items()))
+        sel = st.multiselect("Status", ["SCALE_ERROR", "NOT_FOUND"], default=["SCALE_ERROR", "NOT_FOUND"])
+        t = v[v["status"].isin(sel)]
+        q = st.text_input("Filter disclosure", "")
+        out = pd.DataFrame({
+            "Disclosure": t["concept"].map(lambda c: view.clean(label(c))),
+            "Breakdown": t["dims"].map(dims_label), "Year": t["period"].map(lambda p: view.fy_label(fy, p)),
+            "Status": t["status"], "XBRL value": t["xbrl_num"], "PDF value": t["pdf_value"], "Ratio": t["ratio"],
+            "Page": t["page"], "PDF": [f"{row['pdf_url']}#page={int(p)}" if pd.notna(p) else row["pdf_url"] for p in t["page"]]})
+        if q:
+            out = out[out["Disclosure"].str.contains(q, case=False, regex=False)]
+        out = out.sort_values(["Status", "Disclosure"], ascending=[False, True])
+        st.write(f"{len(out)} rows")
+        st.dataframe(out, hide_index=True, use_container_width=True, column_config={
+            "XBRL value": st.column_config.NumberColumn(format="%.6g"), "PDF value": st.column_config.NumberColumn(format="%.6g"),
+            "Ratio": st.column_config.NumberColumn(format="%.3g"), "Page": st.column_config.NumberColumn(format="%d"),
+            "PDF": st.column_config.LinkColumn("PDF", display_text="open")})
 
 if page == "cmp":
     st.caption("One disclosure across all companies.")

@@ -69,13 +69,29 @@ rendered blocks, one concept). Tables are HTML (`.brsr-wrap` CSS) for wrapping h
   `python -m brsr.universe` (edit its FY list in `__main__`) and `python tools/build.py --fy 2026-27`.
   If NSE publishes a newer taxonomy, drop the zip into `taxonomy/`, run `python -m brsr.taxonomy`, check renders.
 - **Display tweak for one table**: prefer a generic rule in `view._table`; `COL_AXES` order decides column axes.
-- **Stage 2 (PDF verification)**: PDFs are at `pdf_url` in `filings_fy*.csv`. Plan: per concept/dims, locate the
-  printed value in the PDF, compare, store results as a separate parquet (`verified_fy*.parquet`: symbol, concept,
-  dims, period, xbrl_value, pdf_value, status, page) and overlay statuses in `view`. Old engine at commit `99e9ba3`
-  (`brsr/engine.py`, `brsr/tablereaders.py`) handled lakh/crore/unit errors, Calibri `(cid:N)` glyphs, 2-column pages.
+- **Stage 2**: see § Stage 2 below.
 
 ## Verifying
 ```
 python -c "import pandas as pd; from brsr import view; f=pd.read_parquet('data/facts_fy2025-26.parquet', filters=[('symbol','==','INFY')]); print(len(view.blocks(f,'2025-26','P6')[0]))"
 streamlit run app.py --server.headless true   # then load pages with Playwright (node: require('playwright'))
 ```
+
+## Stage 2: PDF verification (extract → verify → view)
+1. **Extract** `python tools/extract.py --fy FY [--shard i/n] [--symbols ..] [--limit N] [--mode fast|accurate]`
+   (`brsr/pdf.py`). Downloads `pdf_url` to `data/pdf/{fy}/` (gitignored), finds the BRSR pages, reads text/tables
+   with PyMuPDF and Docling only on pages with unexplained facts → `data/pdfcells/{fy}/{SYMBOL}.parquet` (numeric
+   cells + page, unit hints) and `_log*.csv`. Resumable and shardable. Deps: `requirements-extract.txt`
+   (docling, pymupdf; install CPU torch first). **Not needed by the app.**
+2. **Verify** `python tools/verify.py --fy FY [--symbols ..]` (`brsr/verify.py`, pure pandas) matches every numeric
+   XBRL fact against that company's cells → `data/verified_fy{fy}.parquet`:
+   `symbol, concept, dims (JSON), period (CY/PY/PPY), unit, xbrl_value, xbrl_num, pdf_value, pdf_raw, page, status, ratio, note`.
+   Status: `MATCH` · `SCALE_ERROR` (PDF = XBRL × 10^3/5/6/7, `ratio` = xbrl/pdf) · `NOT_FOUND` · `AMBIGUOUS`
+   (small/common numbers, several candidates; not confirmed) · `NO_PDF`. XBRL values are never changed.
+3. **View** (`view.Company(facts, fy, ver)`): join key `(concept, dims json sorted, period)`. `Company.cell` appends a
+   badge marker (`⟦M|p.N⟧` / `⟦S|..⟧` / `⟦N|⟧`) after the formatted value; `app.html_table` turns markers into
+   `<span class="vb">` badges *after* HTML escaping (`view.badges_html`). ✓ MATCH (tooltip "PDF p.N"), ⚠ SCALE_ERROR
+   ("PDF shows X (×ratio)"), ? NOT_FOUND, AMBIGUOUS nothing. Verified rows are read per company with parquet
+   `filters` (`app.company_verified`); sidebar toggle "Show PDF check". Companies without rows show a caption.
+   **Verification page**: per-company status counts (reads only symbol+status) and, for the selected company, a
+   filterable SCALE_ERROR/NOT_FOUND table with `pdf_url#page=N` links.

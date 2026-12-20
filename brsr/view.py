@@ -111,17 +111,62 @@ def _flat(nodes: list, depth: int = 0, seen: set | None = None) -> list[tuple[st
     return out
 
 
+_B0, _B1 = "\u27e6", "\u27e7"   # badge markers inside cell text, replaced by badges_html() after HTML escaping
+_BADGE = re.compile(_B0 + r"([MSN])\|([^" + _B1 + r"]*)" + _B1)
+
+
+def badges_html(html: str) -> str:
+    """Turn badge markers (in already-escaped table HTML) into small coloured badges with tooltips."""
+    def sub(m):
+        k, t = m.groups()
+        if k == "M":
+            return f'<span class="vb vb-ok" title="PDF {t}">\u2713</span>'
+        if k == "S":
+            return f'<span class="vb vb-err" title="PDF shows {t}">\u26a0</span>'
+        return '<span class="vb vb-nf" title="Not found in PDF">?</span>'
+    return _BADGE.sub(sub, html)
+
+
+def strip_badges(text: str) -> str:
+    return _BADGE.sub("", text)
+
+
 class Company:
     """Facts of one filing, indexed by concept."""
 
-    def __init__(self, facts: pd.DataFrame, fy: str):
+    def __init__(self, facts: pd.DataFrame, fy: str, ver: pd.DataFrame | None = None):
         self.fy = fy
+        self.ver = {}  # (concept, dims json, period) -> (status, page, pdf_value, ratio)
+        if ver is not None and len(ver):
+            for r in ver.itertuples(index=False):
+                d = json.dumps(json.loads(r.dims), sort_keys=True) if r.dims else ""
+                self.ver[(r.concept, d, r.period)] = (r.status, r.page, r.pdf_value, r.ratio)
         self.by = {}
         for r in facts.itertuples(index=False):
             dims = json.loads(r.dims) if r.dims else {}
             unit = r.unit if isinstance(r.unit, str) else None
             self.by.setdefault(r.concept, []).append((dims, r.period, r.value, unit))
         self.used: set[tuple] = set()
+
+    def cell(self, v, c: str, dims, p: str) -> str:
+        """fmt(v, c) plus a PDF-check badge marker (rendered by badges_html)."""
+        if v is None or (isinstance(v, float) and pd.isna(v)):
+            return ""
+        return fmt(v, c) + self.badge(c, dims, p)
+
+    def badge(self, c: str, dims, p: str) -> str:
+        if not self.ver:
+            return ""
+        d = json.dumps(dims, sort_keys=True) if dims else ""
+        st, page, pv, ratio = self.ver.get((c, d, p), (None,) * 4)
+        pg = "" if page is None or pd.isna(page) else f"p.{int(page)}"
+        if st == "MATCH":
+            return f"{_B0}M|{pg}{_B1}"
+        if st == "SCALE_ERROR":
+            return f"{_B0}S|{pv:,.6g} (x{ratio:.3g}){_B1}"
+        if st == "NOT_FOUND":
+            return f"{_B0}N|{_B1}"
+        return ""
 
     def scalar(self, c: str) -> dict:
         out = {}
@@ -205,7 +250,7 @@ def _table(node: dict, li_nodes: list, co: Company, title: str) -> pd.DataFrame 
     if not row_axes:  # e.g. Section B: questions as rows, P1..P9 as columns
         for c, dims, p, v, u in recs:
             col = " · ".join([fy_label(co.fy, p)] * multi_p + [mlabel(a["c"], dims.get(a["c"], "")) for a in col_axes if a["c"] in dims])
-            cells.setdefault((items.index(c), ilabel(c)), {})[col] = fmt(v, c)
+            cells.setdefault((items.index(c), ilabel(c)), {})[col] = co.cell(v, c, dims, p)
         cols_order = []
         for p in periods:
             for a in col_axes:
@@ -228,7 +273,7 @@ def _table(node: dict, li_nodes: list, co: Company, title: str) -> pd.DataFrame 
         if not single_item or not parts:
             parts.append(ilabel(c))
         ckey = (PERIOD_ORDER.get(p, 9), tuple(morder(a["c"], dims.get(a["c"], "")) for a in col_axes), items.index(c))
-        cells.setdefault((rkey, rlab), {})[(ckey, " · ".join(parts))] = fmt(v, c)
+        cells.setdefault((rkey, rlab), {})[(ckey, " · ".join(parts))] = co.cell(v, c, dims, p)
     df = pd.DataFrame.from_dict(cells, orient="index").sort_index()
     df = df[sorted(df.columns)]
     df.columns = [c[1] for c in df.columns]
@@ -242,9 +287,9 @@ def _table(node: dict, li_nodes: list, co: Company, title: str) -> pd.DataFrame 
     return df
 
 
-def blocks(facts: pd.DataFrame, fy: str, group: str) -> tuple[list[dict], Company]:
+def blocks(facts: pd.DataFrame, fy: str, group: str, ver: pd.DataFrame | None = None) -> tuple[list[dict], Company]:
     lay = layout()
-    co = Company(facts, fy)
+    co = Company(facts, fy, ver)
     out: list[dict] = []
     pending: list[tuple[str, dict]] = []  # scalar questions waiting to be emitted as one table
 
@@ -257,7 +302,7 @@ def blocks(facts: pd.DataFrame, fy: str, group: str) -> tuple[list[dict], Compan
             row = {"Disclosure": lab}
             for p in periods:
                 v, u = vals.get(p, (None, None))
-                row[fy_label(fy, p)] = fmt(v, cpt)
+                row[fy_label(fy, p)] = co.cell(v, cpt, "", p)
             units = {u for v, u in vals.values() if u and u != "pure"}
             row["Unit"] = "/".join(sorted(units))
             rows.append(row)

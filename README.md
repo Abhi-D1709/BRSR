@@ -32,3 +32,9 @@ streamlit run app.py
 | `brsr/view.py` | lays out one company's facts per section/principle (questions + tables, as in the format) |
 | `app.py` | dashboard: Coverage, Section A, Section B, Section C (P1-P9), Compare companies, Download data |
 | `data/` | `universe.csv`, `nse_listing.csv`, `filings_fy*.csv` (status per company), `facts_fy*.parquet` |
+
+## PDF check (stage 2)
+Tables show a small badge beside each value checked against the filing's PDF: ✓ matches (hover for the page), ⚠ the PDF
+differs by a unit factor (crore/lakh/million), ? not found in the PDF. Toggle with *Show PDF check* in the sidebar. The
+**Verification** page lists status counts and, per company, the ⚠/? rows with links to the PDF page. Only companies
+processed so far are covered.
