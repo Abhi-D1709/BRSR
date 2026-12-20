@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 # Fixed log schema: every _log_*.csv row is written with exactly these columns, so the header never depends on which row came first.
 LOG_COLS = ["symbol", "status", "pages_total", "page_start", "page_end", "pages_docling", "n_tables", "seconds", "mode",
-            "error", "parquet_kb"]
+            "error", "parquet_kb", "source", "pdf_url_used"]
 
 
 def work(jobs, a, logf):
@@ -29,13 +29,25 @@ def work(jobs, a, logf):
         try:
             try:
                 p = pdf.download(url, ROOT / f"data/pdf/{a.fy}/{sym}.pdf")
+                log.update(source="brsr", pdf_url_used=url)
             except Exception as e:
                 log.update(status="download_failed", error=str(e)[:200])
                 p = None
+                try:  # fallback: full annual report from NSE's annual-reports API
+                    from brsr import nse
+                    ar = nse.annual_report_url(sym, a.fy)
+                    if ar:
+                        p = pdf.download(ar, ROOT / f"data/pdf/{a.fy}/{sym}_AR.pdf")
+                        log.update(status="ok", error="", source="annual_report", pdf_url_used=ar)
+                except Exception as e2:
+                    log.update(error=(log["error"] + f" | AR: {e2}")[:200])
+                    p = None
             if p:
                 facts = pd.read_parquet(facts_all, filters=[("symbol", "==", sym)])
+                src = {k: log.get(k, "") for k in ("source", "pdf_url_used")}
                 df, log = pdf.extract(sym, p, a.mode, facts=facts if len(facts) else None, fy=a.fy,
                                       threads=threads, docling_all=a.docling_all)
+                log.update(src)
                 if df is not None:
                     df.to_parquet(dest, compression="zstd", index=False)
                     log["parquet_kb"] = dest.stat().st_size // 1024

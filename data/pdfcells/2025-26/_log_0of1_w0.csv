@@ -4,3 +4,6 @@ HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporat
 ICICIBANK,ok,510,452,510,18,129,90.3,fast,,42
 SBIN,ok,168,119,149,20,153,145.0,fast,,44
 HINDUNILVR,ok,40,3,39,21,130,146.9,fast,,54
+HDFCBANK,ok,678,581,630,23,113,120.2,fast,,41,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29735_HDFCBANK_2025_2026_A_12667766_11072026001055.pdf
+SUNPHARMA,ok,345,108,149,26,132,99.7,fast,,50,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29590_SUNPHARMA_2025_2026_A_19925421_06072026185825.pdf
+TITAN,ok,473,218,262,31,157,110.7,fast,,45,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29549_TITAN_2025_2026_A_11906853_03072026125809.pdf

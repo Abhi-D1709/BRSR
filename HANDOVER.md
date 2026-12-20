@@ -49,3 +49,5 @@
 - **Raw values in downloads**, formatted values on screen (percent ×100, Indian grouping).
 - **Wide downloads split per section**: one table for all sections would have ~10,000 columns.
 - **Parquet in git** (~20 MB/FY) so the dashboard runs without re-downloading; raw XML (~1.4 GB) is gitignored.
+
+- Annual-report fallback (26 FY2025-26 BRSR 404s): `nse.annual_report_url`; may differ from the separately filed BRSR PDF (e.g. TITAN, HDFCBANK re-filed Sep 2026). Verified rows from it carry the annual-report URL (`pdf_url`).

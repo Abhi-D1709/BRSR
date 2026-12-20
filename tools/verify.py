@@ -19,7 +19,7 @@ from brsr import verify  # noqa: E402
 
 # Same fixed schema as tools/extract.py LOG_COLS. Positional, so old 10-column headers still map correctly.
 LOG_COLS = ["symbol", "status", "pages_total", "page_start", "page_end", "pages_docling", "n_tables", "seconds", "mode",
-            "error", "parquet_kb"]
+            "error", "parquet_kb", "source", "pdf_url_used"]
 
 
 def read_logs(cdir):
@@ -38,6 +38,17 @@ def read_logs(cdir):
     return chosen
 
 
+def read_log_urls(cdir):
+    """{symbol: pdf_url_used} from logs (rows that have it; later rows win). Old rows lack the field."""
+    urls = {}
+    for p in sorted(glob.glob(os.path.join(cdir, "_log*.csv"))):
+        with open(p, newline="") as fh:
+            for row in csv.DictReader(fh, fieldnames=LOG_COLS):
+                if row.get("symbol") and row.get("status") == "ok" and row.get("pdf_url_used"):
+                    urls[row["symbol"]] = row["pdf_url_used"]
+    return urls
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fy", default="2025-26")
@@ -48,6 +59,7 @@ def main(argv=None):
     cdir = a.cells_dir or f"data/pdfcells/{a.fy}"
     facts_path = f"data/facts_fy{a.fy}.parquet"
     status = read_logs(cdir)
+    used = read_log_urls(cdir)
     have = {os.path.basename(p)[:-8] for p in glob.glob(os.path.join(cdir, "*.parquet"))}
     syms = [s for s in a.symbols.split(",") if s] or sorted(have | set(status))
     t0 = time.time()
@@ -60,6 +72,7 @@ def main(argv=None):
         st = status.get(s, "ok" if s in have else "no_pdf")
         out.append(verify.verify_company(s, facts, cells, a.fy, st))
     res = pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=verify.OUT_COLS)
+    res["pdf_url"] = res["symbol"].map(used).fillna("")
     path = a.out or f"data/verified_fy{a.fy}.parquet"
     res.to_parquet(path, index=False)
     print(res.groupby(["symbol", "status"]).size().unstack(fill_value=0).to_string())

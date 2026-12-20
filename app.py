@@ -195,11 +195,14 @@ if page == "ver":
         sel = st.multiselect("Status", ["SCALE_ERROR", "NOT_FOUND"], default=["SCALE_ERROR", "NOT_FOUND"])
         t = v[v["status"].isin(sel)]
         q = st.text_input("Filter disclosure", "")
+        pdf_base = row["pdf_url"]
+        if "pdf_url" in v.columns and len(v) and isinstance(v["pdf_url"].iloc[0], str) and v["pdf_url"].iloc[0]:
+            pdf_base = v["pdf_url"].iloc[0]  # annual-report fallback URL, when used
         out = pd.DataFrame({
             "Disclosure": t["concept"].map(lambda c: view.clean(label(c))),
             "Breakdown": t["dims"].map(dims_label), "Year": t["period"].map(lambda p: view.fy_label(fy, p)),
             "Status": t["status"], "XBRL value": t["xbrl_num"], "PDF value": t["pdf_value"], "Ratio": t["ratio"],
-            "Page": t["page"], "PDF": [f"{row['pdf_url']}#page={int(p)}" if pd.notna(p) else row["pdf_url"] for p in t["page"]]})
+            "Page": t["page"], "PDF": [f"{pdf_base}#page={int(p)}" if pd.notna(p) else pdf_base for p in t["page"]]})
         if q:
             out = out[out["Disclosure"].str.contains(q, case=False, regex=False)]
         out = out.sort_values(["Status", "Disclosure"], ascending=[False, True])
