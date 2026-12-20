@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error
+HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404
+M&M,ok,53,2,49,26,150,145.6,fast,,51
+ADANIPOWER,ok,34,9,33,19,139,159.4,fast,,41
+TECHM,ok,47,2,43,16,99,72.7,fast,,32
+JSWENERGY,ok,55,2,53,20,141,103.6,fast,,51
+UNITDSPR,ok,59,1,59,24,144,119.4,fast,,50
+JINDALSTEL,ok,53,2,52,24,138,122.6,fast,,46
+DIXON,ok,65,1,65,25,111,109.0,fast,,34
+YESBANK,ok,311,189,213,18,174,142.6,fast,,51
+FACT,ok,62,2,54,15,113,80.2,fast,,43
+TATACOMM,ok,99,2,65,28,156,110.3,fast,,49
+FEDERALBNK,ok,48,2,39,14,125,65.7,fast,,35
+AWL,ok,43,1,33,13,96,53.8,fast,,28

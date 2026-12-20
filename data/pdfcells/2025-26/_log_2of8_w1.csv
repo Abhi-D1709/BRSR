@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+LT,ok,756,348,404,27,132,166.0,fast,,53
+ADANIPORTS,ok,56,50,52,3,6,12.2,fast,,12
+JIOFIN,ok,37,3,32,14,102,77.6,fast,,34
+TATAPOWER,ok,57,3,53,25,150,121.7,fast,,51
+NTPCGREEN,ok,60,2,44,19,137,105.2,fast,,34
+CUMMINSIND,ok,54,1,54,1,1,20.0,fast,,6
+SHREECEM,ok,23,2,23,14,156,130.4,fast,,38
+IDEA,ok,55,2,51,28,138,118.2,fast,,36
+KALYANKJIL,ok,32,2,32,15,111,91.4,fast,,31
+VOLTAS,ok,56,2,43,22,135,106.3,fast,,35
+HUDCO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_540530_30072026194141.pdf: HTTP 404
+KPITTECH,ok,61,2,61,21,126,103.7,fast,,43
