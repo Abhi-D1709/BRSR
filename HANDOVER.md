@@ -16,13 +16,35 @@
 - Everything is on `main`.
 
 ## Stage 2 status (PDF verification)
-- Built: `tools/extract.py` → `data/pdfcells/`, `tools/verify.py` → `data/verified_fy*.parquet`, dashboard badges +
-  Verification page (ARCHITECTURE.md § Stage 2).
-- Extraction is running in 8 parallel cloud sessions (`--shard i/8`), both FYs. Only 9 FY2025-26 filings were done when the
-  UI was built (RELIANCE, TCS, INFY, ITC, BHARTIARTL, ICICIBANK, LICI, SBIN, HINDUNILVR); others show "not yet verified".
-  After extraction: merge `data/pdfcells/`, run `python tools/verify.py --fy 2025-26` (and 2024-25), commit parquet.
-- Open: (a) AMBIGUOUS ≈ 70% of facts, mostly small integers; confirming them needs row/column-position matching.
-  (b) NOT_FOUND is mostly values the PDF doesn't print. (c) HDFCBANK FY2025-26 PDF returns 404 (status NO_PDF).
+Final verify run at commit `41fbdca` (`data/verified_fy*.parquet`). Tools: `tools/extract.py`, `tools/verify.py` (ARCHITECTURE.md § Stage 2).
+
+| Status | FY2025-26 (942 filings, 1,113,531 facts) | FY2024-25 (957 filings, 1,115,621 facts) |
+|---|---|---|
+| AMBIGUOUS | 73.7% (820,137) | 74.3% (828,533) |
+| MATCH | 17.9% (199,870) | 17.9% (200,117) |
+| NOT_FOUND | 7.9% (87,802) | 7.2% (79,768) |
+| NO_PDF | 0.4% (4,623) | 0.5% (5,915) |
+| SCALE_ERROR | 0.1% (1,099) | 0.1% (1,288) |
+
+**NO_PDF (user to download manually):**
+- FY2025-26: ALOKINDS, BANKBARODA, MAZDOCK, OFSS (annual report refers to a separate BRSR not on NSE).
+- FY2024-25: ACCELYA, BOROLTD, PSB, RPSGVENT, SUNDARMHLD (all-blank pages).
+
+**Suspect source documents (>50% NOT_FOUND)** — likely wrong/partial PDF (e.g. annual-report fallback, BRSR slice missed)
+or extraction failure; not yet investigated:
+- FY2025-26 (44): AADHARHFC ADANIPORTS APLLTD APOLLO BLUEDART CAPACITE CEIGALL CENTRALBK CUMMINSIND DBL DELHIVERY
+  EQUITASBNK FINOPB GATEWAY GRASIM GRINDWELL GULFOILLUB HATSUN HINDOILEXP HPL JAMNAAUTO KAJARIACER KARURVYSYA LICHSGFIN
+  LLOYDSME MARICO MPSLTD NATIONALUM NAVINFLUOR PETRONET PIDILITIND POLYPLEX SALASAR SHAREINDIA SUBROS SULA TATACONSUM TI
+  TVSMOTOR VEDL VINATIORGA WABAG WELSPUNLIV WONDERLA
+- FY2024-25 (36): ANANDRATHI BEML BORORENEW DCXINDIA DEEPAKFERT DELTACORP DIXON EQUITASBNK EXICOM FINOPB HDFCBANK HGS
+  JAMNAAUTO MAHSEAMLES MASTEK MMTC MPSLTD NATCOPHARM NATIONALUM NH PCJEWELLER PFOCUS PTC PVSL RATEGAIN RHIM RTNINDIA
+  SEQUENT SHARDACROP SHREECEM SINDHUTRAD STYLAMIND SYRMA TATACONSUM TATAMOTORS WABAG
+
+**Next steps:**
+1. Investigate the >50% NOT_FOUND filings (slice/source check).
+2. Row/column-position matching to resolve AMBIGUOUS (mostly small integers).
+3. Manual PDFs for the NO_PDF list.
+4. Review SCALE_ERROR facts (~2.4k) as candidate XBRL unit errors; correct only on confirmed PDF evidence.
 
 ## Known gaps / open issues
 1. **Missing filings** (43 / 54): no BRSR XBRL on NSE — likely BSE-only, late, or renamed. Listed on the Coverage page.
