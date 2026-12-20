@@ -35,3 +35,15 @@ HGINFRA,ok,39,2,39,19,121,120.8,fast,,36
 CHOICEIN,ok,189,45,67,11,115,124.8,fast,,32
 RATEGAIN,ok,45,2,43,16,117,121.4,fast,,32
 ASKAUTOLTD,ok,62,3,62,20,128,118.4,fast,,38
+PFC,scanned,0,,,0,0,0,fast,,
+ALOKINDS,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_521070_29062026123854.pdf: HTTP 404,
+ASTRAMICRO,ok,44,2,44,18,129,122.4,fast,,33
+DBL,ok,44,2,3,2,12,10.1,fast,,8
+INDIGOPNTS,ok,33,1,33,7,125,74.5,fast,,30
+NESCO,ok,24,2,24,15,116,145.8,fast,,45
+NFL,ok,48,2,47,13,112,82.7,fast,,44
+PRINCEPIPE,ok,36,1,36,22,132,149.1,fast,,33
+CSBBANK,ok,47,3,45,15,132,122.3,fast,,35
+BBL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_503960_26062026151323.pdf: HTTP 404,
+BOROLTD,ok,32,2,32,21,142,156.8,fast,,35
+ROSSARI,ok,58,3,57,19,123,105.1,fast,,34
