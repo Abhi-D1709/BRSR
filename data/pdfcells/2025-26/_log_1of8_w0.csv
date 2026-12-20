@@ -12,3 +12,16 @@ SAIL,ok,51,1,50,26,150,145.9,fast,,55
 COCHINSHIP,ok,40,2,40,19,115,124.0,fast,,36
 PAYTM,ok,69,2,69,21,150,120.9,fast,,54
 360ONE,ok,52,7,52,14,122,92.5,fast,,46
+TITAN,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500114_03072026141930.pdf: HTTP 404
+NIACL,ok,43,1,43,14,77,107.7,fast,,14
+TATAINVEST,ok,42,2,42,7,96,54.1,fast,,28
+GLAND,ok,35,2,29,17,102,137.8,fast,,45
+AEGISLOG,ok,42,2,42,14,110,105.6,fast,,33
+WHIRLPOOL,ok,48,2,43,22,124,130.3,fast,,31
+NUVAMA,ok,26,2,23,13,147,140.6,fast,,36
+DEVYANI,scanned,46,,,0,0,0,fast,
+NCC,ok,51,2,51,15,126,100.0,fast,,36
+TRIDENT,ok,47,2,47,18,109,110.8,fast,,43
+IFCI,ok,39,2,32,13,120,110.2,fast,,31
+APTUS,ok,43,2,42,21,125,122.2,fast,,29
+CLEAN,ok,43,1,43,20,133,149.3,fast,,43
