@@ -30,3 +30,16 @@ AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BR
 PGEL,ok,40,1,40,19,119,95.2,fast,,33
 RPOWER,ok,32,2,32,17,114,76.5,fast,,30
 PRAJIND,ok,38,2,38,17,128,80.3,fast,,36
+BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500049_07082026142426.pdf: HTTP 404
+AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539177_05092026144410.pdf: HTTP 404
+ECLERX,ok,41,2,38,14,97,61.2,fast,,36
+AETHER,ok,25,2,20,17,72,66.3,fast,,28
+INOXINDIA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_544046_01062026165152.pdf: HTTP 404
+SFL,ok,42,1,42,22,136,72.8,fast,,44
+JLHL,ok,20,2,3,2,6,5.6,fast,,7
+BLUEJET,ok,71,2,63,19,114,58.9,fast,,36
+RTNPOWER,ok,35,2,34,11,109,36.9,fast,,27
+SHILPAMED,scanned,0,,,0,0,0,fast,
+TMB,ok,56,2,54,11,118,46.1,fast,,38
+UNIMECH,ok,31,2,31,17,108,58.7,fast,,28
+TDPOWERSYS,ok,34,2,34,17,125,60.0,fast,,27

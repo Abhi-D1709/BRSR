@@ -35,3 +35,5 @@ PURVA,ok,61,1,60,19,131,61.4,fast,,40
 ROUTE,ok,36,1,36,17,113,54.5,fast,,27
 POWERMECH,ok,30,2,3,2,12,7.3,fast,,8
 BBOX,ok,66,2,65,22,123,65.1,fast,,34
+BANKBARODA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532134_29052026190959.pdf: HTTP 404
+KAJARIACER,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500233_21082026132702.pdf: HTTP 404
