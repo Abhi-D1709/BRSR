@@ -38,3 +38,16 @@ LXCHEM,ok,47,2,3,2,12,13.9,fast,,9,brsr,https://nsearchives.nseindia.in/corporat
 VAIBHAVGBL,ok,28,2,28,10,87,75.6,fast,,27,brsr,https://nsearchives.nseindia.in/corporate/VAIBHAVGBL_12072025214254_BRSR_VGL_202425.pdf
 EPL,ok,43,2,43,24,156,146.7,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/EPL_18082025233959_SEIntimationReg34_2_Sd.pdf
 SANSERA,ok,63,3,4,2,10,9.5,fast,,8,brsr,https://nsearchives.nseindia.in/corporate/SANSERA_04092025140058_BRSR.pdf
+HCC,ok,33,2,33,13,118,105.0,fast,,28,brsr,https://nsearchives.nseindia.in/corporate/HCC_23072025173100_BRSR.pdf
+GABRIEL,ok,69,2,68,23,156,169.9,fast,,53,brsr,https://nsearchives.nseindia.in/corporate/GABRIEL_16082025192629_BRSR_SE_intimation_final_signed.pdf
+GULFOILLUB,ok,51,2,50,24,137,190.8,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/GULFOILLUB_05092025185519_BRSR2025.pdf
+PGEL,ok,39,1,39,16,115,120.7,fast,,30,brsr,https://nsearchives.nseindia.in/corporate/PGEL_30082025210512_PGELBRSR202425.pdf
+BOROLTD,error,0,,,0,0,0,fast,ConversionError: Conversion failed for: BOROLTD.pdf with status: failure. Errors: docling-parse could not load document 4753e7023fb3aa94c5e9788b0b10edf8049a991cd62a6a012be9eb4497765ccb: Failed to load,,brsr,https://nsearchives.nseindia.in/corporate/SIDBOROLTD_05072025155458_Borosil_Limited_-_BRSR_-_FY_2024-25.pdf
+ADVENZYMES,ok,36,2,36,21,129,168.2,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/AETL_03072025194001_BRSR.pdf
+THANGAMAYL,ok,40,3,40,14,95,95.9,fast,,26,brsr,https://nsearchives.nseindia.in/corporate/THANGAMAYL_04072025151745_brsr2025.pdf
+RAMKY,ok,31,2,31,18,124,134.6,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/RAMKY_03092025182659_BRSROCRDSC.pdf
+ARVSMART,ok,52,1,52,7,125,89.9,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/539301_15072025141852_ASLBRSR2025.pdf
+BAJAJCON,ok,37,2,37,8,84,73.7,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/BAJAJCON_19072025224235_Exchanges_BRSR.pdf
+SHARDACROP,ok,38,2,3,2,2,4.6,fast,,6,brsr,https://nsearchives.nseindia.in/corporate/SHARDACROP_14072025122621_NSE.pdf
+SMLISUZU,ok,40,2,40,20,110,115.3,fast,,30,brsr,https://nsearchives.nseindia.in/corporate/SMLISUZU_03092025223533_058-SE_BRSR_2025_sd.pdf
+FILATEX,ok,25,2,25,8,85,66.0,fast,,26,brsr,https://nsearchives.nseindia.in/corporate/FILATEX_03092025231341_Filatex_BRSR_2025.pdf
