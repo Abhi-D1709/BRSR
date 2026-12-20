@@ -35,3 +35,15 @@ FORCEMOT,ok,38,2,33,17,127,106.1,fast,,34
 IIFLCAPS,ok,53,2,53,23,136,97.7,fast,,40
 MASTEK,ok,33,2,33,15,92,59.4,fast,,32
 SYRMA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_543573_03082026161430.pdf: HTTP 404
+FLUOROCHEM,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542812_27082026183120.pdf: HTTP 404
+GRAPHITE,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_509488_08072026163416.pdf: HTTP 404
+SYRMA,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_543573_03082026161430.pdf: HTTP 404
+SHOPERSTOP,ok,42,2,42,9,106,62.3,fast,,28
+LXCHEM,ok,46,2,3,2,14,14.3,fast,,9
+DODLA,ok,17,2,17,11,145,112.9,fast,,37
+KRBL,ok,45,2,45,28,144,151.4,fast,,40
+CEIGALL,ok,18,1,18,0,0,6.4,fast,,5
+IXIGO,ok,31,2,3,2,14,10.0,fast,,9
+SHARDACROP,ok,35,1,35,19,83,99.2,fast,,21
+OPTIEMUS,ok,43,2,42,17,141,100.8,fast,,29
+GANECOS,ok,41,2,41,15,99,79.7,fast,,31
