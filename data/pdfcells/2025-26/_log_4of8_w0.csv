@@ -38,3 +38,16 @@ REDTAPE,ok,38,2,38,17,111,83.6,fast,,30
 GALAXYSURF,ok,45,1,45,26,144,105.3,fast,,34
 HOMEFIRST,ok,59,2,54,11,112,56.9,fast,,32
 TRIVENI,ok,61,1,61,24,122,85.6,fast,,39
+NESTLEIND,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500790_05062026165313.pdf: HTTP 404
+PNB,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532461_27052026201816.pdf: HTTP 404
+GILLETTE,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_507815_08082026165904.pdf: HTTP 404
+RAYMONDLSL,no_brsr_section,378,,,0,0,0,fast,
+TIMETECHNO,ok,40,2,39,19,132,105.3,fast,,43
+ACI,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_543657_22052026143312.pdf: HTTP 404
+ANURAS,ok,51,1,51,17,118,77.5,fast,,40
+AHLUCONT,ok,44,4,43,17,124,70.6,fast,,29
+MANINFRA,ok,31,2,31,14,100,65.5,fast,,30
+GREENLAM,ok,34,2,34,13,113,65.5,fast,,31
+ORIENTCEM,ok,27,2,27,13,141,113.9,fast,,42
+PILANIINVS,ok,24,2,24,11,71,44.5,fast,,19
+ALLCARGO,scanned,44,,,0,0,0,fast,

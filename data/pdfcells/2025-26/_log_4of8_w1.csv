@@ -35,3 +35,15 @@ CANFINHOME,ok,55,2,52,17,116,76.0,fast,,38
 PRUDENT,ok,33,2,32,18,77,66.1,fast,,25
 DBREALTY,ok,41,2,41,19,126,95.1,fast,,32
 VIJAYA,ok,30,2,30,18,116,85.4,fast,,26
+HINDALCO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500440_15072026131758.pdf: HTTP 404
+GVT&D,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_522275_14082026123221.pdf: HTTP 404
+BBTC,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_501425_18072026113544.pdf: HTTP 404
+CCL,ok,52,5,49,19,129,116.6,fast,,37
+RUSTOMJEE,ok,40,1,40,19,149,105.7,fast,,43
+FDC,ok,19,2,19,16,154,136.9,fast,,43
+EPIGRAL,ok,53,2,52,20,140,90.0,fast,,38
+ICIL,ok,40,2,40,22,129,116.0,fast,,37
+EMUDHRA,ok,36,2,36,13,82,37.9,fast,,23
+SURYAROSNI,ok,55,3,54,16,124,49.6,fast,,50
+RALLIS,ok,47,2,38,21,131,75.5,fast,,38
+GAEL,ok,42,2,42,13,111,56.0,fast,,32
