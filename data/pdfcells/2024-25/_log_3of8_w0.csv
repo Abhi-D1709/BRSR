@@ -62,3 +62,4 @@ HITECH,ok,47,3,46,7,93,57.9,fast,,28,brsr,https://nsearchives.nseindia.in/corpor
 GLOBUSSPR,ok,18,1,18,13,150,157.2,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/GLOBUSSPR_25072025133203_BRSR.pdf
 GREENPOWER,ok,35,2,35,8,94,77.9,fast,,25,brsr,https://nsearchives.nseindia.in/corporate/GREENPOWER_20062025105739_SEIntimationBRSR.pdf
 VSSL,ok,41,2,41,18,123,118.9,fast,,32,brsr,https://nsearchives.nseindia.in/corporate/VSSL_02092025180409_VSSL_BRSR.pdf
+BOROLTD,error,0,,,0,0,0,fast,ConversionError: Conversion failed for: BOROLTD.pdf with status: failure. Errors: docling-parse could not load document 4753e7023fb3aa94c5e9788b0b10edf8049a991cd62a6a012be9eb4497765ccb: Failed to load,,brsr,https://nsearchives.nseindia.in/corporate/SIDBOROLTD_05072025155458_Borosil_Limited_-_BRSR_-_FY_2024-25.pdf
