@@ -1,0 +1,7 @@
+# Stage-2 extraction only (heavy). The Streamlit app must NOT need these.
+# CPU torch first:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+docling
+pymupdf
+pandas
+pyarrow
+requests

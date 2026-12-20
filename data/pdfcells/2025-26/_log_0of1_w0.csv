@@ -1,0 +1,6 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+RELIANCE,ok,52,3,49,15,140,175.7,fast,,61
+HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404
+ICICIBANK,ok,510,452,510,18,129,90.3,fast,,42
+SBIN,ok,168,119,149,20,153,145.0,fast,,44
+HINDUNILVR,ok,40,3,39,21,130,146.9,fast,,54

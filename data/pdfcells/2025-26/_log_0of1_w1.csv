@@ -1,0 +1,6 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+TCS,ok,53,3,53,23,117,111.0,fast,,46
+BHARTIARTL,ok,36,2,36,18,103,84.1,fast,,34
+INFY,ok,384,138,193,22,123,101.0,fast,,54
+LICI,ok,120,63,109,24,107,109.4,fast,,34
+ITC,ok,56,3,56,13,98,65.2,fast,,46
