@@ -47,3 +47,20 @@ CSBBANK,ok,47,3,45,15,132,122.3,fast,,35
 BBL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_503960_26062026151323.pdf: HTTP 404,
 BOROLTD,ok,32,2,32,21,142,156.8,fast,,35
 ROSSARI,ok,58,3,57,19,123,105.1,fast,,34
+DEVYANI,scanned,46,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/BRSR_543330_24072026161429.pdf
+BBL,ok,193,69,121,23,133,115.5,fast,,41,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29457_BBL_2025_2026_A_5120952_26062026142232.pdf
+GREENPLY,ok,42,2,3,2,14,10.4,fast,,8,brsr,https://nsearchives.nseindia.in/corporate/BRSR_526797_01082026123108.pdf
+FCL,ok,32,1,31,13,116,82.3,fast,,30,brsr,https://nsearchives.nseindia.in/corporate/BRSR_533333_19082026165008.pdf
+SOTL,ok,30,2,30,17,112,92.2,fast,,29,brsr,https://nsearchives.nseindia.in/corporate/BRSR_524667_07082026105333.pdf
+HONDAPOWER,ok,27,2,27,13,99,77.5,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/BRSR_522064_31072026130641.pdf
+DATAMATICS,no_brsr_section,239,,,0,0,0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30675_DATAMATICS_2025_2026_A_3683126_26082026181139.pdf
+SINDHUTRAD,ok,292,138,165,0,27,35.9,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/SINDHUTRAD_02092026155732_BRSR2026Signed.pdf
+MAITHANALL,ok,29,1,29,19,98,103.3,fast,,24,brsr,https://nsearchives.nseindia.in/corporate/MAITHANALL_07092026175840_BRSR2026.pdf
+BAJEL,ok,209,98,125,17,166,131.7,fast,,42,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_32232_BAJEL_2025_2026_A_14575981_27102026193532.pdf
+HINDOILEXP,ok,29,1,29,1,1,11.4,fast,,6,brsr,https://nsearchives.nseindia.in/corporate/HINDOILEXPCS_02092026172858_BRSR_2Sep2026.pdf
+NILKAMAL,ok,30,2,29,14,114,85.9,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/BRSR_523385_22062026124014.pdf
+DEVYANI,scanned,46,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/BRSR_543330_24072026161429.pdf
+DATAMATICS,no_brsr_section,239,,,0,0,0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30675_DATAMATICS_2025_2026_A_3683126_26082026181139.pdf
+FILATEX,ok,22,2,22,7,91,80.5,fast,,27,brsr,https://nsearchives.nseindia.in/corporate/FILATEX_31082026175840_FILATEX_BRSR_2025-26.pdf
+LANDMARK,ok,50,2,38,18,124,105.3,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/LANDMARK_02092026175430_FInalBRSR202526.pdf
+IOLCP,ok,32,2,32,19,126,95.3,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/BRSR_524164_08082026111539.pdf
