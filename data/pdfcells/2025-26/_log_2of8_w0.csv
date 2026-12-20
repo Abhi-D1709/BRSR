@@ -12,3 +12,7 @@ FACT,ok,62,2,54,15,113,80.2,fast,,43
 TATACOMM,ok,99,2,65,28,156,110.3,fast,,49
 FEDERALBNK,ok,48,2,39,14,125,65.7,fast,,35
 AWL,ok,43,1,33,13,96,53.8,fast,,28
+HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404
+HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404
+ESCORTS,ok,62,2,56,25,144,522.3,fast,,46
+ESCORTS,ok,62,2,56,25,144,598.3,fast,,46
