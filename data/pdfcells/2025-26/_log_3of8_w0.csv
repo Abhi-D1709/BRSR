@@ -12,3 +12,29 @@ MRF,ok,40,3,36,19,105,82.0,fast,,31
 PREMIERENE,ok,37,4,36,20,107,87.4,fast,,34
 TATAELXSI,ok,60,3,60,20,111,70.0,fast,,33
 JUBLFOOD,ok,45,1,45,20,137,86.8,fast,,39
+DLF,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532868_11072026155557.pdf: HTTP 404
+DLF,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532868_11072026155557.pdf: HTTP 404
+MFSL,ok,59,4,50,27,158,692.8,fast,,34
+MFSL,ok,59,4,50,27,158,744.9,fast,,34
+DALBHARAT,ok,54,2,41,16,127,408.4,fast,,40
+DALBHARAT,ok,54,2,41,16,127,477.2,fast,,40
+KPRMILL,ok,38,2,38,22,125,463.8,fast,,38
+DELHIVERY,ok,40,38,39,2,3,28.5,fast,,7
+KPRMILL,ok,38,2,38,22,125,415.1,fast,,38
+DELHIVERY,ok,40,38,39,2,3,18.3,fast,,7
+HSCL,ok,145,18,135,27,146,458.2,fast,,49
+HSCL,ok,145,18,135,27,146,435.1,fast,,49
+CESC,ok,51,2,45,15,125,297.2,fast,,42
+CESC,ok,51,2,45,15,125,276.0,fast,,42
+TEJASNET,ok,33,2,33,23,139,498.8,fast,,35
+TEJASNET,ok,33,2,33,23,139,509.1,fast,,35
+BIKAJI,ok,51,2,45,21,134,488.8,fast,,34
+BIKAJI,ok,51,2,45,21,134,470.1,fast,,34
+AFCONS,ok,50,2,44,23,132,527.9,fast,,39
+AFCONS,ok,50,2,44,23,132,548.6,fast,,39
+ERIS,ok,58,2,50,13,87,171.7,fast,,36
+ERIS,ok,58,2,50,13,87,229.1,fast,,36
+ASAHIINDIA,ok,60,2,54,30,145,180.9,fast,,43
+ASAHIINDIA,ok,60,2,54,30,145,177.7,fast,,43
+ACE,ok,40,1,35,16,107,130.2,fast,,32
+ACE,ok,40,1,35,16,107,112.6,fast,,32

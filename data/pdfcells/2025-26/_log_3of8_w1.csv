@@ -11,3 +11,27 @@ PHOENIXLTD,ok,44,2,39,14,105,85.5,fast,,29
 NYKAA,ok,49,2,42,20,120,149.2,fast,,36
 PAGEIND,ok,59,1,59,22,127,165.4,fast,,53
 NAM-INDIA,ok,33,2,33,18,110,92.8,fast,,34
+GODREJCP,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532424_15072026212442.pdf: HTTP 404
+GODREJCP,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532424_15072026212442.pdf: HTTP 404
+APARINDS,ok,36,2,32,25,177,941.6,fast,,73
+APARINDS,ok,36,2,32,25,177,1089.9,fast,,73
+IGL,ok,233,55,88,19,112,463.5,fast,,37
+IGL,ok,233,55,88,19,112,441.7,fast,,37
+MEDANTA,ok,59,2,59,20,143,448.3,fast,,33
+MEDANTA,ok,59,2,59,20,143,477.0,fast,,33
+SUNDRMFAST,ok,263,53,84,14,120,302.9,fast,,32
+SUNDRMFAST,ok,263,53,84,14,120,286.6,fast,,32
+ARE&M,ok,69,2,53,23,144,430.6,fast,,39
+ARE&M,ok,69,2,53,23,144,500.0,fast,,39
+JWL,ok,48,2,43,20,135,396.4,fast,,34
+CYIENT,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532175_29102026093240.pdf: HTTP 404
+PTCIL,ok,36,3,4,2,18,111.3,fast,,9
+JWL,ok,48,2,43,20,135,405.4,fast,,34
+CYIENT,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532175_29102026093240.pdf: HTTP 404
+PTCIL,ok,36,3,4,2,18,103.0,fast,,9
+JYOTHYLAB,ok,57,2,57,18,128,424.9,fast,,40
+JYOTHYLAB,ok,57,2,57,18,128,408.6,fast,,40
+LMW,ok,40,3,40,10,93,276.5,fast,,31
+LMW,ok,40,3,40,10,93,223.0,fast,,31
+ANANDRATHI,ok,40,1,40,11,76,216.0,fast,,25
+ANANDRATHI,ok,40,1,40,11,76,198.6,fast,,25
