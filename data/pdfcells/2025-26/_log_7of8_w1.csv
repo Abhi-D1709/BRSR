@@ -35,3 +35,15 @@ SYMPHONY,ok,62,3,53,16,86,57.5,fast,,35
 JUSTDIAL,ok,28,3,27,15,95,68.1,fast,,26
 ABDL,ok,34,3,34,13,98,75.3,fast,,31
 LLOYDSENGG,ok,26,1,26,8,79,41.1,fast,,27
+OFSS,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532466_25062026191115.pdf: HTTP 404
+HFCL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500183_05092026164926.pdf: HTTP 404
+STARCEMENT,ok,49,2,47,21,141,95.4,fast,,40
+EMBDL,ok,51,3,48,15,123,91.5,fast,,40
+UJJIVANSFB,ok,47,2,44,17,121,107.6,fast,,40
+DHANUKA,ok,40,2,40,26,176,153.7,fast,,50
+SUDARSCHEM,ok,225,45,64,14,142,170.9,fast,,42
+BORORENEW,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/null: HTTP 404
+GOCOLORS,ok,38,3,4,2,14,11.0,fast,,9
+TI,ok,28,1,28,1,0,11.1,fast,,6
+MTARTECH,ok,46,7,42,19,135,83.0,fast,,32
+VAIBHAVGBL,ok,26,2,26,12,89,44.6,fast,,27

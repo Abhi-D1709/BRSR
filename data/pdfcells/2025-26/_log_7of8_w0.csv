@@ -38,3 +38,16 @@ THOMASCOOK,ok,33,2,33,12,131,68.9,fast,,27
 AZAD,ok,28,2,28,10,84,52.0,fast,,23
 PRSMJOHNSN,ok,58,2,58,20,145,118.9,fast,,45
 PGHL,ok,26,3,26,17,79,79.3,fast,,19
+INDIGO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539448_28072026151547.pdf: HTTP 404
+SUZLON,scanned,0,,,0,0,0,fast,
+TEGA,no_brsr_section,295,,,0,0,0,fast,
+KTKBANK,ok,62,2,59,20,139,94.5,fast,,55
+EPL,ok,46,2,46,20,148,97.3,fast,,41
+WELENT,ok,50,2,46,20,124,97.1,fast,,42
+BALUFORGE,ok,33,2,33,16,113,88.3,fast,,29
+GOKEX,ok,31,2,31,16,131,86.3,fast,,37
+JAICORPLTD,ok,42,2,42,22,106,88.6,fast,,32
+AGI,ok,45,3,45,24,122,115.8,fast,,37
+INOXGREEN,ok,36,2,3,2,12,11.1,fast,,8
+ANUP,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542460_31072026212832.pdf: HTTP 404
+VRLLOG,ok,40,2,39,17,130,83.1,fast,,38
