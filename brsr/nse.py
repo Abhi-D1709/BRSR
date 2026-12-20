@@ -57,31 +57,35 @@ _ar_session: requests.Session | None = None
 _ar_last = 0.0
 
 
-def annual_report_url(symbol: str, fy: str) -> str | None:
-    """Annual-report PDF URL for a symbol/FY (e.g. '2025-26') from NSE's annual-reports API, else None. ~1 req/s."""
+def annual_report_url(symbol: str, fy: str, tries: int = 3) -> str | None:
+    """Annual-report PDF URL for a symbol/FY (e.g. '2025-26') from NSE's annual-reports API, else None. ~1 req/s.
+    Retries on transient errors (the API sometimes answers empty/403 to a stale session)."""
     global _ar_session, _ar_last
-    try:
-        if _ar_session is None:
-            _ar_session = requests.Session()
-            _ar_session.headers.update({**HEADERS, "Referer": AR_REFERER})
-            _ar_session.get(AR_REFERER, timeout=30)
-        wait = 1.0 - (time.time() - _ar_last)
-        if wait > 0:
-            time.sleep(wait)
-        _ar_last = time.time()
-        r = _ar_session.get(BASE + "/api/annual-reports", params={"index": "equities", "symbol": symbol}, timeout=60)
-        r.raise_for_status()
-        d = r.json()
-        rows = d.get("data", d) if isinstance(d, dict) else d
-        y = str(int(fy[:4]))
-        c = [x for x in rows if str(x.get("fromYr")) == y and str(x.get("fileName", "")).startswith("http")]
-        if not c:
-            return None
-        def stamp(x):  # filename ends _ddmmyyyyhhmmss.pdf
-            t = str(x["fileName"]).rsplit("_", 1)[-1].split(".")[0]
-            return t[4:8] + t[2:4] + t[0:2] + t[8:] if len(t) == 14 and t.isdigit() else ""
-        c.sort(key=stamp)
-        return c[-1]["fileName"]
-    except Exception:
-        _ar_session = None
-        return None
+    for k in range(tries):
+        try:
+            if _ar_session is None:
+                _ar_session = requests.Session()
+                _ar_session.headers.update({**HEADERS, "Referer": AR_REFERER})
+                _ar_session.get(AR_REFERER, timeout=30)
+            wait = 1.0 - (time.time() - _ar_last)
+            if wait > 0:
+                time.sleep(wait)
+            _ar_last = time.time()
+            r = _ar_session.get(BASE + "/api/annual-reports", params={"index": "equities", "symbol": symbol}, timeout=60)
+            r.raise_for_status()
+            d = r.json()
+            rows = d.get("data", d) if isinstance(d, dict) else d
+            y = str(int(fy[:4]))
+            c = [x for x in rows if str(x.get("fromYr")) == y and str(x.get("fileName", "")).startswith("http")
+                 and not str(x["fileName"]).lower().endswith(".zip")]
+            if not c:
+                return None
+            def stamp(x):  # filename ends _ddmmyyyyhhmmss.pdf
+                t = str(x["fileName"]).rsplit("_", 1)[-1].split(".")[0]
+                return t[4:8] + t[2:4] + t[0:2] + t[8:] if len(t) == 14 and t.isdigit() else ""
+            c.sort(key=stamp)
+            return c[-1]["fileName"]
+        except Exception:
+            _ar_session = None
+            time.sleep(2 * (k + 1))
+    return None

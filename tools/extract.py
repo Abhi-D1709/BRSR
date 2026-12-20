@@ -18,43 +18,61 @@ LOG_COLS = ["symbol", "status", "pages_total", "page_start", "page_end", "pages_
             "error", "parquet_kb", "source", "pdf_url_used"]
 
 
+def append_log(logf, log):
+    """Append one row; an older log whose header predates LOG_COLS is rewritten to the full header first."""
+    import csv
+    if logf.exists():
+        with open(logf, newline="") as f:
+            rows = list(csv.reader(f))
+        if rows and rows[0] != LOG_COLS:
+            old = rows[0]
+            fixed = [dict(zip(old, r)) | ({"source": r[len(old)], "pdf_url_used": r[len(old) + 1] if len(r) > len(old) + 1 else ""}
+                                           if len(r) > len(old) else {}) for r in rows[1:]]
+            pd.DataFrame(fixed).reindex(columns=LOG_COLS).to_csv(logf, index=False)
+    pd.DataFrame([log]).reindex(columns=LOG_COLS).to_csv(logf, mode="a", header=not logf.exists(), index=False)
+
+
 def work(jobs, a, logf):
     from brsr import pdf
     facts_all = ROOT / f"data/facts_fy{a.fy}.parquet"
     threads = max(1, 4 // a.workers)
-    for sym, url in jobs:
+    for sym, url0 in jobs:
         dest = ROOT / f"data/pdfcells/{a.fy}/{sym}.parquet"
         log = dict(symbol=sym, status="ok", pages_total=0, page_start="", page_end="", pages_docling=0, n_tables=0,
                    seconds=0, mode=a.mode, error="")
         try:
-            try:
-                p = pdf.download(url, ROOT / f"data/pdf/{a.fy}/{sym}.pdf")
-                log.update(source="brsr", pdf_url_used=url)
-            except Exception as e:
-                log.update(status="download_failed", error=str(e)[:200])
-                p = None
-                try:  # fallback: full annual report from NSE's annual-reports API
-                    from brsr import nse
-                    ar = nse.annual_report_url(sym, a.fy)
-                    if ar:
-                        p = pdf.download(ar, ROOT / f"data/pdf/{a.fy}/{sym}_AR.pdf")
-                        log.update(status="ok", error="", source="annual_report", pdf_url_used=ar)
-                except Exception as e2:
-                    log.update(error=(log["error"] + f" | AR: {e2}")[:200])
-                    p = None
-            if p:
-                facts = pd.read_parquet(facts_all, filters=[("symbol", "==", sym)])
-                src = {k: log.get(k, "") for k in ("source", "pdf_url_used")}
-                df, log = pdf.extract(sym, p, a.mode, facts=facts if len(facts) else None, fy=a.fy,
-                                      threads=threads, docling_all=a.docling_all)
-                log.update(src)
-                if df is not None:
-                    df.to_parquet(dest, compression="zstd", index=False)
-                    log["parquet_kb"] = dest.stat().st_size // 1024
+            facts = pd.read_parquet(facts_all, filters=[("symbol", "==", sym)])
+            facts = facts if len(facts) else None
+            df = None
+            # candidates: the BRSR filing, then (if it is missing / truncated / corrupt) the NSE annual report
+            for kind in ("brsr", "annual_report"):
+                try:
+                    if kind == "brsr":
+                        url, dst = url0, ROOT / f"data/pdf/{a.fy}/{sym}.pdf"
+                    else:
+                        from brsr import nse
+                        url = nse.annual_report_url(sym, a.fy)
+                        if not url:
+                            break
+                        dst = ROOT / f"data/pdf/{a.fy}/{sym}_AR.pdf"
+                    p = pdf.download(url, dst)
+                except Exception as e:
+                    if kind == "brsr":
+                        log.update(status="download_failed", error=str(e)[:200])
+                    else:
+                        log.update(error=(log["error"] + f" | AR: {e}")[:200])
+                    continue
+                df, log = pdf.extract(sym, p, a.mode, facts=facts, fy=a.fy, threads=threads, docling_all=a.docling_all)
+                log.update(source=kind, pdf_url_used=url)
+                if df is not None or kind == "annual_report" or log["status"] not in ("bad_pdf", "no_brsr_section"):
+                    break
+            if df is not None:
+                df.to_parquet(dest, compression="zstd", index=False)
+                log["parquet_kb"] = dest.stat().st_size // 1024
         except Exception as e:
             log.update(status="error", error=f"{type(e).__name__}: {e}"[:200])
         print(log, flush=True)
-        pd.DataFrame([log]).reindex(columns=LOG_COLS).to_csv(logf, mode="a", header=not logf.exists(), index=False)
+        append_log(logf, log)
 
 
 def main():

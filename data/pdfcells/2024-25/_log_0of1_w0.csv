@@ -1,0 +1,11 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+INFY,ok,369,127,179,22,120,100.4,fast,,51,brsr,https://nsearchives.nseindia.in/corporate/Infosys_03072025215225_Infosys_Integrated_Annual_Report_2024-25.pdf
+TATASTEEL,ok,554,70,129,40,168,191.2,fast,,79,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_26523_TATASTEEL_2024_2025_A_06062025193058.pdf
+DABUR,ok,544,460,543,24,77,129.3,fast,,46,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_26811_DABUR_2024_2025_A_09072025180150.pdf
+ACC,ok,46,2,40,18,107,92.1,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/ACC_1_13062025170440_ACC_BRSR_2025.pdf
+IREDA,ok,502,141,182,22,136,191.0,fast+ocr,,37,brsr,https://nsearchives.nseindia.in/corporate/IREDAEQ_14072025171302_SignedSENoticeintimation.pdf
+EXIDEIND,ok,412,135,195,29,130,110.3,fast,,39,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_26680_EXIDEIND_2024_2025_A_02072025151517.pdf
+SUNDARMHLD,bad_pdf,35,,,0,0,0,fast,35/35 pages are blank (truncated or corrupt),,brsr,https://nsearchives.nseindia.in/corporate/SUNDARMHLD_30062025152720_SFHLBRSR202425.pdf
+EIHAHOTELS,ok,122,49,71,18,153,139.7,fast,,40,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_26870_EIHAHOTELS_2024_2025_A_11072025222047.pdf
+GAIL,ok,426,138,191,51,92,821.1,fast,,48,brsr,https://nsearchives.nseindia.in/corporate/Himanshugail_07082025171448_agm.pdf
+SAFARI,ok,258,69,109,21,129,93.8,fast,,33,brsr,https://nsearchives.nseindia.in/corporate/SAFARI_08072025155826_AGMNOTICEAR.pdf

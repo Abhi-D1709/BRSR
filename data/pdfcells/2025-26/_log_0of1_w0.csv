@@ -1,9 +1,21 @@
-symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
-RELIANCE,ok,52,3,49,15,140,175.7,fast,,61
-HDFCBANK,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404
-ICICIBANK,ok,510,452,510,18,129,90.3,fast,,42
-SBIN,ok,168,119,149,20,153,145.0,fast,,44
-HINDUNILVR,ok,40,3,39,21,130,146.9,fast,,54
-HDFCBANK,ok,678,581,630,23,113,120.2,fast,,41,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29735_HDFCBANK_2025_2026_A_12667766_11072026001055.pdf
-SUNPHARMA,ok,345,108,149,26,132,99.7,fast,,50,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29590_SUNPHARMA_2025_2026_A_19925421_06072026185825.pdf
-TITAN,ok,473,218,262,31,157,110.7,fast,,45,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29549_TITAN_2025_2026_A_11906853_03072026125809.pdf
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+RELIANCE,ok,52.0,3.0,49.0,15.0,140.0,175.7,fast,,61.0,,
+HDFCBANK,download_failed,0.0,,,0.0,0.0,0.0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500180_11072026001419.pdf: HTTP 404,,,
+ICICIBANK,ok,510.0,452.0,510.0,18.0,129.0,90.3,fast,,42.0,,
+SBIN,ok,168.0,119.0,149.0,20.0,153.0,145.0,fast,,44.0,,
+HINDUNILVR,ok,40.0,3.0,39.0,21.0,130.0,146.9,fast,,54.0,,
+HDFCBANK,ok,678.0,581.0,630.0,23.0,113.0,120.2,fast,,41.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29735_HDFCBANK_2025_2026_A_12667766_11072026001055.pdf
+SUNPHARMA,ok,345.0,108.0,149.0,26.0,132.0,99.7,fast,,50.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29590_SUNPHARMA_2025_2026_A_19925421_06072026185825.pdf
+TITAN,ok,473.0,218.0,262.0,31.0,157.0,110.7,fast,,45.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29549_TITAN_2025_2026_A_11906853_03072026125809.pdf
+PFC,ok,589.0,140.0,177.0,16.0,120.0,143.2,fast,,38.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30267_PFC_2025_2026_A_32266374_08082026181640.pdf
+OFSS,no_brsr_section,197.0,,,0.0,0.0,0.0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29452_OFSS_2025_2026_A_4381822_25062026191736.pdf
+MAZDOCK,no_brsr_section,329.0,,,0.0,0.0,0.0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30197_MAZDOCK_2025_2026_A_10030945_04082026232242.pdf
+GVT&D,ok,220.0,69.0,121.0,21.0,152.0,131.0,fast,,40.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30337_GVT&D_2025_2026_A_9454071_13082026194145.pdf
+CROMPTON,no_brsr_section,341.0,,,0.0,0.0,0.0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/Crompton123_08072026155159_SEIntimationforAnnualReportdispatch.pdf
+INGERRAND,ok,48.0,1.0,48.0,48.0,81.0,474.0,fast+ocr,,36.0,brsr,https://nsearchives.nseindia.in/corporate/BRSR_500210_21092026212101.pdf
+ALOKINDS,no_brsr_section,277.0,,,0.0,0.0,0.0,fast,,,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29475_ALOKINDS_2025_2026_A_21005951_29062026122850.pdf
+TIPSMUSIC,ok,173.0,70.0,99.0,14.0,90.0,72.6,fast,,22.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30260_TIPSMUSIC_2025_2026_A_8665065_08082026133307.pdf
+JKPAPER,ok,305.0,131.0,163.0,20.0,127.0,101.3,fast,,34.0,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30299_JKPAPER_2025_2026_U_4164909_12082026124227.pdf
+ALLCARGO,ok,44.0,1.0,44.0,44.0,76.0,376.7,fast+ocr,,34.0,brsr,https://nsearchives.nseindia.in/corporate/ALLCARGO_22082026001643_BRSR.pdf
+SASKEN,ok,296.0,87.0,142.0,23.0,132.0,79.9,fast,,40.0,brsr,https://nsearchives.nseindia.in/corporate/SASKEN_09072026131613_Ltr_to_SE_BRSR_6_July_2026.pdf
+CROMPTON,ok,341,205,334,31,440,292.3,fast,,134,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_29652_CROMPTON_2025_2026_A_19853481_08072026154232.pdf
