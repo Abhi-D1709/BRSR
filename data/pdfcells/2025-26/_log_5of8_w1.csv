@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+ADANIENT,ok,30,2,30,14,148,149.7,fast,,47
+JSWSTEEL,ok,41,2,40,20,136,149.8,fast,,42
+AMBUJACEM,ok,70,2,70,16,133,97.5,fast,,46
+SHRIRAMFIN,ok,54,2,54,18,141,137.3,fast,,48
+DABUR,ok,109,1,109,29,177,165.3,fast,,70
+LUPIN,ok,41,4,34,22,128,131.2,fast,,38
+WAAREEENER,ok,54,8,49,18,130,90.1,fast,,38
+OBEROIRLTY,ok,47,1,40,25,104,111.7,fast,,38
+JSL,ok,72,3,72,27,153,149.9,fast,,57
+PGHH,ok,30,3,30,18,89,91.2,fast,,25
+AUBANK,scanned,0,,,0,0,0,fast,
+OLAELEC,ok,49,2,49,11,91,91.4,fast,,41
