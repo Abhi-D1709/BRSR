@@ -49,3 +49,5 @@ BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRS
 AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539177_05092026144410.pdf: HTTP 404,
 BEL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500049_07082026142426.pdf: HTTP 404,
 AIIL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539177_05092026144410.pdf: HTTP 404,
+BEL,ok,218,92,113,15,150,157.9,fast,,48,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_30214_BEL_2025_2026_A_16199415_05082026205636.pdf
+AIIL,ok,393,120,130,8,31,31.0,fast,,17,annual_report,https://nsearchives.nseindia.in/annual_reports/AR_31505_AIIL_2025_2026_A_7513500_05092026144745.pdf
