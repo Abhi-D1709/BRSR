@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+KOTAKBANK,ok,447,374,434,24,138,153.7,fast,,63
+TRENT,ok,55,3,48,23,124,117.1,fast,,35
+PIDILITIND,ok,44,41,44,3,4,6.1,fast,,8
+TVSMOTOR,ok,47,45,46,2,5,4.9,fast,,8
+RVNL,ok,27,1,27,15,145,145.8,fast,,47
+SOLARINDS,ok,43,5,43,20,123,102.9,fast,,36
+MARICO,ok,63,14,15,2,6,6.8,fast,,6
+GICRE,ok,45,6,45,20,142,114.1,fast,,38
+PHOENIXLTD,ok,44,2,39,14,105,85.5,fast,,29
+NYKAA,ok,49,2,42,20,120,149.2,fast,,36
+PAGEIND,ok,59,1,59,22,127,165.4,fast,,53
+NAM-INDIA,ok,33,2,33,18,110,92.8,fast,,34

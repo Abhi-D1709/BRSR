@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+HCLTECH,ok,464,216,290,27,125,144.2,fast,,54
+DMART,ok,39,2,37,19,106,99.5,fast,,33
+DLF,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532868_11072026155557.pdf: HTTP 404
+GODREJCP,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532424_15072026212442.pdf: HTTP 404
+HAVELLS,ok,442,179,434,35,460,312.1,fast,,159
+NAUKRI,ok,43,2,40,19,113,101.3,fast,,35
+IDBI,ok,82,4,82,25,159,134.1,fast,,58
+POLICYBZR,ok,52,3,52,19,91,85.6,fast,,32
+NMDC,ok,69,2,61,28,145,159.1,fast,,48
+MRF,ok,40,3,36,19,105,82.0,fast,,31
+PREMIERENE,ok,37,4,36,20,107,87.4,fast,,34
+TATAELXSI,ok,60,3,60,20,111,70.0,fast,,33
+JUBLFOOD,ok,45,1,45,20,137,86.8,fast,,39
