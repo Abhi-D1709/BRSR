@@ -23,3 +23,15 @@ SIGNATURE,ok,59,3,54,27,151,108.2,fast,,37
 BATAINDIA,ok,39,2,39,16,88,62.2,fast,,28
 KIRLOSENG,ok,243,106,129,10,115,83.3,fast,,40
 NEWGEN,ok,37,8,37,18,102,82.6,fast,,26
+OFSS,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_532466_25062026191115.pdf: HTTP 404
+HFCL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_500183_05092026164926.pdf: HTTP 404
+REDINGTON,ok,20,2,18,14,115,110.0,fast,,32
+VTL,ok,55,2,55,23,134,103.7,fast,,44
+HONASA,ok,36,3,35,30,138,122.0,fast,,32
+TTKPRESTIG,ok,47,2,46,20,119,83.5,fast,,46
+MAHSCOOTER,ok,26,2,23,11,65,42.7,fast,,20
+JKTYRE,ok,41,2,41,22,136,95.7,fast,,43
+SYMPHONY,ok,62,3,53,16,86,57.5,fast,,35
+JUSTDIAL,ok,28,3,27,15,95,68.1,fast,,26
+ABDL,ok,34,3,34,13,98,75.3,fast,,31
+LLOYDSENGG,ok,26,1,26,8,79,41.1,fast,,27

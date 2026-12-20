@@ -25,3 +25,16 @@ HFCL,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BR
 SONATSOFTW,ok,42,1,42,20,129,96.9,fast,,31
 RKFORGE,ok,45,3,40,18,112,59.1,fast,,44
 TTML,ok,42,2,35,21,128,71.2,fast,,33
+INDIGO,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_539448_28072026151547.pdf: HTTP 404
+SUZLON,scanned,0,,,0,0,0,fast,
+DOMS,ok,37,3,35,21,120,103.8,fast,,32
+PVRINOX,ok,38,2,38,17,97,101.5,fast,,32
+SARDAEN,ok,48,2,48,13,109,77.2,fast,,43
+CUB,ok,76,2,76,16,115,75.3,fast,,36
+TEGA,no_brsr_section,295,,,0,0,0,fast,
+EUREKAFORB,ok,173,80,96,12,114,98.6,fast,,35
+PNCINFRA,ok,32,2,32,18,124,132.3,fast,,29
+THOMASCOOK,ok,33,2,33,12,131,68.9,fast,,27
+AZAD,ok,28,2,28,10,84,52.0,fast,,23
+PRSMJOHNSN,ok,58,2,58,20,145,118.9,fast,,45
+PGHL,ok,26,3,26,17,79,79.3,fast,,19
