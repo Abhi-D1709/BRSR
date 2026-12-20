@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+NTPC,ok,32,2,29,20,160,192.2,fast,,55
+BAJAJ-AUTO,ok,64,3,63,17,116,116.6,fast,,45
+GRASIM,ok,47,2,10,6,25,65.3,fast,,14
+MOTHERSON,ok,56,2,56,21,119,101.9,fast,,35
+DRREDDY,ok,59,4,59,12,114,91.2,fast,,55
+MANKIND,ok,57,3,57,19,126,124.2,fast,,42
+MAZDOCK,scanned,0,,,0,0,0,fast,
+INDIANB,ok,123,64,118,14,116,93.0,fast,,37
+SUPREMEIND,ok,46,2,41,19,134,121.5,fast,,44
+ABCAPITAL,ok,53,1,53,14,113,88.8,fast,,36
+SUNDARMFIN,ok,339,70,115,22,150,143.1,fast,,40
+GLAXO,ok,49,4,42,17,90,78.5,fast,,38
+SONACOMS,ok,38,2,36,18,134,92.1,fast,,46

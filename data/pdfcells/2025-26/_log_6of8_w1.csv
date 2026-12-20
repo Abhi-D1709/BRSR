@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb
+ULTRACEMCO,ok,21,2,21,16,145,165.2,fast,,44
+HINDZINC,ok,71,4,71,22,140,136.7,fast,,62
+HDFCLIFE,ok,43,3,41,19,96,102.4,fast,,33
+CHOLAFIN,ok,41,2,40,14,123,85.9,fast,,40
+ICICIPRULI,ok,52,1,51,21,113,106.0,fast,,42
+MAXHEALTH,ok,36,1,36,21,162,156.8,fast,,45
+GODREJPROP,ok,24,2,23,14,154,186.5,fast,,52
+SBICARD,ok,49,2,44,20,134,124.1,fast,,44
+UNOMINDA,ok,81,2,3,2,6,10.2,fast,,7
+ASTRAL,ok,38,1,35,17,123,106.9,fast,,38
+VMM,ok,39,2,38,18,121,98.6,fast,,31
+FLUOROCHEM,download_failed,0,,,0,0,0,fast,https://nsearchives.nseindia.in/corporate/BRSR_542812_27082026183120.pdf: HTTP 404
