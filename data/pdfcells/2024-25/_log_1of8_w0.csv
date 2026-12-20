@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+TCS,ok,42,1,42,22,112,104.0,fast,,46,brsr,https://nsearchives.nseindia.in/corporate/TCS_CORPCS_30062025164004_BRSR-2024-25.pdf
+TITAN,ok,53,2,47,22,130,108.4,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/TITAN_27062025154702_SEnoticeofbrsr.pdf
+M&M,ok,249,116,139,12,130,102.2,fast,,50,brsr,https://nsearchives.nseindia.in/corporate/Shree_28062025234543_MMAnnual_ReportFY2025_1.pdf
+INDIGO,ok,43,6,37,17,119,115.5,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/Indigo1_26072025105314_BRSR.pdf
+UNIONBANK,ok,102,53,96,18,127,96.3,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/UNIONBANK_01092025185438_BRSR.pdf
+SHREECEM,ok,23,1,23,1,0,45.5,fast,,6,brsr,https://nsearchives.nseindia.in/corporate/SHREECEM_11072025205616_NSE_BSE_BRSR_11072025.pdf
+ICICIGI,ok,74,2,63,22,130,118.4,fast,,53,brsr,https://nsearchives.nseindia.in/corporate/ICICIGI_20062025194722_BRSRPDF.pdf
+INDIANB,ok,116,60,112,15,111,78.0,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/INDIANB_25052025154810_SE_BRSR_FY2025.pdf
+ALKEM,ok,42,2,37,23,139,127.9,fast,,39,brsr,https://nsearchives.nseindia.in/corporate/ALKEM_21072025232212_ExchangeintimationBRSRsigned.pdf
+RVNL,ok,64,1,64,20,138,116.5,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/RVNL_07082025003546_BRSRSTOCKXCHANGEINTIMATION.pdf
+ABCAPITAL,ok,54,1,54,17,106,97.3,fast,,42,brsr,https://nsearchives.nseindia.in/corporate/ABCAPITAL_22072025215530_BRSR_2024_25_Signed.pdf
+MRPL,ok,47,2,47,27,109,166.1,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/MRPL_07082025144506_BRSR_2024-25.pdf
+M&MFIN,ok,51,2,51,18,124,74.5,fast,,43,brsr,https://nsearchives.nseindia.in/corporate/M_MFIN_27062025132005_MMFSL_BRSR_Intimation.pdf
