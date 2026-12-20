@@ -1,0 +1,4 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+SUNPHARMA,ok,45,2,43,15,112,114.2,fast,,45,brsr,https://nsearchives.nseindia.in/corporate/SUNSEC_04072025192506_BRSRwithnote.pdf
+POWERGRID,ok,47,1,47,19,111,120.3,fast,,44,brsr,https://nsearchives.nseindia.in/corporate/POWERGRID1_03082025201817_BRSRfinal.pdf
+LTIM,ok,238,83,110,12,135,125.5,fast,,55,brsr,https://nsearchives.nseindia.in/corporate/LTI_07052025122421_annualreportseintimation.pdf

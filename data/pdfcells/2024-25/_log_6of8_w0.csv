@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+INFY,no_brsr_section,369,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/Infosys_03072025215225_Infosys_Integrated_Annual_Report_2024-25.pdf
+DMART,ok,40,2,38,19,101,105.8,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/DMART_21072025103415_ASLBRSR202425.pdf
+ADANIPOWER,ok,57,1,57,30,163,153.7,fast,,52,brsr,https://nsearchives.nseindia.in/corporate/ADANIPOWER_16062025165723_APLBRSR2025.pdf
+GODREJCP,ok,61,2,60,26,139,143.2,fast,,52,brsr,https://nsearchives.nseindia.in/corporate/GODREJCP_24072025160509_SE_BRSR_2024-25_Signed.pdf
+CANBK,ok,124,2,110,20,204,112.5,fast,,73,brsr,https://nsearchives.nseindia.in/corporate/CANBK_23062025155557_BRSR1533.pdf
+NHPC,ok,66,2,44,20,152,122.5,fast,,44,brsr,https://nsearchives.nseindia.in/corporate/NHPC_08082025202148_Intimation_BRSR_202425.pdf
+SOLARINDS,ok,39,5,39,17,112,98.6,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/SOLARINDS_27062025215740_SignedBRSR2025.pdf
+OIL,ok,79,1,79,28,154,103.2,fast,,62,brsr,https://nsearchives.nseindia.in/corporate/OIL_26082025173409_BRSRFY20242526082025.pdf
+JSL,ok,54,2,54,26,137,111.5,fast,,54,brsr,https://nsearchives.nseindia.in/corporate/JSL_08082025221459_JSLBRSR08082025F.pdf
+ASHOKLEY,ok,41,1,41,1,95,41.8,fast,,45,brsr,https://nsearchives.nseindia.in/corporate/ASHOKLEY_18072025130141_ALBRSRFY2024-25.pdf
+KALYANKJIL,ok,31,2,27,17,115,87.3,fast,,30,brsr,https://nsearchives.nseindia.in/corporate/KALYANKJIL_14082025120520_BRSR.pdf
+NIACL,ok,37,2,35,10,118,52.8,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/NIACL_16102025175143_BRSR.pdf
+COFORGE,ok,45,3,42,16,125,78.8,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/COFORGE_29082025145633_Intimation_of_BRSR.pdf
