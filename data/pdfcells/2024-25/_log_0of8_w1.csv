@@ -1,0 +1,13 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+ITC,ok,62,3,62,9,116,61.5,fast,,52,brsr,https://nsearchives.nseindia.in/corporate/ITC_27062025154418_SE_BRSR_.pdf
+ADANIPORTS,ok,52,1,51,20,137,134.3,fast,,46,brsr,https://nsearchives.nseindia.in/corporate/rkbhagia_18062025201753_BRSR202425.pdf
+TATASTEEL,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/SAKSHIKAPUR_24062025185013_fy25-integratedreport.pdf
+HINDALCO,ok,26,2,26,17,55,53.4,fast,,22,brsr,https://nsearchives.nseindia.in/corporate/HINDALCOIND_28072025200135_Reg_34_BRSR_Final_signed.pdf
+DRREDDY,ok,61,1,61,14,118,74.2,fast,,49,brsr,https://nsearchives.nseindia.in/corporate/DRREDDY_30062025181450_BRSRfy2025.pdf
+BOSCHLTD,ok,46,2,42,20,119,92.8,fast,,40,brsr,https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_08072025154647_LettertoSEBRSR2025.pdf
+INDUSTOWER,ok,253,104,249,32,412,275.5,fast,,158,brsr,https://nsearchives.nseindia.in/corporate/BHARTIINFRATEL_08082025030028_SEIntimationFINAL.pdf
+IDEA,ok,49,3,46,30,158,137.2,fast,,38,brsr,https://nsearchives.nseindia.in/corporate/IDEA_01082025183304_SEIntimationBRSR01082025signed.pdf
+SAIL,ok,50,1,45,23,141,118.4,fast,,49,brsr,https://nsearchives.nseindia.in/corporate/SAIL_25082025170923_BRSR_SAIL.pdf
+PHOENIXLTD,ok,25,2,23,13,112,84.1,fast,,31,brsr,https://nsearchives.nseindia.in/corporate/PHOENIXLTD4_06092025175235_PML_BRSR_06092025_sd.pdf
+APLAPOLLO,ok,40,2,40,8,101,40.5,fast,,37,brsr,https://nsearchives.nseindia.in/corporate/APLAPOLLO_22082025165426_BRSRFinal.pdf
+FEDERALBNK,ok,48,2,47,17,125,60.1,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/FEDERALBNK_07082025200630_FBL_BRSR_070825_Final_S.pdf

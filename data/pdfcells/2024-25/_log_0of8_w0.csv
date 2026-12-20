@@ -1,0 +1,14 @@
+symbol,status,pages_total,page_start,page_end,pages_docling,n_tables,seconds,mode,error,parquet_kb,source,pdf_url_used
+RELIANCE,ok,52,3,49,14,137,119.1,fast,,61,brsr,https://nsearchives.nseindia.in/corporate/kavinavora_07082025133236_SE_BRSR.pdf
+KOTAKBANK,ok,66,1,63,13,138,73.4,fast,,63,brsr,https://nsearchives.nseindia.in/corporate/Kotakmahindrabank_19092025171829_BRSR_FY25.pdf
+WIPRO,ok,51,2,42,21,106,87.3,fast,,44,brsr,https://nsearchives.nseindia.in/corporate/Cslogin_21062025131200_SEIntimationBRSRFY25.pdf
+PNB,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/pnb2_02072025154327_Intimation_BRSR_2025_04062025_DS.pdf
+BRITANNIA,ok,27,2,27,16,116,92.9,fast,,40,brsr,https://nsearchives.nseindia.in/corporate/BRITANNIA1_19072025235926_BRSR_Intimation_signed.pdf
+DABUR,scanned,0,,,0,0,0,fast,,,brsr,https://nsearchives.nseindia.in/corporate/DABURIN_09072025181752_FBRSR.pdf
+CUMMINSIND,ok,54,2,54,20,118,90.4,fast,,35,brsr,https://nsearchives.nseindia.in/corporate/CUMMINSIND_15072025211448_SignedBRSRIntimationFY2425.pdf
+TIINDIA,ok,52,2,50,24,134,108.3,fast,,41,brsr,https://nsearchives.nseindia.in/corporate/TIINDIA_04072025232433_TIINSEAR2025BRSR.pdf
+NMDC,ok,50,2,3,2,13,10.1,fast,,8,brsr,https://nsearchives.nseindia.in/corporate/NMDC_20082025145158_20250806SEA2025036-BRSR.pdf
+IDFCFIRSTB,ok,41,3,33,20,133,72.0,fast,,34,brsr,https://nsearchives.nseindia.in/corporate/IDFCFIRSTB_05072025220730_SE_Intimation_BRSR.pdf
+UBL,ok,39,2,38,24,144,108.4,fast,,39,brsr,https://nsearchives.nseindia.in/corporate/UBLSJR_14072025215702_IntimationBRSRFY2025.pdf
+PAGEIND,ok,47,1,47,29,129,120.4,fast,,47,brsr,https://nsearchives.nseindia.in/corporate/PAGEIND_07082025175107_BRSR202425.pdf
+MFSL,ok,56,3,56,26,161,129.9,fast,,36,brsr,https://nsearchives.nseindia.in/corporate/Max_25082025155324_SEDBRSR2025.pdf
